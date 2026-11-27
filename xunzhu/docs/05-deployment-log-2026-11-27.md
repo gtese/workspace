@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 8c4394cfff83f2eb5d568afaa7d5d896_2e4152c5ea3711f1afe3525400ffa3eb
-    ReservedCode1: mA7JM8uG603BZJSNG/0BU8HuUG7RMPoP1J6ZDr9pDM69jTrYj8OTJROYjKYzJ287Vd3ptPAxeMwJvKpyu6KI2CDh3bphd6y9vaKQx/ScH/zf0q4um0/4EOc1060RX67u0yFrLkdn3rBmAxF1zVWGpCwNO6RuB3PzVViOoqz2wN5HRV3+1xqekJYMZwc=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 8c4394cfff83f2eb5d568afaa7d5d896_2e4152c5ea3711f1afe3525400ffa3eb
-    ReservedCode2: mA7JM8uG603BZJSNG/0BU8HuUG7RMPoP1J6ZDr9pDM69jTrYj8OTJROYjKYzJ287Vd3ptPAxeMwJvKpyu6KI2CDh3bphd6y9vaKQx/ScH/zf0q4um0/4EOc1060RX67u0yFrLkdn3rBmAxF1zVWGpCwNO6RuB3PzVViOoqz2wN5HRV3+1xqekJYMZwc=
----
-
 # 05 · 底座部署执行日志（2026-11-27）
 
 记录 P0（环境）与 P1（底座）的实际落地过程、遇到的具体障碍与处置方式。所有凭据均未记录。
@@ -124,4 +113,3 @@ docker network rm edu-net                          # 如需彻底清理
 ```
 
 ---
-*（内容由AI生成，仅供参考）*

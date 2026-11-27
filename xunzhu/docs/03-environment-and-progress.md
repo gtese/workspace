@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 8c4394cfff83f2eb5d568afaa7d5d896_2ee99bf3ea3711f1aa8b525400dc9a98
-    ReservedCode1: +ARPEDZr/pOcRcF6+Lu8xsUJdVwVsplwGO31692BilytDx9KqwKffHItOyU7Lt4e6bLSPHATKdmu75U6bOPb4VG5fqyiHCmD+4OJwjH3cspVgYqx7/+RIEIbLgwXk/Ez50IQiU4trE7XaB9YSHCy4fudH5oSpi72JAN0xNgna9bgj/DlduDJ3UerBtI=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 8c4394cfff83f2eb5d568afaa7d5d896_2ee99bf3ea3711f1aa8b525400dc9a98
-    ReservedCode2: +ARPEDZr/pOcRcF6+Lu8xsUJdVwVsplwGO31692BilytDx9KqwKffHItOyU7Lt4e6bLSPHATKdmu75U6bOPb4VG5fqyiHCmD+4OJwjH3cspVgYqx7/+RIEIbLgwXk/Ez50IQiU4trE7XaB9YSHCy4fudH5oSpi72JAN0xNgna9bgj/DlduDJ3UerBtI=
----
-
 # 03 · 环境实测与执行记录
 
 ## 1. 服务器实测（`172.16.50.166`）
@@ -175,4 +164,3 @@ nginx 已配置 `client_max_body_size 300m`、`proxy_read_timeout 300s`，满足
 | 应用代码 P2+ | **未开始** | FastAPI 骨架、前端 H5、教材解析管线 |
 
 ---
-*（内容由AI生成，仅供参考）*
