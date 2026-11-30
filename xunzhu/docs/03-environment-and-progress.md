@@ -203,3 +203,19 @@ nginx 已配置 `client_max_body_size 300m`、`proxy_read_timeout 300s`，满足
 3. 飞书 OAuth 端到端与非标准端口兼容性（无 App 凭据）。
 4. 真实教材三档解析质量（阈值、L3 占比、单册成本/耗时）。
 5. 生产镜像构建与 `docker compose config`（需在 172.16.50.166 执行）。
+
+
+## 10. 应用生产部署（2026-11-30）
+
+| 项 | 实况 |
+|---|---|
+| 部署位置 | `172.16.50.166:/opt/edu-tutor`（与现有 v2txt 栈隔离） |
+| 运行容器 | `edu-api`(healthy) / `edu-web`(healthy) / `edu-parse-worker`(up) + 既有 `edu-postgres`/`edu-redis`/`edu-nginx` |
+| 对外端点 | `https://edu.v2txt.cn:52066`：`/` 200、`/api/health` 200、`/api/me` 401、飞书登录 302 |
+| 真实凭据 | 服务器 `.env`（600）中的 DashScope/飞书密钥实测可用；未复制到本地、未入仓库 |
+| 数据库 | 16 张表 + pgvector 0.8.7；建表用 PG advisory lock 防并发冲突 |
+| 镜像 | 经 docker.1ms.run 中转 python:3.12-slim / node:22-alpine；numpy 固定 <2.0（服务器 CPU 为 QEMU 基础型号，不满足 numpy 2 的 x86-64-v2 基线） |
+| 首个管理员 | 首次飞书登录后 `docker exec edu-api python -m app.seed --promote-latest` |
+| 仍待外部确认 | ICP 备案覆盖、公网 52066 入向放行、4G 实测 |
+
+本地开发环境已按用户要求清理（`.venv`、`node_modules`、`dist`、本地 data）；`backend/.env` 保留在本地且不入库。

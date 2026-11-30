@@ -13,7 +13,7 @@
 | 前端 | ✅ Vue3 H5，构建与单测通过 |
 | 部署 | ✅ 六服务 Compose + nginx + 运维脚本，静态校验 70/70 |
 | 本地 E2E | ✅ 32 项检查通过（Mock 模型、SQLite、无外部网络） |
-| 生产上线 | ⏸ 待外部条件与真实环境联调（见 §6） |
+| 生产上线 | ✅ 已部署到 172.16.50.166（2026-11-30），真实 DashScope/飞书凭据验证通过 |
 
 ## 2. 交付物清单
 
@@ -81,13 +81,30 @@ cd ../web && npm install && npm run dev
 
 | 项 | 原因 | 下一步 |
 |---|---|---|
-| 生产环境部署 | 按约定不实际改动 172.16.50.166 | 外部条件具备后按 `docs/10` 执行 |
-| 真实 PostgreSQL/pgvector 验证 | 本机无 Docker/PG | 服务器首启 smoke + 解析一册验证 `<=>`/HNSW |
-| 真实 DashScope 验证 | 无生产 Key；Mock 覆盖契约 | 首题/首册实测首字延迟、JSON 合规率、限流 |
+| 生产环境部署 | ✅ 已完成（见 §6.1） | — |
+| 真实 PostgreSQL/pgvector 验证 | ✅ 16 张表 + vector 0.8.7 已就绪；`<=>`/HNSW 待真实解析数据 | 首册解析时观察检索耗时 |
+| 真实 DashScope 验证 | ✅ embedding 1024 维实测通过；对话/OCR 待首题 | 首题/首册实测首字延迟、JSON 合规率、限流 |
 | 飞书端到端 | 无 App 凭据 | 创建应用后验证免登、非标准端口、消息通知 |
 | 未成年人同意书/隐私政策 | 需法务/学校确认 | 上线前补齐并在首次登录留痕 |
 | 定时推送周报 | 依赖飞书应用权限 | P7 |
 | 镜像 digest 固定 | 需在实际拉取后确定 | 上线时锁定并记入 `docs/10` |
+
+### 6.1 生产部署记录（2026-11-30）
+
+| 项 | 结果 |
+|---|---|
+| 目标机 | `172.16.50.166`（Ubuntu 24.04，Docker 29，Compose 5.8） |
+| 代码同步 | `backend/` `web/` `scripts/` `docs/` + compose/nginx，保留服务器 `.env`/`certs`/`data` |
+| 配置 | 在服务器 `.env` 合并 41 个新键（DATABASE_URL/REDIS_URL/预算/保留期等），仍 600；真实密钥未离开服务器 |
+| 镜像 | `edu-tutor-api:local` / `edu-tutor-web:local` 构建成功（python:3.12-slim / node:22-alpine 经 docker.1ms.run） |
+| 容器 | edu-api / edu-web / edu-parse-worker 启动，edu-postgres / edu-redis / edu-nginx 重建后 healthy |
+| 数据库 | 16 张表创建成功，pgvector 0.8.7；DDL 用 advisory lock 串行化（避免多 worker 建表冲突） |
+| 真实模型 | DashScope embedding 实测返回 1024 维、范数归一 |
+| 真实飞书 | app_access_token 获取成功（code=0），登录 302 到 open.feishu.cn |
+| 端点 | `/` 200、`/api/health` 200（db/storage/redis 均 true）、`/api/me` 401、`/api/auth/feishu/state` 200、静态 JS 200 |
+| 首个管理员 | 待用户在飞书完成首次登录后执行 `docker exec edu-api python -m app.seed --promote-latest` |
+
+对外访问仍取决于：ICP 备案覆盖、公网 52066 放行、4G 实测。
 
 ## 7. 已知风险
 

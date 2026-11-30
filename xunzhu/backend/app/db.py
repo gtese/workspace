@@ -66,6 +66,9 @@ def init_db() -> None:
         BACKEND_DIR.joinpath("data").mkdir(parents=True, exist_ok=True)
     with engine.begin() as conn:
         if settings.is_postgres:
+            # 多进程（uvicorn 2 workers + parse worker）并发启动时会同时建表：
+            # 用事务级 advisory lock 串行化 DDL，避免 pg_class 唯一键冲突。
+            conn.execute(text("SELECT pg_advisory_xact_lock(917263451)"))
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         Base.metadata.create_all(bind=conn)
         if settings.is_postgres:

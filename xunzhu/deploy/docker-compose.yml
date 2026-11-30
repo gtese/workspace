@@ -177,6 +177,10 @@ services:
     container_name: edu-parse-worker
     restart: unless-stopped
     command: ["python", "-m", "app.workers.worker", "parse"]
+    # 复用 API 镜像时继承的是 HTTP 健康检查；worker 不监听端口，必须关闭，
+    # 否则会被标记 unhealthy。进程存活由 restart: unless-stopped 保证。
+    healthcheck:
+      disable: true
     env_file:
       - .env
     environment:
