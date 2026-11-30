@@ -64,8 +64,8 @@
             <span v-if="parseCost(book) !== null">成本 ¥{{ parseCost(book) }}</span>
           </div>
 
-          <div v-if="book.status === 'failed' && book.error" class="book-error small">
-            {{ book.error }}
+          <div v-if="book.status === 'failed' && parseError(book)" class="book-error small">
+            {{ parseError(book) }}
           </div>
 
           <div class="book-actions">
@@ -342,6 +342,11 @@ const progressPercent = computed(() => {
   if (phase.value === 'hashing') return 1
   return 0
 })
+
+function parseError(book: Textbook): string {
+  const stats = (book as any).parse_stats || {}
+  return String(stats.fatal_error || stats.chunks_error || (book as any).error || '')
+}
 
 function parseCost(book: Textbook): string | null {
   const stats = (book as any).parse_stats

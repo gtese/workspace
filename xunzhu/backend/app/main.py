@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.ai.client import AIError
 from app.config import settings
 from app.db import init_db
 from app.errors import AppError
@@ -51,6 +52,13 @@ def create_app() -> FastAPI:
         response = await call_next(request)
         response.headers["x-request-id"] = rid
         return response
+
+    @app.exception_handler(AIError)
+    async def ai_error_handler(_request: Request, exc: AIError):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": str(exc), "code": "ai_unavailable"},
+        )
 
     @app.exception_handler(AppError)
     async def app_error_handler(_request: Request, exc: AppError):

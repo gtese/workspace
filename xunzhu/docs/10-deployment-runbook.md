@@ -390,6 +390,32 @@ docker exec edu-redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning LLEN rq:q
 - 外部不可达但本机 `curl --resolve` 正常：多为防火墙未放行 52066 或 NAT 回环限制，用 4G 实测；
 - `ss -lntp | grep 52066` 确认只有 `edu-nginx` 监听。
 
+### 10.9 解析失败：AI 额度不足或模型不存在
+
+现象：管理端教材显示「解析失败」，`jobs.error` 或 `textbooks.parse_stats.fatal_error` 含
+`insufficient_quota` / `Access denied` / `Model not exist`。
+
+排查（在容器内直接探测，不打印 Key）：
+
+```bash
+docker exec edu-api python -c "
+import httpx
+from app.config import settings
+for m in (settings.llm_model, settings.vlm_model, settings.ocr_model):
+    r = httpx.post(settings.dashscope_base_url.rstrip('/') + '/chat/completions',
+        headers={'Authorization': 'Bearer ' + settings.dashscope_api_key},
+        json={'model': m, 'messages': [{'role': 'user', 'content': 'hi'}], 'max_tokens': 1}, timeout=20)
+    print(m, r.status_code, (r.json().get('error') or {}).get('code'))
+"
+```
+
+- `insufficient_quota` / `AllocationQuota.FreeTierOnly`：百炼免费额度用尽。到阿里云百炼控制台充值，
+  或关闭「仅使用免费额度」模式；额度恢复后在管理端点击「重新解析」。
+- `model_not_found`：`VLM_MODEL`/`OCR_MODEL` 在该 endpoint 不存在，换成本账号可用的模型
+  （本项目实测 `qwen3-vl-plus` 存在；`qwen-vl-max` 返回 404）。
+- `access_denied`：模型未在当前 workspace 开通，申请权限或换模型。
+- 代码已对 401/403/404 做快速失败（不逐页重试），修复额度/模型后直接重跑即可。
+
 ## 11. 安全与变更纪律
 
 - `.env`、`.backup_pass`、`certs/privkey.pem`、飞书 webhook 均 600，且不入库；

@@ -42,7 +42,7 @@
 
 | 项 | 命令 | 结果 |
 |---|---|---|
-| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **116 passed** |
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **120 passed** |
 | 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
 | 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
 | 前端单测 | `cd web && npm run test` | **11 passed**（SSE 帧、Markdown 消毒、引用解析） |
@@ -104,6 +104,7 @@ cd ../web && npm install && npm run dev
 | 端点 | `/` 200、`/api/health` 200（db/storage/redis 均 true）、`/api/me` 401、`/api/auth/feishu/state` 200、静态 JS 200 |
 | 首个管理员 | 已创建本地管理员账号 `admin`（scrypt 哈希入库；密码未写入仓库/文档/日志）；`POST /api/auth/password` 实测 200，`/api/me` 返回 role=admin；前端「管理员账号登录」可用 |
 | nginx 稳定性 | 上游改为 `resolver 127.0.0.11 + 变量 proxy_pass`，api 容器重建后不再出现 502 |
+| 解析故障（2026-11-30） | 首册 157 页解析失败：DashScope 免费额度耗尽（`insufficient_quota`）+ `qwen-vl-max` 返回 404。已改为 `qwen3-vl-plus`，并新增 401/403/404 快速失败（不再逐页重试 20 分钟）、失败 job 正确置 failed、管理端展示具体原因；额度恢复后重跑即可 |
 
 对外访问仍取决于：ICP 备案覆盖、公网 52066 放行、4G 实测。
 

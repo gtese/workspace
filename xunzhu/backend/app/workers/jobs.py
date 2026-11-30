@@ -84,7 +84,16 @@ def parse_textbook_job(textbook_id: int, job_id: str | None = None) -> dict:
             if textbook is not None:
                 db.refresh(textbook)
                 job.total = int(textbook.page_count or job.total or 0)
-            job.progress = int(job.total or 0)
+            job.progress = int(stats.get("processed") or job.progress or 0)
+            failed = int(stats.get("failed") or 0)
+            total_pages = int(stats.get("total_pages") or 0)
+            fatal = stats.get("fatal_error") or stats.get("chunks_error")
+            if fatal or (total_pages and failed >= total_pages):
+                job.status = "failed"
+                job.error = str(fatal or "全部页面解析失败")[:2000]
+                job.result = {"parse_stats": stats}
+                db.commit()
+                return {"ok": False, "error": job.error, "parse_stats": stats}
             job.status = "done"
             job.result = {"parse_stats": stats}
             job.error = None

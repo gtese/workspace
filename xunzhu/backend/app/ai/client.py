@@ -30,6 +30,30 @@ PRICES: dict[str, tuple[float, float]] = {
 }
 
 
+class AIError(RuntimeError):
+    """模型调用失败（可重试已耗尽或不可重试）。"""
+
+
+class AIAuthError(AIError):
+    """401/403：额度耗尽、密钥失效或模型未授权（不可重试）。"""
+
+
+class AIModelError(AIError):
+    """404：模型名不存在（不可重试）。"""
+
+
+def _error_detail(resp: httpx.Response) -> str:
+    try:
+        err = resp.json().get("error") or {}
+        message = str(err.get("message") or "")
+        code = str(err.get("code") or "")
+        if message:
+            return f"{message}（{code}）" if code else message
+    except Exception:
+        pass
+    return (resp.text or "")[:200]
+
+
 @dataclass
 class AIResult:
     text: str
@@ -162,20 +186,33 @@ class DashScopeAI:
 
     def _post(self, path: str, payload: dict, timeout: float = 120) -> dict:
         url = f"{self.base}{path}"
+        last_error: AIError | None = None
         for attempt in range(3):
             try:
                 with httpx.Client(timeout=timeout) as client:
                     resp = client.post(url, json=payload, headers=self.headers)
-                if resp.status_code == 429:
-                    time.sleep(2 ** (attempt + 1))
-                    continue
-                resp.raise_for_status()
-                return resp.json()
-            except httpx.HTTPError:
+            except httpx.HTTPError as exc:
+                last_error = AIError(f"AI 服务网络错误：{type(exc).__name__}")
                 if attempt == 2:
-                    raise
+                    raise last_error from exc
                 time.sleep(2 ** (attempt + 1))
-        raise RuntimeError("DashScope 请求失败")
+                continue
+
+            # 额度/权限/模型不存在：重试没有意义，立即失败，避免整册空转
+            if resp.status_code in (401, 403):
+                raise AIAuthError(f"AI 额度不足或无权限：{_error_detail(resp)}")
+            if resp.status_code == 404:
+                raise AIModelError(f"AI 模型不可用：{_error_detail(resp)}")
+            if resp.status_code == 429 or resp.status_code >= 500:
+                last_error = AIError(f"AI 服务暂时不可用：HTTP {resp.status_code}")
+                if attempt == 2:
+                    raise last_error
+                time.sleep(2 ** (attempt + 1))
+                continue
+            if resp.status_code >= 400:
+                raise AIError(f"AI 请求失败：HTTP {resp.status_code} {_error_detail(resp)}")
+            return resp.json()
+        raise last_error or AIError("DashScope 请求失败")
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         vectors: list[list[float]] = []

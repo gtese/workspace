@@ -11,7 +11,7 @@ import pymupdf as fitz
 from sqlalchemy.orm import Session
 
 from app.ai import prompts
-from app.ai.client import AIResult, get_ai
+from app.ai.client import AIAuthError, AIError, AIModelError, AIResult, get_ai
 from app.config import settings
 from app.errors import not_found
 from app.models import DocChunk, Textbook, TextbookPage
@@ -487,6 +487,7 @@ def parse_textbook(db: Session, textbook_id: int, progress=None) -> dict:
     owner_id = textbook.created_by
     ai = get_ai()
     done_count = 0
+    fatal_error: str | None = None
     _notify(progress, 0, total)
     for index in range(total):
         page_no = index + 1
@@ -530,6 +531,33 @@ def parse_textbook(db: Session, textbook_id: int, progress=None) -> dict:
                 stats[tier] += 1
             stats["cost_cny"] = round(stats["cost_cny"] + result["cost_cny"], 6)
             done_count += 1
+        except (AIAuthError, AIModelError) as exc:
+            # 额度耗尽/模型未开通：继续跑只会重复失败并浪费时间，立即中止
+            logger.error("parse aborted at page %s: %s", page_no, exc)
+            db.rollback()
+            stats["failed"] += 1
+            fatal_error = str(exc)[:500]
+            stats["fatal_error"] = fatal_error
+            done_count += 1
+            try:
+                _upsert_page(db, textbook_id, page_no, status="failed", error=fatal_error)
+                db.commit()
+            except Exception:
+                db.rollback()
+            _notify(progress, done_count, total)
+            break
+        except AIError as exc:
+            logger.warning("parse page %s ai error: %s", page_no, exc)
+            db.rollback()
+            stats["failed"] += 1
+            done_count += 1
+            try:
+                _upsert_page(db, textbook_id, page_no, status="failed", error=str(exc)[:2000])
+                db.commit()
+            except Exception:
+                db.rollback()
+            _notify(progress, done_count, total)
+            continue
         except Exception as exc:
             logger.exception("parse page %s failed", page_no)
             db.rollback()
@@ -559,6 +587,7 @@ def parse_textbook(db: Session, textbook_id: int, progress=None) -> dict:
         chunks_error = str(exc)[:500]
         stats["chunks_error"] = chunks_error
 
+    stats["processed"] = done_count
     stats["elapsed_seconds"] = round(time.monotonic() - started, 3)
     textbook = db.get(Textbook, textbook_id)
     if textbook is not None:
@@ -569,10 +598,10 @@ def parse_textbook(db: Session, textbook_id: int, progress=None) -> dict:
             .filter(TextbookPage.textbook_id == textbook_id, TextbookPage.status == "done")
             .count()
         )
-        if done_total > 0 and chunks_error is None:
-            textbook.status = "ready"
-        else:
+        if fatal_error or chunks_error or done_total == 0:
             textbook.status = "failed"
+        else:
+            textbook.status = "ready"
         db.commit()
     if stats["cost_cny"] >= COST_WARN_CNY:
         logger.warning(
