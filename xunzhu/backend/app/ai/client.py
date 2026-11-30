@@ -27,6 +27,13 @@ PRICES: dict[str, tuple[float, float]] = {
     "qwen-vl-ocr": (0.5, 0.5),
     "text-embedding-v3": (0.5, 0.0),
     "cosyvoice-v1": (0.0, 0.0),
+    # 2026 百炼在售模型（元/百万 token，估算值，用于预算与成本台账，实际以账单为准）
+    "qwen3.8-max": (6.0, 24.0),
+    "qwen3.8-flash": (0.5, 2.0),
+    "qwen4-max": (10.0, 40.0),
+    "qwen3.5-omni-plus": (4.0, 16.0),
+    "qwen3.8-omni-flash": (1.0, 4.0),
+    "qwen3.8-omni-flash-realtime": (1.0, 4.0),
 }
 
 
@@ -247,7 +254,17 @@ class DashScopeAI:
         }
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
-        data = self._post("/chat/completions", payload)
+        try:
+            data = self._post("/chat/completions", payload)
+        except AIError as exc:
+            # 部分模型要求 prompt 中出现 json 才允许 response_format，或干脆不支持；
+            # 降级为普通文本再解析，避免整页失败。
+            message = str(exc).lower()
+            if json_mode and ("response_format" in message or "must contain" in message):
+                payload.pop("response_format", None)
+                data = self._post("/chat/completions", payload)
+            else:
+                raise
         usage = data.get("usage", {})
         return AIResult(
             data["choices"][0]["message"]["content"],

@@ -307,7 +307,7 @@ def _parse_page(doc, page, median_chars: float, ai) -> dict:
             if ratio >= 0.3 or _center_in(bbox, region):
                 used.add(idx)
         png = _pixmap_png(page, region, dpi=200)
-        result = ai.vision(png, L2_PROMPT, model=settings.vlm_model)
+        result = ai.vision(png, L2_PROMPT, model=settings.vlm_model, json_mode=False)
         tokens_in += int(getattr(result, "input_tokens", 0) or 0)
         tokens_out += int(getattr(result, "output_tokens", 0) or 0)
         cost += float(getattr(result, "cost_cny", 0.0) or 0.0)

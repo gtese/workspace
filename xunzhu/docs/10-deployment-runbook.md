@@ -411,8 +411,10 @@ for m in (settings.llm_model, settings.vlm_model, settings.ocr_model):
 
 - `insufficient_quota` / `AllocationQuota.FreeTierOnly`：百炼免费额度用尽。到阿里云百炼控制台充值，
   或关闭「仅使用免费额度」模式；额度恢复后在管理端点击「重新解析」。
-- `model_not_found`：`VLM_MODEL`/`OCR_MODEL` 在该 endpoint 不存在，换成本账号可用的模型
-  （本项目实测 `qwen3-vl-plus` 存在；`qwen-vl-max` 返回 404）。
+- `model_not_found`：`VLM_MODEL`/`OCR_MODEL` 在该 endpoint 不存在，换成本账号可用的模型。
+  2026-11 在该付费空间实测：`qwen3.8-max`（文本）可用；`qwen3.5-omni-plus` / `qwen3.8-omni-flash`
+  支持图片且可作为 OCR/VLM；`qwen-vl-max` 不存在，`qwen-vl-ocr`/`qwen3-vl-plus` 仍受免费额度限制。
+- 若 `response_format=json_object` 报 “must contain the word json”，客户端会自动降级重试一次（无需手工处理）。
 - `access_denied`：模型未在当前 workspace 开通，申请权限或换模型。
 - 代码已对 401/403/404 做快速失败（不逐页重试），修复额度/模型后直接重跑即可。
 

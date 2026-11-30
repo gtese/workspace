@@ -143,3 +143,40 @@ def test_parse_aborts_immediately_on_auth_error(db, monkeypatch, tmp_path):
     assert len(pages) == 1
     assert pages[0].status == "failed"
     assert book.parse_stats.get("fatal_error")
+
+
+def test_json_mode_falls_back_when_model_rejects_response_format(monkeypatch):
+    responses = [
+        _FakeResponse(
+            400,
+            {
+                "error": {
+                    "message": "'messages' must contain the word 'json' in some form",
+                    "code": "invalid_parameter_error",
+                }
+            },
+        ),
+        _FakeResponse(200, {"choices": [{"message": {"content": '{"ok": true}'}}]}),
+    ]
+    payloads: list[dict] = []
+
+    class Client:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def post(self, *a, **kw):
+            payloads.append(dict(kw.get("json") or {}))
+            return responses.pop(0)
+
+    monkeypatch.setattr(ai_client.httpx, "Client", Client)
+    ai = _ai(monkeypatch)
+    result = ai.chat([{"role": "user", "content": "输出 json"}], json_mode=True)
+    assert result.text.startswith("{")
+    assert "response_format" in payloads[0]
+    assert "response_format" not in payloads[1]
