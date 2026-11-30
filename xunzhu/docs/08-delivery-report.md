@@ -1,0 +1,109 @@
+# 08 · 交付报告（v1.3，2026-11-30）
+
+> 交付范围：需求分析 + 合理性建议/优化意见 + 可运行系统代码（Mock 全链路验证）+ 部署运维脚本与文档。
+> 生产部署未执行（按约定）：需先闭环备案、公网端口、飞书应用凭据、DashScope Key 等外部条件。
+
+## 1. 结论
+
+| 项 | 结论 |
+|---|---|
+| 需求分析 | ✅ 已完成，见 [06-requirements-analysis-v2.md](06-requirements-analysis-v2.md) |
+| 合理性建议/优化意见 | ✅ 已完成（四方评审 + 采纳台账 + 上线门禁），见 [07-review-and-optimization.md](07-review-and-optimization.md) |
+| 后端 | ✅ FastAPI 应用 + 服务层 + worker，测试全绿 |
+| 前端 | ✅ Vue3 H5，构建与单测通过 |
+| 部署 | ✅ 六服务 Compose + nginx + 运维脚本，静态校验 70/70 |
+| 本地 E2E | ✅ 32 项检查通过（Mock 模型、SQLite、无外部网络） |
+| 生产上线 | ⏸ 待外部条件与真实环境联调（见 §6） |
+
+## 2. 交付物清单
+
+### 2.1 代码
+
+| 模块 | 位置 | 说明 |
+|---|---|---|
+| 后端应用 | `backend/app/` | 46 个 Python 模块：路由、鉴权、权限、上传、SSE、检索、解析、讲解、TTS、学情 |
+| 测试 | `backend/tests/` | 17 个测试文件，110 项用例 |
+| 本地 E2E | `backend/scripts/e2e_mock.py` | 登录→问答→上传→OCR→确认→讲解→错题→家长→管理端→签名文件 |
+| 前端 | `web/` | 16 个页面、API/SSE/路由/鉴权/四态组件、KaTeX + DOMPurify |
+| 部署 | `deploy/`、`scripts/`、`Makefile` | Compose、nginx、Dockerfile、备份/恢复/巡检/保留期/通知 |
+| 安全扫描 | `scripts/security_check.py` | 提交前扫描明文凭据与禁止入库文件 |
+
+### 2.2 文档
+
+| 文档 | 内容 |
+|---|---|
+| [06-requirements-analysis-v2.md](06-requirements-analysis-v2.md) | 角色/FR/NFR/验收场景/缺口处置 |
+| [07-review-and-optimization.md](07-review-and-optimization.md) | 架构/安全/体验评审、采纳台账、优化收益、上线门禁 |
+| [09-implementation-spec.md](09-implementation-spec.md) | 实现契约（接口/数据不变量/SSE/错误码） |
+| [10-deployment-runbook.md](10-deployment-runbook.md) | 部署、升级、回滚、备份恢复、证书、监控、故障 |
+| [SECURITY.md](SECURITY.md) | 凭据位置、安全控制、合规约定 |
+
+## 3. 验证结果（本地，Mock 模式）
+
+| 项 | 命令 | 结果 |
+|---|---|---|
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **110 passed** |
+| 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
+| 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
+| 前端单测 | `cd web && npm run test` | **11 passed**（SSE 帧、Markdown 消毒、引用解析） |
+| 端到端 | `./.venv/bin/python scripts/e2e_mock.py` | **32 checks PASS** |
+| 部署静态校验 | `bash scripts/validate_static.sh` | **70/70 PASS** |
+| 敏感信息 | `python scripts/security_check.py` | 通过 |
+
+E2E 覆盖：开发登录 → 教材列表 → 问答 SSE（meta/delta/done + 引用）→ 作业图片上传（重编码）→ OCR 切题 → 确认 → 讲解 SSE（steps≥2 + 引用）→ 错题自动入本 → 家长周报/回看 → 越权 404 → 管理端统计/学生 403 → 签名图片可下载/无签名拒绝。
+
+## 4. 本地运行
+
+```bash
+cd backend
+python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env
+./.venv/bin/python -m app.seed && ./.venv/bin/python -m app.seed_demo
+./.venv/bin/uvicorn app.main:app --port 8001 --reload
+
+cd ../web && npm install && npm run dev
+# 打开 http://127.0.0.1:5173/#/login，输入 dev-student / dev-parent / dev-admin
+```
+
+生产配置见 `deploy/.env.example`；本地 `backend/.env` 已生成随机 `APP_SECRET_KEY`，被 `.gitignore` 覆盖，**未入库**。
+
+## 5. 生产上线步骤（摘要）
+
+1. 同步代码到 `/opt/edu-tutor`（`docs/10` §2.1，排除 `.env`/`.venv`/`node_modules`/`data`）。
+2. `install -m 600 .env.example .env` 并填真实值；`openssl rand -base64 32 > .backup_pass`（600）。
+3. `bash scripts/validate_static.sh && scripts/preflight.sh`。
+4. `scripts/deploy.sh`（经 docker.1ms.run 拉基础镜像、build、up、等待 healthy、本机 HTTPS 自检）。
+5. `scripts/smoke.sh`；配置 cron：备份、保留期清理、5 分钟巡检 + 飞书告警。
+6. 飞书开放平台创建自建应用、回填凭据、配置重定向 URL 与权限；指定首个管理员。
+7. 用一册真实教材跑首轮解析，记录 `parse_stats` 并校准成本/耗时/三档占比。
+
+## 6. 未完成 / 阻塞项（如实说明）
+
+| 项 | 原因 | 下一步 |
+|---|---|---|
+| 生产环境部署 | 按约定不实际改动 172.16.50.166 | 外部条件具备后按 `docs/10` 执行 |
+| 真实 PostgreSQL/pgvector 验证 | 本机无 Docker/PG | 服务器首启 smoke + 解析一册验证 `<=>`/HNSW |
+| 真实 DashScope 验证 | 无生产 Key；Mock 覆盖契约 | 首题/首册实测首字延迟、JSON 合规率、限流 |
+| 飞书端到端 | 无 App 凭据 | 创建应用后验证免登、非标准端口、消息通知 |
+| 未成年人同意书/隐私政策 | 需法务/学校确认 | 上线前补齐并在首次登录留痕 |
+| 定时推送周报 | 依赖飞书应用权限 | P7 |
+| 镜像 digest 固定 | 需在实际拉取后确定 | 上线时锁定并记入 `docs/10` |
+
+## 7. 已知风险
+
+- **单机无高可用**：可用性目标是 99%，非承诺；RPO 24h / RTO 2h。
+- **解析阈值是经验值**：`0.35×中位数`、CJK 0.5、图片覆盖 60% 等需首册校准；扫描件占比高时 L3 成本和耗时会显著上升。
+- **Mock 与真实模型存在行为差**：JSON 合规率、引用质量、手写识别准确率只能真实验证。
+- **预算统计为估算**：token 由字符数估算，用于闸门与趋势，不等同账单；真实账单以阿里云为准。
+- **签名 URL 是能力链接**：5 分钟内拿到链接者可访问，属 `<img>` 场景的预期行为。
+
+## 8. 凭据处理
+
+- 本地：`backend/.env`（600、git 忽略），只含随机开发密钥与占位符，**未上传**。
+- 生产：`/opt/edu-tutor/.env`、`.backup_pass`（600），不在仓库、不在文档、不在对话。
+- 仓库扫描：`scripts/security_check.py` 通过；`.gitignore` 覆盖 `.env`、证书、私钥、教材/作业图片、运行数据。
+- 主密钥派生：JWT / 邀请码 / 文件签名三把子密钥，均由 `APP_SECRET_KEY` 单向派生。
+
+## 9. 版本
+
+- v1.3 — 应用交付：需求分析 v2、四方评审、后端/前端/解析链路、部署运维、测试与 E2E（2026-11-30）

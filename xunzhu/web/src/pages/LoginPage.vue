@@ -142,7 +142,9 @@ async function loginWithFeishu(auto: boolean): Promise<void> {
   error.value = ''
   notice.value = ''
   try {
-    const { code, state } = await getFeishuCodeWithSdk()
+    const { code, state: sdkState } = await getFeishuCodeWithSdk()
+    // JS-SDK 只回 code 不回 state：先向后端领取一次性 state，再完成兑换
+    const state = sdkState || (await authApi.feishuState()).state
     await authApi.feishuCallback(code, state)
     await meApi.get()
     redirectAfterLogin()

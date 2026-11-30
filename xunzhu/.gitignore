@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.*.example
 *.pem
 *.key
 *.crt
@@ -12,13 +13,17 @@ secrets/
 credentials
 .git-credentials
 
-# 运行期数据
+# 运行期数据与上传文件
 data/
 pg/
 minio/
 redis/
 tmp/
+uploads/
 *.log
+*.db
+*.sqlite
+*.sqlite3
 
 # 构建与缓存
 node_modules/
@@ -27,6 +32,11 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
 
 # 系统与编辑器
 .DS_Store
@@ -39,4 +49,5 @@ venv/
 *.jpg
 *.jpeg
 *.png
+*.webp
 *.heic

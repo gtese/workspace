@@ -26,6 +26,9 @@ export const authApi = {
     if (data?.access_token) setTokens(data.access_token, data.refresh_token)
     return data
   },
+  async feishuState(): Promise<{ state: string; expires_in: number }> {
+    return getJson('/auth/feishu/state')
+  },
   async refresh(refreshToken: string): Promise<TokenResponse> {
     const data = await postJson<TokenResponse>('/auth/refresh', { refresh_token: refreshToken })
     if (data?.access_token) setTokens(data.access_token, data.refresh_token)

@@ -164,3 +164,42 @@ nginx 已配置 `client_max_body_size 300m`、`proxy_read_timeout 300s`，满足
 | 应用代码 P2+ | **未开始** | FastAPI 骨架、前端 H5、教材解析管线 |
 
 ---
+
+## 9. P2–P6 应用落地（2026-11-30）
+
+### 9.1 交付内容
+
+| 层 | 实现 | 位置 |
+|---|---|---|
+| 后端 | FastAPI 应用、鉴权/权限/上传/问答 SSE/作业/错题/家长/管理端 | `backend/app/` |
+| 服务层 | 三档解析、章节切分、混合检索、教学推理、OCR、TTS、学情、周报 | `backend/app/services/` |
+| 队列 | RQ `parse` 队列（超时 3600s）+ 解析 worker；实时链在 API 内联 | `backend/app/workers/` |
+| 前端 | Vue3 + Vant4 + KaTeX，16 个页面，hash 路由，飞书 SDK 兜底 | `web/` |
+| 部署 | 六服务 Compose、Dockerfile、nginx、备份/恢复/巡检/保留期脚本 | `deploy/`、`scripts/`、`docs/10` |
+| 测试 | 后端 pytest（SQLite + Mock 模型）、前端 vitest、E2E 冒烟 | `backend/tests/`、`web/src/tests/`、`backend/scripts/e2e_mock.py` |
+
+### 9.2 本地验证结果
+
+| 项 | 命令 | 结果 |
+|---|---|---|
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **110 passed** |
+| 前端构建 | `cd web && npm run build` | 通过（KaTeX/marked 分包） |
+| 前端单测 | `cd web && npm run test` | **11 passed**（SSE 解析 / Markdown 消毒 / 引用） |
+| 端到端 | `cd backend && ./.venv/bin/python scripts/e2e_mock.py` | **32 checks PASS**（登录→问答→上传→OCR→确认→讲解→错题→家长→管理端→签名文件） |
+| 部署静态校验 | `bash scripts/validate_static.sh` | **70/70 PASS** |
+| 敏感信息扫描 | `python scripts/security_check.py` | 通过 |
+
+### 9.3 与 P1 底座的差异
+
+- 新增 `edu-web`（静态站）、`edu-api`（127.0.0.1:8001）、`edu-parse-worker`；PostgreSQL/Redis/nginx 保留并加调优。
+- Redis 淘汰策略由 `allkeys-lru` 改为 `noeviction`（保护 RQ 队列）。
+- nginx 增加 API 反代、SSE 关闭缓冲、安全头、限流；对外仍只有 52066。
+- 文件存储为本地卷 `data/files`，经鉴权 API 出口，nignx 不直出。
+
+### 9.4 未验证项（需真实环境）
+
+1. PostgreSQL + pgvector 的 SQL 路径（本机无 Docker/PG，仅 SQLite 覆盖业务逻辑）。
+2. 真实 DashScope 调用（首字延迟、限流、JSON 合规率、成本）。
+3. 飞书 OAuth 端到端与非标准端口兼容性（无 App 凭据）。
+4. 真实教材三档解析质量（阈值、L3 占比、单册成本/耗时）。
+5. 生产镜像构建与 `docker compose config`（需在 172.16.50.166 执行）。

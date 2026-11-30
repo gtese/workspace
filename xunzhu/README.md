@@ -1,72 +1,136 @@
-# xunzhu · 内网教材知识库 + 作业辅导系统
+# xunzhu · 内网教材知识库 + 作业拍照辅导系统
 
-面向一个年级（约 15 名学生）的教材知识库问答与作业拍照辅导系统。部署在企业内网 Ubuntu 服务器上，以飞书网页应用（H5）为唯一入口，模型能力通过公有云 API 调用（无本地 GPU）。
+面向一个年级（约 15 名学生）的教材知识库问答与作业拍照辅导系统。部署在企业内网 Ubuntu 服务器上，以飞书网页应用（H5）为唯一入口，模型能力通过阿里云百炼 DashScope 调用（无本地 GPU）。
 
 ## 当前状态
 
 | 项 | 状态 |
 |---|---|
-| 阶段 | **P1 底座已落地**（DB / 缓存 / 反代 / TLS 全部运行），P2 应用代码未开始 |
-| 环境核查 | 已完成（OS / Docker / 端口 / 内存 / 磁盘实测） |
-| 磁盘扩容 | 已完成，根分区 58G → 983G，在线扩容未重启 |
-| 内存 | 已扩至 31 GiB，可用 29 GiB |
-| DNS | **已完成**，`edu.v2txt.cn` A 记录指向源站（灰云，TTL 300） |
-| TLS | **已完成**，Let's Encrypt DNS-01，有效期至 2027-02-25，自动续期已挂 |
-| 底座容器 | `edu-postgres`(healthy) / `edu-redis`(healthy) / `edu-nginx` 运行中 |
-| 代码 | 尚无，仅设计与底座配置 |
-| 上线阻塞项 | 公网 52066 入向放行、ICP 备案覆盖范围、飞书自建应用创建 |
+| 阶段 | **P2–P6 应用代码已落地**，本地 Mock 模式全链路验证通过；P7 生产上线待外部条件 |
+| 后端 | FastAPI + SQLAlchemy，路由 / 鉴权 / 权限 / 上传 / SSE / 管理端已实现并测试 |
+| 服务层 | 三档 PDF 解析、章节切分、混合检索、教学推理、OCR、TTS、错题与学情、周报 |
+| 前端 | Vue3 + Vant4 + KaTeX H5，16 个页面，飞书免登三级兜底 |
+| 队列 | RQ `parse` 队列（超时 3600s，页级幂等/断点续跑）+ 解析 worker |
+| 数据 | 生产 PostgreSQL 16 + pgvector 0.8.7；本地测试 SQLite（同一套代码按 dialect 切换） |
+| 部署 | 六服务 Docker Compose，唯一对外端口 52066，TLS 已由 P1 落地 |
+| 测试 | 后端 pytest 110 项、前端 vitest 11 项、E2E 32 项、部署静态校验 70 项 |
+| 生产阻塞 | ICP 备案覆盖、公网 52066 放行/4G 实测、飞书自建应用凭据、DashScope 配额 |
 
-## 关键参数
+## 功能
 
-| 项 | 取值 |
-|---|---|
-| 目标机 | `172.16.50.166`（Ubuntu 24.04.5 LTS，8C / 31G / 983G） |
-| 域名 | `edu.v2txt.cn`（Cloudflare 权威，灰云直连源站） |
-| 对外端口 | `52066`（唯一对外，内部服务全部绑 `127.0.0.1`） |
-| 前端 | Vue 3 + Vant 4 + KaTeX，飞书内嵌 H5 |
-| 后端 | FastAPI + Uvicorn，RQ 异步任务 |
-| 数据 | PostgreSQL 16.16 + pgvector 0.8.7（业务与向量合一）、Redis 7 |
-| 文件存储 | 本地卷 `/opt/edu-tutor/data/files`（原 MinIO 方案因镜像下架调整，见 `docs/05` §2.3） |
-| 模型 | 阿里云百炼 DashScope（qwen-plus / qwen-vl-max / qwen-vl-ocr / text-embedding-v3） |
-| 角色 | 学生 / 家长 / 管理员（无老师端） |
-| 编排 | Docker Compose，独立 `edu-net` 网络，与现有 v2txt 栈零共享 |
+- **学生**：飞书免登 → 拍照/相册上传作业 → OCR 分题回显与人工确认 → 分步讲解（引用教材页码）→ 语音朗读 → 错题本与到期复习 → 掌握度。
+- **家长**：邀请码绑定 → 只读查看孩子作业/讲解/错题/掌握度 → 周报；越权一律 404。
+- **管理员**：教材分片上传与解析进度（页级/成本/单页重试）、学生年级与版本绑定、邀请码、成本台账、审计日志。
+- **安全**：一次性 state + 15 分钟 access + 7 天 refresh 轮换；短签名文件 URL；图片去 EXIF；AI 输出 DOMPurify 白名单；日预算/配额/限流；家长关系强校验与审计。
+
+## 快速开始（本地，无需 Docker / 飞书 / 真实模型）
+
+```bash
+# 1. 后端
+cd backend
+python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt -r requirements-dev.txt
+cp .env.example .env          # 已含随机 APP_SECRET_KEY 的本地 .env 可直接用；.env 不入库
+./.venv/bin/python -m app.seed          # 创建管理员/学生/家长演示账号
+./.venv/bin/python -m app.seed_demo     # 生成可检索的演示教材（物理·牛顿定律）
+./.venv/bin/uvicorn app.main:app --port 8001 --reload
+
+# 2. 前端（另一个终端）
+cd web && npm install && npm run dev      # http://127.0.0.1:5173
+```
+
+登录：本地 `DEV_AUTH=1`，前端 `/login` 输入 `dev-student` / `dev-parent` / `dev-admin` 即可；也可直接调 `POST /api/auth/dev`。
+
+```bash
+# 一键验证
+cd backend && ./.venv/bin/python -m pytest          # 110 passed
+./.venv/bin/python scripts/e2e_mock.py              # 32 checks
+cd ../web && npm run test && npm run build          # 11 passed + 构建
+cd .. && bash scripts/validate_static.sh            # 70/70
+```
+
+## 架构
+
+```
+飞书客户端（PC / 手机）
+  │ HTTPS  https://edu.v2txt.cn:52066
+  ▼
+edu-nginx（TLS 终结 / SSE / 安全头 / 限流）
+  ├─ /            → edu-web（Vue3 dist，hash 路由）
+  └─ /api/        → edu-api（FastAPI，2 workers，SSE 内联讲解）
+edu-net（独立 bridge，与现有 v2txt 栈零共享）
+  ├─ edu-postgres  pgvector/pgvector:pg16  127.0.0.1:5433
+  ├─ edu-redis     redis:7-alpine noeviction 127.0.0.1:6380
+  └─ edu-parse-worker  同一 API 镜像，RQ parse 队列（并发 1，超时 3600s）
+外部：DashScope（qwen-plus / qwen-vl-max / qwen-vl-ocr / text-embedding-v3）
+文件：本地卷 /opt/edu-tutor/data/files，仅经 /api/files 短签名出口
+```
+
+设计决策与变更见 [docs/01](docs/01-requirements-and-decisions.md)、[docs/06](docs/06-requirements-analysis-v2.md)、[docs/07](docs/07-review-and-optimization.md)；实现契约见 [docs/09](docs/09-implementation-spec.md)。
 
 ## 目录结构
 
 ```
 .
-├── README.md
-├── SECURITY.md
-├── deploy/                          # 实际部署配置（已脱敏，可直接复现）
-│   ├── docker-compose.yml           # 三服务编排（MinIO 段以注释留档）
-│   ├── nginx-edu.conf               # 52066 端口 HTTPS 反代
-│   └── .env.example                 # 24 个环境变量占位，无真实值
-└── docs/
-    ├── 01-requirements-and-decisions.md
-    ├── 02-design-v1.1.md
-    ├── 03-environment-and-progress.md
-    ├── 04-open-questions.md
-    └── 05-deployment-log-2026-11-27.md
+├── backend/                 # FastAPI 应用
+│   ├── app/
+│   │   ├── routers/         # auth/me/textbooks/jobs/exercises/attempts/qa/…
+│   │   ├── services/        # 解析/切分/检索/推理/OCR/TTS/学情/周报
+│   │   ├── workers/         # RQ 任务与 worker 入口
+│   │   └── ai/              # DashScope 客户端 + Mock + 提示词
+│   ├── tests/               # pytest（SQLite + Mock）
+│   ├── scripts/e2e_mock.py  # 全链路冒烟
+│   └── Dockerfile
+├── web/                     # Vue3 + Vite + Vant4 + KaTeX H5
+│   └── Dockerfile
+├── deploy/                  # compose / nginx / .env.example
+├── scripts/                 # deploy/backup/restore/smoke/preflight/retention/validate/security_check
+├── docs/                    # 01–10 设计与运维文档
+└── Makefile
 ```
 
 ## 文档索引
 
 | 文档 | 内容 |
 |---|---|
-| [docs/01-requirements-and-decisions.md](docs/01-requirements-and-decisions.md) | 需求澄清过程、技术选型决策与否决项 |
-| [docs/02-design-v1.1.md](docs/02-design-v1.1.md) | 架构设计正文（数据模型、解析管线、检索、API、实施计划、风险） |
-| [docs/03-environment-and-progress.md](docs/03-environment-and-progress.md) | 环境实测结论、扩容记录、端口内存规划、**底座落地实况** |
-| [docs/04-open-questions.md](docs/04-open-questions.md) | 未确定事项与待确认清单 |
-| [docs/05-deployment-log-2026-11-27.md](docs/05-deployment-log-2026-11-27.md) | **部署执行日志**：镜像通道、MinIO 替代、DNS-01 证书、复现与回滚步骤 |
+| [docs/01](docs/01-requirements-and-decisions.md) | 需求澄清过程、技术选型与否决项 |
+| [docs/02](docs/02-design-v1.1.md) | 架构设计 v1.1（含 v1.2 实施变更说明） |
+| [docs/03](docs/03-environment-and-progress.md) | 环境实测、扩容、底座与 P2 落地实况、验证结果 |
+| [docs/04](docs/04-open-questions.md) | 未确定事项与已闭环清单 |
+| [docs/05](docs/05-deployment-log-2026-11-27.md) | P0/P1 部署执行日志 |
+| [docs/06](docs/06-requirements-analysis-v2.md) | **需求分析 v2**（角色/FR/NFR/验收场景/缺口处置） |
+| [docs/07](docs/07-review-and-optimization.md) | **合理性建议与优化意见**（四方评审 + 采纳台账 + 上线门禁） |
+| [docs/08](docs/08-delivery-report.md) | **交付报告**（范围/验证/上线步骤/遗留风险） |
+| [docs/09](docs/09-implementation-spec.md) | 实现规格与接口契约 |
+| [docs/10](docs/10-deployment-runbook.md) | 部署与运维手册（升级/回滚/备份/证书/监控） |
+
+## 部署
+
+生产机 `172.16.50.166`，根目录 `/opt/edu-tutor`，详见 [docs/10](docs/10-deployment-runbook.md)。
+
+```bash
+# 在部署机（代码已同步到 /opt/edu-tutor）
+install -m 600 .env.example .env && vi .env     # 填真实值，替换所有 __CHANGE_ME__
+( umask 077; openssl rand -base64 32 > .backup_pass )
+bash scripts/validate_static.sh && scripts/preflight.sh
+scripts/deploy.sh && scripts/smoke.sh
+```
+
+上线前必须闭环：ICP 备案覆盖 `edu.v2txt.cn`、防火墙放行 `WAN → <PUBLIC_IP>:52066`、飞书自建应用凭据、DashScope Key 与配额、真实首册解析校准。清单见 [docs/07 §8](docs/07-review-and-optimization.md)。
 
 ## 敏感信息规则
 
-本仓库**不存放**任何服务器口令、API Key、AccessKey/SecretKey、Token、证书私钥、`.env` 实际取值、Cloudflare 凭据。所有凭据只存在于生产机 `/opt/edu-tutor/.env`（600）与 `/root/.secrets/`（600）中。文档中出现的私网 IP 属不可路由地址，公网出口 IP 与出口域名已做 `<PUBLIC_IP>` 占位处理。
+本仓库**不存放**任何服务器口令、API Key、AccessKey/SecretKey、Token、证书私钥、`.env` 实际取值、Cloudflare 凭据。
+
+- 本地开发：`backend/.env`（600、被 `.gitignore` 覆盖、只留在本地）。
+- 生产：`/opt/edu-tutor/.env`（600）与 `.backup_pass`（600）。
+- 提交前：`python scripts/security_check.py`，命中即中止。
+- 主密钥 `APP_SECRET_KEY` 派生 JWT / 邀请码 / 文件签名三把子密钥。
+
+详见 [SECURITY.md](SECURITY.md)。
 
 ## 版本
 
 - v1.0 — 初版架构设计
-- v1.1 — 确定对外端口 52066；磁盘扩容完成；角色由「学生/老师/管理员」调整为「学生/家长/管理员」
-- v1.2 — **底座落地**：DNS A 记录、Let's Encrypt 证书（DNS-01）、pgvector 16 与 Redis 7 运行、nginx 52066 HTTPS 生效、对象存储由 MinIO 调整为本地卷、补 `deploy/` 与部署日志
-
----
+- v1.1 — 对外端口 52066；磁盘扩容；角色调整为「学生/家长/管理员」
+- v1.2 — 底座落地：DNS/TLS/pgvector/Redis/nginx、对象存储改本地卷
+- **v1.3 — 应用交付**：需求分析 v2、四方评审与优化、FastAPI 后端、Vue3 H5、解析/检索/讲解链路、六服务部署与运维脚本、测试与 E2E（2026-11-30）

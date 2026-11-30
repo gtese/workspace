@@ -1,0 +1,19 @@
+# 根目录构建上下文兜底（实际镜像构建上下文为 backend/ 与 web/，各自有 .dockerignore）
+.git/
+.gitignore
+docs/
+deploy/data/
+deploy/certs/
+deploy/backups/
+backups/
+logs/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.log
+**/.DS_Store
