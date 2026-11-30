@@ -8,21 +8,26 @@ from urllib.parse import urlencode
 import httpx
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import RedirectResponse
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db import get_db
+from app.deps import client_ip
 from app.errors import AppError, bad_request, forbidden, unauthorized
-from app.models import AuthState, User
-from app.schemas import DevLoginIn, FeishuCallbackIn, RefreshIn, TokenPair
+from app.models import AuditLog, AuthState, User
+from app.schemas import DevLoginIn, FeishuCallbackIn, PasswordLoginIn, RefreshIn, TokenPair
 from app.security import (
+    DUMMY_PASSWORD_HASH,
     create_access_token,
     make_state,
     new_refresh_token,
     now_utc,
     revoke_session,
     rotate_refresh_token,
+    verify_password,
 )
+from app.services import audit
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 logger = logging.getLogger(__name__)
@@ -226,6 +231,46 @@ def feishu_callback(
             user.avatar_url = str(info["avatar_url"])[:512]
         if info.get("union_id"):
             user.union_id = str(info["union_id"])[:128]
+    user.last_login_at = now_utc()
+    pair = _token_pair(db, user, request.headers.get("user-agent"))
+    db.commit()
+    return pair
+
+
+@router.post("/password", response_model=TokenPair)
+def password_login(
+    payload: PasswordLoginIn,
+    request: Request,
+    db: Session = Depends(get_db),
+) -> TokenPair:
+    """本地管理员账号密码登录（仅用于管理员引导与应急后台）。"""
+    username = payload.username.strip().lower()
+    if not username:
+        raise bad_request("请输入用户名", "invalid_username")
+    ip = client_ip(request) or "-"
+    target = f"{username}@{ip}"
+    since = now_utc() - timedelta(minutes=10)
+    fails = (
+        db.query(func.count(AuditLog.id))
+        .filter(
+            AuditLog.action == "auth.password.fail",
+            AuditLog.target == target,
+            AuditLog.created_at >= since,
+        )
+        .scalar()
+        or 0
+    )
+    if fails >= 5:
+        raise AppError(429, "尝试次数过多，请 10 分钟后再试", "login_locked")
+
+    user = db.query(User).filter(func.lower(User.username) == username).one_or_none()
+    if not verify_password(payload.password, user.password_hash if user else DUMMY_PASSWORD_HASH):
+        audit.record(db, None, "auth.password.fail", target=target, detail={"username": username}, ip=ip)
+        db.commit()
+        raise unauthorized("用户名或密码错误", "bad_credentials")
+    if user is None or user.status != "active":
+        raise forbidden("账号不可用", "user_disabled")
+    audit.record(db, user.id, "auth.password.ok", target=username, ip=ip)
     user.last_login_at = now_utc()
     pair = _token_pair(db, user, request.headers.get("user-agent"))
     db.commit()

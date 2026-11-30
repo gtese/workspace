@@ -60,6 +60,9 @@ def is_placeholder(value: str) -> bool:
     low = value.lower()
     if "(" in value:
         return True
+    # 代码表达式（如 password.value / password_hash）不是明文口令
+    if "." in value and not value.startswith(("sk-", "AKIA", "ghp_", "xox")):
+        return True
     if low.startswith(("secrets.", "os.", "settings.", "raw.", "base64.", "hmac.", "hashlib.", "uuid.")):
         return True
     return any(a in low for a in ALLOW)

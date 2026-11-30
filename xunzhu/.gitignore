@@ -51,3 +51,6 @@ coverage.xml
 *.png
 *.webp
 *.heic
+
+# 本地凭据（仅本机保留，禁止入库）
+.local-secrets/

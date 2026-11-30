@@ -15,14 +15,14 @@
 | 队列 | RQ `parse` 队列（超时 3600s，页级幂等/断点续跑）+ 解析 worker |
 | 数据 | 生产 PostgreSQL 16 + pgvector 0.8.7；本地测试 SQLite（同一套代码按 dialect 切换） |
 | 部署 | 六服务 Docker Compose，唯一对外端口 52066，TLS 已由 P1 落地 |
-| 测试 | 后端 pytest 110 项、前端 vitest 11 项、E2E 32 项、部署静态校验 70 项 |
+| 测试 | 后端 pytest 116 项、前端 vitest 11 项、E2E 32 项、部署静态校验 70 项 |
 | 外部待确认 | ICP 备案覆盖 `edu.v2txt.cn`、公网 52066 入向放行与 4G 实测 |
 
 ## 功能
 
 - **学生**：飞书免登 → 拍照/相册上传作业 → OCR 分题回显与人工确认 → 分步讲解（引用教材页码）→ 语音朗读 → 错题本与到期复习 → 掌握度。
 - **家长**：邀请码绑定 → 只读查看孩子作业/讲解/错题/掌握度 → 周报；越权一律 404。
-- **管理员**：教材分片上传与解析进度（页级/成本/单页重试）、学生年级与版本绑定、邀请码、成本台账、审计日志。
+- **管理员**：教材分片上传与解析进度（页级/成本/单页重试）、学生年级与版本绑定、邀请码、成本台账、审计日志；支持本地管理员账号密码登录（生产已配置 `admin`）。
 - **安全**：一次性 state + 15 分钟 access + 7 天 refresh 轮换；短签名文件 URL；图片去 EXIF；AI 输出 DOMPurify 白名单；日预算/配额/限流；家长关系强校验与审计。
 
 ## 快速开始（本地，无需 Docker / 飞书 / 真实模型）
@@ -44,7 +44,7 @@ cd web && npm install && npm run dev      # http://127.0.0.1:5173
 
 ```bash
 # 一键验证
-cd backend && ./.venv/bin/python -m pytest          # 110 passed
+cd backend && ./.venv/bin/python -m pytest          # 116 passed
 ./.venv/bin/python scripts/e2e_mock.py              # 32 checks
 cd ../web && npm run test && npm run build          # 11 passed + 构建
 cd .. && bash scripts/validate_static.sh            # 70/70

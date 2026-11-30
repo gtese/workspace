@@ -144,7 +144,10 @@ scripts/smoke.sh              # PASS/FAIL
   - 已知 open_id：`docker exec edu-api python -m app.seed --admin <open_id>`；
   - 不知道 open_id：先在飞书中打开应用完成一次登录，再执行
     `docker exec edu-api python -m app.seed --promote-latest`（把最近登录账号提升为管理员）；
-  - 查看账号：`docker exec edu-api python -m app.seed --list-users`（open_id 已脱敏）。
+  - 查看账号：`docker exec edu-api python -m app.seed --list-users`（open_id 已脱敏）；
+  - 本地管理员账号（用户名+密码，前端「管理员账号登录」）：
+    `printf '%s\n' "<PASSWORD>" | docker exec -i edu-api python -m app.seed --create-admin admin`
+    （密码从 stdin 读，不进 argv/日志；重置用 `--reset-password admin`）。
 - 华为防火墙放行 `WAN → <PUBLIC_IP>:52066`，用 4G 网络实测（内网访问公网 IP 可能 NAT 回环不通）；
 - 确认 ICP 备案覆盖 `edu.v2txt.cn`；
 - 确认现有 `v2txt` 栈（8080）未受影响。

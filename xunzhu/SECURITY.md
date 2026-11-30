@@ -33,7 +33,7 @@
 
 ## 代码中的安全控制
 
-- 鉴权：飞书 OAuth `state` 一次性 + 15 分钟 access + 7 天 refresh 轮换 + 登出吊销。
+- 鉴权：飞书 OAuth `state` 一次性 + 15 分钟 access + 7 天 refresh 轮换 + 登出吊销；本地管理员账号使用 scrypt 哈希入库，按 `用户名@IP` 计失败次数（10 分钟 5 次锁定）。
 - 授权：家长访问孩子数据统一走 `parent_student` 关系校验，越权 404；管理员路由独立角色依赖。
 - 上传：服务端生成 key、part 序号与 sha256 校验、PDF magic、图片重编码去 EXIF、像素/边长上限。
 - 文件出口：`/api/files` 校验 HMAC 短签名（5 分钟）+ 对象归属，禁止 nginx 直出存储目录。

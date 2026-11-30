@@ -1,10 +1,15 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import logging
+import sys
+
+from sqlalchemy import func
 
 from app.db import init_db, session_scope
 from app.models import User
+from app.security import hash_password
 
 logger = logging.getLogger("xunzhu.seed")
 
@@ -38,8 +43,8 @@ def list_users() -> None:
         rows = db.query(User).order_by(User.id).all()
         for user in rows:
             print(
-                f"id={user.id} role={user.role} name={user.name} grade={user.grade} "
-                f"open_id={_mask(user.feishu_open_id)} last_login={user.last_login_at}"
+                f"id={user.id} role={user.role} name={user.name} username={user.username or '-'} "
+                f"grade={user.grade} open_id={_mask(user.feishu_open_id)} last_login={user.last_login_at}"
             )
 
 
@@ -71,6 +76,52 @@ def promote_open_id(open_id: str) -> None:
         print(f"已提升为管理员：id={user.id} open_id={_mask(open_id)}")
 
 
+def _read_password(prompt: str = "密码: ") -> str:
+    """优先从 stdin 读（便于 `printf '%s\n' | docker exec -i ...`），交互时用 getpass。"""
+    if sys.stdin.isatty():
+        return getpass.getpass(prompt)
+    line = sys.stdin.readline().rstrip("\n")
+    if not line:
+        raise SystemExit("未从 stdin 读到密码")
+    return line
+
+
+def create_local_admin(username: str, password: str) -> None:
+    username = username.strip()
+    if not username:
+        raise SystemExit("用户名不能为空")
+    with session_scope() as db:
+        user = db.query(User).filter(func.lower(User.username) == username.lower()).one_or_none()
+        if user is None:
+            user = db.query(User).filter(User.feishu_open_id == f"local:{username}").one_or_none()
+        if user is None:
+            user = User(
+                feishu_open_id=f"local:{username}",
+                username=username,
+                name=username,
+                role="admin",
+                edition="人教版",
+                status="active",
+            )
+            db.add(user)
+        user.username = username
+        user.password_hash = hash_password(password)
+        user.role = "admin"
+        user.status = "active"
+        db.flush()
+        print(f"管理员就绪：username={username} id={user.id}")
+
+
+def reset_password(username: str, password: str) -> None:
+    with session_scope() as db:
+        user = db.query(User).filter(func.lower(User.username) == username.lower()).one_or_none()
+        if user is None:
+            raise SystemExit("用户名不存在")
+        user.password_hash = hash_password(password)
+        db.flush()
+        print(f"密码已重置：username={username} id={user.id}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="初始化/提升账号（幂等）")
     parser.add_argument("--admin", help="直接创建或指定管理员 open_id")
@@ -80,6 +131,8 @@ def main() -> None:
     parser.add_argument("--edition", default="人教版")
     parser.add_argument("--list-users", action="store_true", help="列出账号与脱敏 open_id")
     parser.add_argument("--promote-latest", action="store_true", help="把最近登录的账号提升为管理员")
+    parser.add_argument("--create-admin", metavar="USERNAME", help="创建/更新本地管理员（密码从 stdin 读）")
+    parser.add_argument("--reset-password", metavar="USERNAME", help="重置密码（密码从 stdin 读）")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO)
@@ -89,6 +142,12 @@ def main() -> None:
         return
     if args.promote_latest:
         promote_latest()
+        return
+    if args.create_admin:
+        create_local_admin(args.create_admin, _read_password())
+        return
+    if args.reset_password:
+        reset_password(args.reset_password, _read_password())
         return
     if args.admin:
         upsert_user(args.admin, "管理员", "admin", None, args.edition)

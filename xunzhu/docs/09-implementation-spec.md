@@ -45,6 +45,7 @@ docs/
 - 飞书免登：`GET /api/auth/feishu/login?next=/` → 302 到飞书授权页（带一次性 `state`，存 `auth_states`，10 分钟失效）。
   `POST /api/auth/feishu/callback` 校验 state → code 换 token → 拉 user_info → upsert `users` → 签发 JWT。
 - 本地开发：`POST /api/auth/dev {open_id,name,role}` 仅 `DEV_AUTH=1` 可用。
+- 管理员账号：`POST /api/auth/password {username,password}`；密码只存 scrypt 哈希（`users.password_hash`），失败按 `username@ip` 计数，10 分钟 ≥5 次返回 429；用于管理员引导与应急后台。
 - JWT：access 15 分钟（`Authorization: Bearer`），refresh 7 天、每次刷新轮换、旧会话立即吊销（`auth_sessions`）。
 - 角色：`student` / `parent` / `admin`。首个管理员由 `DEV_ADMIN_OPEN_ID` 或 `python -m app.seed --admin <open_id>` 指定。
 - 家长访问孩子数据必须走 `ensure_access_to_student`（SQL 层关联 `parent_student`）；越权统一 404，并写审计。
@@ -71,6 +72,7 @@ docs/
 | GET | `/auth/feishu/login?next=/` | 302 到飞书授权页 |
 | GET | `/auth/feishu/callback` | 浏览器授权回跳：校验 state 后 302 到 `/#/login?code=&state=`（不在 URL 里放 token） |
 | POST | `/auth/feishu/callback` | `{code,state}` → TokenPair |
+| POST | `/auth/password` | 本地账号：`{username,password}` → TokenPair（scrypt 校验，10 分钟内 5 次失败锁定） |
 | POST | `/auth/dev` | 仅开发：`{open_id,name,role}` → TokenPair |
 | POST | `/auth/refresh` | `{refresh_token}` → TokenPair（轮换） |
 | POST | `/auth/logout` | `{refresh_token}` → 204 |

@@ -42,7 +42,7 @@
 
 | 项 | 命令 | 结果 |
 |---|---|---|
-| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **110 passed** |
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **116 passed** |
 | 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
 | 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
 | 前端单测 | `cd web && npm run test` | **11 passed**（SSE 帧、Markdown 消毒、引用解析） |
@@ -102,7 +102,8 @@ cd ../web && npm install && npm run dev
 | 真实模型 | DashScope embedding 实测返回 1024 维、范数归一 |
 | 真实飞书 | app_access_token 获取成功（code=0），登录 302 到 open.feishu.cn |
 | 端点 | `/` 200、`/api/health` 200（db/storage/redis 均 true）、`/api/me` 401、`/api/auth/feishu/state` 200、静态 JS 200 |
-| 首个管理员 | 待用户在飞书完成首次登录后执行 `docker exec edu-api python -m app.seed --promote-latest` |
+| 首个管理员 | 已创建本地管理员账号 `admin`（scrypt 哈希入库；密码未写入仓库/文档/日志）；`POST /api/auth/password` 实测 200，`/api/me` 返回 role=admin；前端「管理员账号登录」可用 |
+| nginx 稳定性 | 上游改为 `resolver 127.0.0.11 + 变量 proxy_pass`，api 容器重建后不再出现 502 |
 
 对外访问仍取决于：ICP 备案覆盖、公网 52066 放行、4G 实测。
 

@@ -1,6 +1,7 @@
 """鉴权原语：JWT、刷新会话、邀请码、文件签名 URL。"""
 from __future__ import annotations
 
+import base64
 import hashlib
 import hmac
 import secrets
@@ -13,6 +14,54 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.errors import unauthorized
 from app.models import AuthSession, User
+
+_SCRYPT_N = 2**14
+_SCRYPT_R = 8
+_SCRYPT_P = 1
+_SCRYPT_DKLEN = 32
+
+
+def hash_password(password: str) -> str:
+    """scrypt 哈希（stdlib，无额外依赖）；格式 scrypt$n$r$p$salt$hash。"""
+    if not password or len(password) < 8:
+        raise ValueError("密码至少 8 位")
+    salt = secrets.token_bytes(16)
+    digest = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt,
+        n=_SCRYPT_N,
+        r=_SCRYPT_R,
+        p=_SCRYPT_P,
+        dklen=_SCRYPT_DKLEN,
+    )
+    b64 = lambda b: base64.urlsafe_b64encode(b).decode("ascii").rstrip("=")  # noqa: E731
+    return f"scrypt${_SCRYPT_N}${_SCRYPT_R}${_SCRYPT_P}${b64(salt)}${b64(digest)}"
+
+
+def verify_password(password: str, encoded: str | None) -> bool:
+    if not password or not encoded:
+        return False
+    try:
+        scheme, n, r, p, salt_b64, hash_b64 = encoded.split("$")
+        if scheme != "scrypt":
+            return False
+        salt = base64.urlsafe_b64decode(salt_b64 + "=" * (-len(salt_b64) % 4))
+        expected = base64.urlsafe_b64decode(hash_b64 + "=" * (-len(hash_b64) % 4))
+        actual = hashlib.scrypt(
+            password.encode("utf-8"),
+            salt=salt,
+            n=int(n),
+            r=int(r),
+            p=int(p),
+            dklen=len(expected),
+        )
+    except (ValueError, TypeError):
+        return False
+    return hmac.compare_digest(actual, expected)
+
+
+# 用于不存在的用户名也执行一次等价开销，降低时序枚举
+DUMMY_PASSWORD_HASH = hash_password("xunzhu-dummy-password-not-used")
 
 
 def sha256_hex(data: str | bytes) -> str:

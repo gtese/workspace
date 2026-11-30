@@ -31,24 +31,23 @@
         </p>
         <p v-else class="login-hint">在飞书内打开时自动免登；失败可重试或使用下方开发登录。</p>
 
-        <div class="login-divider"><span>开发环境登录</span></div>
+        <div class="login-divider"><span>管理员账号登录</span></div>
 
         <van-cell-group inset class="login-form">
           <van-field
-            v-model="openId"
-            label="open_id"
-            placeholder="飞书 open_id，例如 ou_xxx"
+            v-model="username"
+            label="用户名"
+            placeholder="管理员用户名"
             clearable
-            autocomplete="off"
+            autocomplete="username"
           />
-          <van-field v-model="name" label="姓名" placeholder="选填" clearable />
           <van-field
-            :model-value="roleLabel"
-            label="角色"
-            readonly
-            is-link
-            placeholder="选择角色"
-            @click="showRole = true"
+            v-model="password"
+            type="password"
+            label="密码"
+            placeholder="管理员密码"
+            autocomplete="current-password"
+            @keyup.enter="passwordLogin"
           />
         </van-cell-group>
 
@@ -58,15 +57,50 @@
           block
           round
           class="login-dev-btn"
-          :loading="devLoading"
-          @click="devLogin"
+          :loading="pwdLoading"
+          @click="passwordLogin"
         >
-          进入（开发登录）
+          登录
         </van-button>
 
-        <p class="login-hint login-hint--muted">
-          开发登录仅在后端 DEV_AUTH=1 时可用；生产环境请使用飞书免登。
-        </p>
+        <template v-if="isDev">
+          <div class="login-divider"><span>开发环境登录</span></div>
+
+          <van-cell-group inset class="login-form">
+            <van-field
+              v-model="openId"
+              label="open_id"
+              placeholder="飞书 open_id，例如 ou_xxx"
+              clearable
+              autocomplete="off"
+            />
+            <van-field v-model="name" label="姓名" placeholder="选填" clearable />
+            <van-field
+              :model-value="roleLabel"
+              label="角色"
+              readonly
+              is-link
+              placeholder="选择角色"
+              @click="showRole = true"
+            />
+          </van-cell-group>
+
+          <van-button
+            type="primary"
+            plain
+            block
+            round
+            class="login-dev-btn"
+            :loading="devLoading"
+            @click="devLogin"
+          >
+            进入（开发登录）
+          </van-button>
+
+          <p class="login-hint login-hint--muted">
+            开发登录仅在后端 DEV_AUTH=1 时可用；生产环境请使用飞书免登或管理员账号。
+          </p>
+        </template>
       </template>
 
       <div v-if="notice" class="login-notice">
@@ -103,6 +137,10 @@ import {
 const route = useRoute()
 const router = useRouter()
 
+const isDev = import.meta.env.DEV
+const username = ref('')
+const password = ref('')
+const pwdLoading = ref(false)
 const openId = ref('')
 const name = ref('')
 const role = ref<'student' | 'parent' | 'admin'>('student')
@@ -156,6 +194,26 @@ async function loginWithFeishu(auto: boolean): Promise<void> {
   } finally {
     feishuLoading.value = false
     autoTrying.value = false
+  }
+}
+
+async function passwordLogin(): Promise<void> {
+  const user = username.value.trim()
+  if (!user || !password.value) {
+    error.value = '请输入管理员用户名和密码'
+    return
+  }
+  pwdLoading.value = true
+  error.value = ''
+  notice.value = ''
+  try {
+    await authApi.passwordLogin({ username: user, password: password.value })
+    await meApi.get()
+    redirectAfterLogin()
+  } catch (err) {
+    error.value = errorText(err)
+  } finally {
+    pwdLoading.value = false
   }
 }
 

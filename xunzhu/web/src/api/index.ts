@@ -19,6 +19,11 @@ export const authApi = {
     if (data?.access_token) setTokens(data.access_token, data.refresh_token)
     return data
   },
+  async passwordLogin(payload: { username: string; password: string }): Promise<TokenResponse> {
+    const data = await postJson<TokenResponse>('/auth/password', payload)
+    if (data?.access_token) setTokens(data.access_token, data.refresh_token)
+    return data
+  },
   async feishuCallback(code: string, state?: string): Promise<TokenResponse> {
     const body: Record<string, any> = { code }
     if (state) body.state = state

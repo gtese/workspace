@@ -49,6 +49,9 @@ class User(TimestampMixin, Base):
 
     id: Mapped[int] = mapped_column(PK, primary_key=True, autoincrement=True)
     feishu_open_id: Mapped[str] = mapped_column(String(128), unique=True, nullable=False, index=True)
+    # 本地账号（管理员密码登录）；飞书用户这两个字段为空
+    username: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)
+    password_hash: Mapped[str | None] = mapped_column(String(255))
     union_id: Mapped[str | None] = mapped_column(String(128))
     name: Mapped[str | None] = mapped_column(String(64))
     role: Mapped[str] = mapped_column(String(16), default="student", nullable=False, index=True)
