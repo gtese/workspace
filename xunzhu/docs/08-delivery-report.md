@@ -104,6 +104,15 @@ cd ../web && npm install && npm run dev
 - 仓库扫描：`scripts/security_check.py` 通过；`.gitignore` 覆盖 `.env`、证书、私钥、教材/作业图片、运行数据。
 - 主密钥派生：JWT / 邀请码 / 文件签名三把子密钥，均由 `APP_SECRET_KEY` 单向派生。
 
-## 9. 版本
+## 9. 发布记录
+
+| 项 | 值 |
+|---|---|
+| 项目仓库 | https://github.com/gtese/xunzhu |
+| 发布提交 | 见仓库 `git log`（本次交付快照） |
+| 发布方式 | workspace 仓库为开发源；`sync-xunzhu.sh` 用 `git archive` 导出已提交快照并线性推送到项目仓库 |
+| 发布校验 | 远端 154 个文件、0 个禁止入库文件（.env/证书/图片/依赖目录） |
+
+## 10. 版本
 
 - v1.3 — 应用交付：需求分析 v2、四方评审、后端/前端/解析链路、部署运维、测试与 E2E（2026-11-30）

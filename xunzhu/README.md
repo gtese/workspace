@@ -2,6 +2,8 @@
 
 面向一个年级（约 15 名学生）的教材知识库问答与作业拍照辅导系统。部署在企业内网 Ubuntu 服务器上，以飞书网页应用（H5）为唯一入口，模型能力通过阿里云百炼 DashScope 调用（无本地 GPU）。
 
+> 项目仓库：<https://github.com/gtese/xunzhu>（`~/deepseek/workspace` 为开发源，发布用 `sync-xunzhu.sh` 单向镜像）。
+
 ## 当前状态
 
 | 项 | 状态 |
