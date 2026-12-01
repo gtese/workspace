@@ -138,15 +138,20 @@ def sign(params: dict, secret: str) -> str:
 | 模型微调 | 按量后付费 | 按训练时长（分钟级） |
 | 服务管理（自部署） | 预付费 | 按算力单元 × 副本数 |
 
-**账单在哪**：和云主机同一套计费，落在「费用中心 → 账单明细」里，只是产品维度不同（`ResourceType` 为模型服务相关值）。
-所以查法就是 UCloud 账单接口 + 按产品过滤，本目录的 `modelverse-bill.py` 已封装：
+**账单在哪（重要，别查错地方）**：ModelVerse 消费**不进入** UCloud 云账单——用 `DescribeBillDetail` 查它只会得到 0。
+它走的是独立订单体系，必须用 ModelVerse 专用接口：
 
-```bash
-./modelverse-bill.py --months 2026-10,2026-11        # 按账期拉全量明细并做专项识别
-./modelverse-bill.py --csv reports/bill.csv          # 同时导出 CSV 供财务对账
-```
+| 目的 | Action |
+| --- | --- |
+| 已付订单明细（= 账单） | `ListPaidOrders`（每 key × 模型 × SKU × 小时 一笔） |
+| 欠费 / 可用额 | `ListUnpaidOrders`、`GetOrderAmount` |
+| 请求级 token 用量 | `ListUMInferRequestLogs`（含 cache 命中/写入 token） |
+| 地域与 Key | `ListUMInferRegions`、`ListUMInferAPIKeyV2` |
 
-脚本会做四件事：分页拉 `DescribeBillDetail` → 按 `ResourceType` 汇总 → 用关键词（uai / infer / modelverse / umv / token）识别模型服务行 → 交叉核对 `ListUnpaidOrders`（欠费订单）与 `GetBalance`。
+完整实现与报表见 **`../modelverse-bill/`**（含订单+日志拉取、对账与 Excel 报告）。
+接口文档：<https://astraflow.ucloud.cn/reference/modelverse>（页面加 `.md` 可读 Markdown）。
+
+本目录的 `modelverse-bill.py` 查的是 **UCloud 云账单**，用来确认「云资源侧」有没有模型服务费用（结论：没有），不要拿它当 ModelVerse 账单。
 
 **三个实测坑**：
 
