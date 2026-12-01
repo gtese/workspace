@@ -122,38 +122,17 @@ function oodCssLink() {
 }
 
 function renderPage(base, st, me, admin, flash, audit) {
+  const allGroups = st.groups || [];
   const rows = (st.nodes || []).map((n) => {
     const iso = n.isolation;
     const partsText = (n.partitions || []).join(', ') || '-';
     let action;
-    const allGroups = st.groups || [];
     const isoGroups = iso ? String(iso.group || '').split(',').map((g) => g.trim()).filter(Boolean) : [];
     const checkbox = (g) => '<label class="chk"><input type="checkbox" name="group" value="' + esc(g) + '"> ' + esc(g) + '</label>';
     const picker = (groups) => groups.map(checkbox).join('');
 
     if (iso && admin) {
-      const addGroups = allGroups.filter((g) => !isoGroups.includes(g));
-      const addForm = addGroups.length
-        ? '<form method="post" action="' + base + '/isolate" class="inline">' +
-          '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
-          '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-          '<div class="group-picker"><span class="muted">Add:</span>' + picker(addGroups) + '</div>' +
-          '<button class="btn" type="submit">Add selected</button></form>'
-        : '<div class="sub muted">All allowed groups are already added.</div>';
-      const removeForm = isoGroups.length > 1
-        ? '<form method="post" action="' + base + '/remove-groups" class="inline">' +
-          '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
-          '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-          '<div class="group-picker"><span class="muted">Remove:</span>' + picker(isoGroups) + '</div>' +
-          '<button class="btn danger" type="submit">Remove selected</button></form>'
-        : '<div class="sub muted">Use Release to remove the last group.</div>';
-      action = '<div class="group-editor">' +
-        '<div class="chips">' + isoGroups.map((g) => badge(g, 'b-lock')).join(' ') + '</div>' +
-        addForm + removeForm +
-        '<form method="post" action="' + base + '/release" class="inline">' +
-        '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
-        '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<button class="btn danger" type="submit">Release</button></form></div>';
+      action = '<a class="btn" href="#group-' + esc(n.addr.replace(/\./g, '-')) + '">Manage groups</a>';
     } else if (iso) {
       action = '<span class="muted">Admin required</span>';
     } else if (admin) {
@@ -192,6 +171,37 @@ function renderPage(base, st, me, admin, flash, audit) {
     '<td>' + (a.group ? badge(a.group, 'b-lock') : '<span class="muted">-</span>') + '</td>' +
     '<td>' + esc(a.result) + '</td></tr>').join('');
 
+  const groupAnchor = (addr) => 'group-' + String(addr).replace(/\./g, '-');
+  const chip = (n, g, removable) => '<span class="group-chip"><span>' + esc(g) + '</span>' +
+    (removable ? '<form method="post" action="' + base + '/remove-groups" class="chip-form">' +
+      '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+      '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+      '<input type="hidden" name="group" value="' + esc(g) + '">' +
+      '<button class="chip-x" type="submit" title="Remove ' + esc(g) + '">×</button></form>' : '') +
+    '</span>';
+  const addChip = (n, g) => '<form method="post" action="' + base + '/isolate" class="chip-form">' +
+    '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+    '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+    '<input type="hidden" name="group" value="' + esc(g) + '">' +
+    '<button class="chip-add" type="submit" title="Add ' + esc(g) + '">+ ' + esc(g) + '</button></form>';
+  const isolatedCards = (st.nodes || []).filter((n) => n.isolation).map((n) => {
+    const current = String(n.isolation.group || '').split(',').map((g) => g.trim()).filter(Boolean);
+    const available = allGroups.filter((g) => !current.includes(g));
+    const canRemove = current.length > 1;
+    return '<div class="group-card" id="' + groupAnchor(n.addr) + '">' +
+      '<div class="group-card-head"><div><strong>' + esc(n.addr) + '</strong> <span class="muted small">' + esc(n.host) + '</span></div>' +
+      badge(n.isolation.partition, 'b-lock') + '</div>' +
+      '<div class="sub">Current allowed groups</div>' +
+      '<div class="chips">' + current.map((g) => chip(n, g, canRemove)).join('') + '</div>' +
+      (canRemove ? '' : '<div class="sub muted">Use Release to remove the last group.</div>') +
+      '<div class="sub" style="margin-top:10px">Add groups</div>' +
+      '<div class="chips">' + (available.length ? available.map((g) => addChip(n, g)).join('') : '<span class="muted small">All allowed groups are already added.</span>') + '</div>' +
+      '<div style="margin-top:10px"><form method="post" action="' + base + '/release" class="inline">' +
+      '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+      '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+      '<button class="btn danger" type="submit">Release isolation</button></form></div></div>';
+  }).join('');
+
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Node Isolation · Tri EDA Cluster</title>' +
@@ -216,6 +226,13 @@ function renderPage(base, st, me, admin, flash, audit) {
     '.b-lock{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}' +
     'form.inline{display:flex;gap:6px;align-items:center;margin:0;flex-wrap:wrap}' +
     '.group-editor{display:flex;flex-direction:column;gap:6px;min-width:280px}' +
+    '.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}' +
+    '.group-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}' +
+    '.group-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}' +
+    '.group-chip{display:inline-flex;align-items:center;gap:4px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:999px;padding:2px 4px 2px 9px;font-size:12px;margin:2px}' +
+    '.chip-form{display:inline-flex;margin:0}' +
+    '.chip-x{border:0;background:transparent;color:#b91c1c;font-size:15px;line-height:1;cursor:pointer;padding:0 3px}' +
+    '.chip-add{border:1px dashed #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:2px 8px;font-size:12px;cursor:pointer;margin:2px}' +
     '.chips{display:flex;gap:4px;flex-wrap:wrap}' +
     '.group-picker{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:12px}' +
     '.chk{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}' +
@@ -250,6 +267,8 @@ function renderPage(base, st, me, admin, flash, audit) {
     '<div class="body hint">Isolation moves a node out of its shared partition and creates a dedicated partition with <code>AllowGroups=&lt;group1,group2,...&gt;</code>. ' +
     'Select one or more groups with the checkboxes; adding groups keeps existing groups. Removing a group does not affect running jobs; use Release to remove the last group. ' +
     'It does not drain the node or kill jobs. Group membership changes require <code>scontrol reconfigure</code> to take effect.</div></div>' +
+    '<div class="card" id="group-management"><h2>Group Management</h2><div class="body">' +
+      (isolatedCards || '<div class="muted">No isolated nodes.</div>') + '</div></div>' +
     '<div class="card"><h2>Partitions</h2><div class="body" style="padding:0">' +
     '<table><thead><tr><th>Partition</th><th>Nodes</th><th>AllowGroups</th><th>Default</th></tr></thead><tbody>' + partRows + '</tbody></table></div></div>' +
     (admin ? '<div class="card"><h2>Recent Actions</h2><div class="body" style="padding:0">' +
