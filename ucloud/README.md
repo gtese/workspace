@@ -127,6 +127,33 @@ def sign(params: dict, secret: str) -> str:
 
 ---
 
+## 4.5 模型服务平台（UAI-ModelVerse / AstraFlow 星图）账单怎么查
+
+**计费口径**（[官方价目表](https://github.com/UCloudDoc-Team/modelverse/blob/master/price.md)）：
+
+| 模块 | 计费方式 | 说明 |
+| --- | --- | --- |
+| 大模型 API 调用 | 按量后付费 | 按 token 计费；有 50 万 tokens 免费额度（2025-03-31 起正式收费）；**费用按请求结束时间归入小时账单，每小时结算一次** |
+| 生图 / 视频 / 语音 | 按量后付费 | 按张、按秒、按万字符计价 |
+| 模型微调 | 按量后付费 | 按训练时长（分钟级） |
+| 服务管理（自部署） | 预付费 | 按算力单元 × 副本数 |
+
+**账单在哪**：和云主机同一套计费，落在「费用中心 → 账单明细」里，只是产品维度不同（`ResourceType` 为模型服务相关值）。
+所以查法就是 UCloud 账单接口 + 按产品过滤，本目录的 `modelverse-bill.py` 已封装：
+
+```bash
+./modelverse-bill.py --months 2026-10,2026-11        # 按账期拉全量明细并做专项识别
+./modelverse-bill.py --csv reports/bill.csv          # 同时导出 CSV 供财务对账
+```
+
+脚本会做四件事：分页拉 `DescribeBillDetail` → 按 `ResourceType` 汇总 → 用关键词（uai / infer / modelverse / umv / token）识别模型服务行 → 交叉核对 `ListUnpaidOrders`（欠费订单）与 `GetBalance`。
+
+**三个实测坑**：
+
+1. `BillPeriod` 必须是**账期首日 00:00 的秒级时间戳**，传 `2026-11` 会报 `230 Params [BillPeriod] not available`；`BillingCycle`（YYYY-MM）在 `DescribeBillDetail` 上反而不认。
+2. 明细里的 `ItemDetails[].ProductName` 是 `${product_id_100105}` 这种**未翻译的占位符**，别拿它做产品过滤，用 `ResourceType`。
+3. `GetBillDataFileUrl`（整月账单文件下载）当前对新账号返回 `28060 parameter value error`，先用 `DescribeBillDetail` 翻页拿数。
+
 ## 5. 本目录的 `uapi.py`
 
 不需要装任何第三方包（标准库 `urllib` + `hashlib`）。
