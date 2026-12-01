@@ -152,10 +152,10 @@ sheet("按APIKey", ["API Key 名称", "金额", "占比", "token 量", "订单�
        for k, v in sorted(by_key.items(), key=lambda kv: -kv[1]["amount"])],
       [18, 12, 10, 16, 10], {2: "¥#,##0.00", 3: "0.0%"})
 
-ws_day = sheet("按日", ["日期", "金额", "请求数", "token 量"],
-               [[d, round(by_day[d]["amount"], 2), req_by_day.get(d, 0), by_day[d]["qty"]]
+ws_day = sheet("按日", ["日期", "金额", "请求数", "token 量", "图表标签"],
+               [[d, round(by_day[d]["amount"], 2), req_by_day.get(d, 0), by_day[d]["qty"], d[5:]]
                 for d in DAYS],
-               [12, 12, 10, 16], {2: "¥#,##0.00"})
+               [12, 12, 10, 16, 12], {2: "¥#,##0.00"})
 
 price_rows = collections.defaultdict(lambda: collections.Counter())
 for o in ORDERS:
@@ -178,7 +178,7 @@ sheet("对账", ["口径", "prompt 类 token", "output token", "说明"],
 ch = LineChart(); ch.title = "每日消费（元）"; ch.y_axis.title = "元"
 ch.height, ch.width = 8, 22
 ch.add_data(Reference(ws_day, min_col=2, min_row=1, max_row=ws_day.max_row), titles_from_data=True)
-ch.set_categories(Reference(ws_day, min_col=1, min_row=2, max_row=ws_day.max_row))
+ch.set_categories(Reference(ws_day, min_col=5, min_row=2, max_row=ws_day.max_row))
 ws_day.add_chart(ch, "G2")
 
 ws_model = wb["按模型"]
