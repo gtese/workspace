@@ -13,6 +13,7 @@ const cp = require('child_process');
 const querystring = require('querystring');
 
 const HELPER = '/usr/local/sbin/node-isolationctl';
+const SUDO = '/usr/bin/sudo';
 const CONFIG = '/etc/node-isolation/config.json';
 const BASE_RE = /^(\/pun\/sys\/node-isolation)/;
 const NODE_RE = /^[0-9a-zA-Z][0-9a-zA-Z.\-]*$/;
@@ -49,7 +50,8 @@ function execFileSafe(file, args, opts) {
   try {
     return { ok: true, out: cp.execFileSync(file, args, Object.assign({ encoding: 'utf8', maxBuffer: 8 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }, opts || {})) };
   } catch (e) {
-    return { ok: false, out: (e.stdout || '') + (e.stderr || ''), code: e.status };
+    const out = ((e.stdout || '') + (e.stderr || '')).trim() || e.message || String(e);
+    return { ok: false, out, code: e.status };
   }
 }
 
