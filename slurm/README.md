@@ -14,7 +14,7 @@
 
 ```text
 eda15x  Default=YES  Nodes=172.16.50.[150-153,155]
-node154             Nodes=172.16.50.154  AllowGroups=group_allstaffs,group_be_all,group_de_all,group_dedv,group_driver_all,group_dv_all,group_roots,group_support
+node154             Nodes=172.16.50.154  AllowGroups=group_de_all,group_dedv,group_driver_all,group_dv_all,group_v_turing_all
 ```
 
 > 131-133 已从 Slurm 移除，`eda` 分区已删除；150 已并入 `eda15x`。154 当前允许配置内多个组，可通过 OOD Node Isolation 页面增删。

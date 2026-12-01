@@ -29,6 +29,10 @@
     "group_be_all",
     "group_de_all",
     "group_dv_all",
-    "group_driver_all"
+    "group_driver_all",
+    "group_v_turing_all",
+    "group_vip",
+    "group_3rd",
+    "group_v_turing"
   ]
 }
