@@ -124,20 +124,26 @@ function renderPage(base, st, me, admin, flash, audit) {
     const iso = n.isolation;
     const partsText = (n.partitions || []).join(', ') || '-';
     let action;
+    const groupOptions = (st.groups || []).map((g) => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
     if (iso && admin) {
-      action = '<form method="post" action="' + base + '/release" class="inline">' +
+      action = '<div class="actions">' +
+        '<form method="post" action="' + base + '/isolate" class="inline">' +
         '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
         '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<button class="btn danger" type="submit">Release</button></form>';
+        '<select name="group" multiple size="4" required>' + groupOptions + '</select>' +
+        '<button class="btn" type="submit">Add groups</button></form>' +
+        '<form method="post" action="' + base + '/release" class="inline">' +
+        '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+        '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+        '<button class="btn danger" type="submit">Release</button></form></div>';
     } else if (iso) {
       action = '<span class="muted">Admin required</span>';
     } else if (admin) {
-      const opts = (st.groups || []).map((g) => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
       action = '<form method="post" action="' + base + '/isolate" class="inline">' +
         '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
         '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<select name="group" required>' + opts + '</select>' +
-        '<button class="btn" type="submit">Isolate to group</button></form>';
+        '<select name="group" multiple size="4" required>' + groupOptions + '</select>' +
+        '<button class="btn" type="submit">Isolate to groups</button></form>';
     } else {
       action = '<span class="muted">—</span>';
     }
@@ -190,7 +196,9 @@ function renderPage(base, st, me, admin, flash, audit) {
     '.b-bad{background:#fef2f2;color:var(--bad);border-color:#fecaca}.b-mute{background:#f3f4f6;color:var(--muted);border-color:#e5e7eb}' +
     '.b-lock{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}' +
     'form.inline{display:flex;gap:6px;align-items:center;margin:0;flex-wrap:wrap}' +
+    '.actions{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}' +
     'select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px}' +
+    'select[multiple]{min-width:150px;height:76px}' +
     '.btn{border:1px solid var(--pri);background:var(--pri);color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer}' +
     '.btn:hover{opacity:.9}.btn.danger{background:#fff;color:var(--bad);border-color:#fecaca}' +
     '.flash{padding:10px 14px;border-radius:8px;margin-bottom:16px;font-size:13px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace}' +
@@ -215,8 +223,9 @@ function renderPage(base, st, me, admin, flash, audit) {
     '<div class="card"><h2>Nodes</h2><div class="body" style="padding:0">' +
     '<table><thead><tr><th>Node</th><th>State</th><th>Partitions</th><th>Isolation</th><th class="num">Running Jobs</th><th>Action</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>' +
-    '<div class="body hint">Isolation moves a node out of its shared partition and creates a dedicated partition with <code>AllowGroups=&lt;group&gt;</code>. ' +
-    'It does not drain the node or kill jobs; running jobs continue. Group membership changes require <code>scontrol reconfigure</code> to take effect.</div></div>' +
+    '<div class="body hint">Isolation moves a node out of its shared partition and creates a dedicated partition with <code>AllowGroups=&lt;group1,group2,...&gt;</code>. ' +
+    'Select one or more groups; adding groups to an already-isolated node keeps existing groups and running jobs continue. ' +
+    'It does not drain the node or kill jobs. Group membership changes require <code>scontrol reconfigure</code> to take effect.</div></div>' +
     '<div class="card"><h2>Partitions</h2><div class="body" style="padding:0">' +
     '<table><thead><tr><th>Partition</th><th>Nodes</th><th>AllowGroups</th><th>Default</th></tr></thead><tbody>' + partRows + '</tbody></table></div></div>' +
     (admin ? '<div class="card"><h2>Recent Actions</h2><div class="body" style="padding:0">' +
@@ -294,9 +303,11 @@ const server = http.createServer((req, res) => {
         res.end();
       };
       if (path === '/isolate') {
-        const group = String(form.group || '');
-        if (!GROUP_RE.test(group)) return send(res, 400, '<pre>Invalid group parameter</pre>');
-        const r = helper(['isolate', node, group], true);
+        let groups = Array.isArray(form.group) ? form.group : (form.group ? [form.group] : []);
+        groups = groups.map((g) => String(g).trim()).filter((g) => g.length > 0);
+        if (!groups.length) return send(res, 400, '<pre>Select at least one group</pre>');
+        if (!groups.every((g) => GROUP_RE.test(g))) return send(res, 400, '<pre>Invalid group parameter</pre>');
+        const r = helper(['isolate', node, groups.join(',')], true);
         let msg = r.out;
         try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
         return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);

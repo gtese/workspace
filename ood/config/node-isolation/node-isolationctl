@@ -9,14 +9,14 @@ node-isolationctl — 节点隔离（把某个节点单独划成一个只对指�
 
 机制（Slurm 20.11 没有节点级 ACL，只有分区级 AllowGroups）:
   * 隔离  = 1) 把节点从所有“共享分区”的 Nodes 列表里摘掉
-            2) 单建一个只含该节点的分区，并加 AllowGroups=<组>
+            2) 单建一个只含该节点的分区，并加 AllowGroups=<组[,组...]>
   * 解除  = 反向：删除该独占分区，把节点加回 home 分区
   * 只做 scontrol update/create/delete + reconfigure，不重启任何服务，
     不 drain、不杀作业；正在运行的作业继续跑完。
 
 子命令:
   status                                -> JSON，供 Web 界面展示
-  isolate <node> <group> [--dry-run]    -> 隔离（幂等）
+  isolate <node> <group[,group...]> [--dry-run] -> 隔离/追加组（幂等）
   release <node> [--dry-run]            -> 解除隔离（幂等）
   groups                                -> JSON，可选的组列表
   audit [N]                             -> JSON，最近 N 条操作审计
@@ -431,16 +431,21 @@ def apply_conf(conf, new_conf, expect_nodes, expect_groups, removed, dry_run):
     return backup
 
 
-def cmd_isolate(conf_path, cfg_path, node_arg, group, dry_run):
+def cmd_isolate(conf_path, cfg_path, node_arg, group_arg, dry_run):
     cfg = Config(cfg_path)
-    if not GROUP_RE.match(group or ""):
-        die("组名非法: %r" % group)
-    try:
-        grp.getgrnam(group)
-    except KeyError:
-        die("组 %s 在本机不存在（slurmctld 用本机 NSS 判组）" % group)
-    if cfg.allowed_groups and group not in cfg.allowed_groups:
-        die("组 %s 不在允许列表 allowed_groups 内（可改 /etc/node-isolation/config.json）" % group)
+    groups = [g.strip() for g in (group_arg or "").split(",") if g.strip()]
+    if not groups:
+        die("至少需要一个组名")
+    groups = sorted(set(groups))
+    for group in groups:
+        if not GROUP_RE.match(group):
+            die("组名非法: %r" % group)
+        try:
+            grp.getgrnam(group)
+        except KeyError:
+            die("组 %s 在本机不存在（slurmctld 用本机 NSS 判组）" % group)
+        if cfg.allowed_groups and group not in cfg.allowed_groups:
+            die("组 %s 不在允许列表 allowed_groups 内（可改 /etc/node-isolation/config.json）" % group)
 
     conf = SlurmConf(conf_path)
     node = resolve_node(conf, cfg, node_arg)
@@ -449,11 +454,18 @@ def cmd_isolate(conf_path, cfg_path, node_arg, group, dry_run):
     current = isolation_partition(parts, node)
     target = current["name"] if current else cfg.prefix + conf.node_entries()[node]["host"]
 
-    if current and current["allow_groups"] == group:
-        msg = "节点 %s 已经是隔离状态（分区 %s，组 %s），无需改动" % (node, target, group)
-        audit(actor_name(), "isolate", node, group, "noop", msg)
-        print(json.dumps({"ok": True, "noop": True, "message": msg}, ensure_ascii=False))
-        return
+    current_groups = []
+    if current:
+        current_groups = [g.strip() for g in (current["allow_groups"] or "").split(",") if g.strip()]
+        if set(groups).issubset(set(current_groups)):
+            msg = "节点 %s 已隔离（分区 %s），允许组已包含: %s；无需改动" % (
+                node, target, ",".join(current_groups))
+            audit(actor_name(), "isolate", node, ",".join(current_groups), "noop", msg)
+            print(json.dumps({"ok": True, "noop": True, "message": msg}, ensure_ascii=False))
+            return
+
+    merged_groups = sorted(set(current_groups) | set(groups)) if current else groups
+    group_attr = ",".join(merged_groups)
 
     new = conf.clone()
     expect, expect_groups = {}, {}
@@ -467,20 +479,24 @@ def cmd_isolate(conf_path, cfg_path, node_arg, group, dry_run):
         expect[p["name"]] = rest
 
     if current:
-        new.set_partition_groups(target, group)
+        new.set_partition_groups(target, group_attr)
     else:
-        new.append_partition(target, node, group, cfg.max_time)
+        new.append_partition(target, node, group_attr, cfg.max_time)
     expect[target] = [node]
-    expect_groups[target] = group
+    expect_groups[target] = group_attr
 
     print("".join(difflib.unified_diff(conf.render().splitlines(True), new.render().splitlines(True),
                                        fromfile=conf_path + " (current)", tofile=conf_path + " (target)")))
     backup = apply_conf(conf, new, expect, expect_groups, [], dry_run)
-    msg = "节点 %s 已隔离：分区 %s 仅 %s 成员可提交" % (node, target, group)
+    if current:
+        msg = "节点 %s 的隔离分区 %s 已追加组：%s（当前允许组: %s）" % (
+            node, target, ",".join(groups), group_attr)
+    else:
+        msg = "节点 %s 已隔离：分区 %s 允许组: %s" % (node, target, group_attr)
     if dry_run:
         msg = "[dry-run] " + msg
-    audit(actor_name(), "isolate", node, group, "dry-run" if dry_run else "ok", msg)
-    print(json.dumps({"ok": True, "node": node, "partition": target, "group": group,
+    audit(actor_name(), "isolate", node, group_attr, "dry-run" if dry_run else "ok", msg)
+    print(json.dumps({"ok": True, "node": node, "partition": target, "group": group_attr,
                       "backup": backup, "message": msg}, ensure_ascii=False))
 
 
@@ -564,7 +580,7 @@ def main(argv):
         cmd_groups(cfg_path)
     elif action == "isolate":
         if len(rest) != 3:
-            die("用法: isolate <node> <group> [--dry-run]")
+            die("用法: isolate <node> <group[,group...]> [--dry-run]")
         cmd_isolate(conf_path, cfg_path, rest[1], rest[2], dry_run)
     elif action == "release":
         if len(rest) != 2:
