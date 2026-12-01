@@ -8,16 +8,16 @@
 |---|---|---|---|
 | 控制/提交 | trivm123 | 172.16.50.123 | slurmctld / slurmdbd / OOD |
 | 计算节点 | eda150 | 172.16.50.150 | 384 核 / 400 GB |
-| 计算节点 | eda151-155 | 172.16.50.151-155 | 112 核 / 1900 GB（154 为 group_dedv 独占）|
+| 计算节点 | eda151-155 | 172.16.50.151-155 | 112 核 / 1900 GB（154 使用 node154 分区）|
 
 分区：
 
 ```text
 eda15x  Default=YES  Nodes=172.16.50.[150-153,155]
-node154             Nodes=172.16.50.154  AllowGroups=group_dedv
+node154             Nodes=172.16.50.154  AllowGroups=group_allstaffs,group_be_all,group_de_all,group_dedv,group_driver_all,group_dv_all,group_roots,group_support
 ```
 
-> 131-133 已从 Slurm 移除，`eda` 分区已删除；150 已并入 `eda15x`。154 仅 `group_dedv` 可提交。
+> 131-133 已从 Slurm 移除，`eda` 分区已删除；150 已并入 `eda15x`。154 当前允许配置内多个组，可通过 OOD Node Isolation 页面增删。
 
 ## 2. 手册
 
@@ -83,3 +83,4 @@ scontrol reconfigure
 - 2026-11-11：OOD 桌面和节点选择完善
 - 2026-11-25：154 建立 `node154` 独占分区（仅 group_dedv）
 - 2026-11-26：移除 131-133、删除 `eda` 分区；150 并入 `eda15x`。变更期间原有运行作业被取消，后续须先排空队列并确认
+- 2026-12-01：154/node154 在保留 group_dedv 基础上增加配置内其他组；通过 OOD Node Isolation 管理，未中断运行作业

@@ -13,7 +13,7 @@
 - 用户填写 **Memory (GB)**，提交自动转成 `--mem=<N>G`
 - 固定 `--nodes=1`，不允许多节点桌面
 - 所有作业（含 Desktop）最长 128 小时
-- 节点分区：150/151/152/153/155 使用 `eda15x`；154 使用 `node154`（仅 `group_dedv` 成员可提交）
+- 节点分区：150/151/152/153/155 使用 `eda15x`；154 使用 `node154`（当前允许配置内的多个组，可在 Node Isolation 页面增删）
 - 首页新增集群概览：节点数、用户数、当前/历史作业、CPU、可用 CPU、总内存与可用内存、今天/本周/本月作业、Top 3 用户、平均负载、节点 CPU/内存使用率与节点明细
 - Active Jobs 增加 Submit Time、Start Time、Partition/Host/Memory/CPUs 列，以及 Stop、Remove from List 操作
 - 新增 Node Isolation 管理应用：可一次选择**多个 AD 组**隔离节点（`AllowGroups=a,b,...`）；已隔离节点使用图形化 group chips 添加/移除组，带审计，不中断运行作业
@@ -82,7 +82,7 @@ code/dashboard/                # 首页统计、Active Jobs 定制源码
 ## 7. 2026-11-26 状态更新
 
 - Slurm 节点：150-155；131-133 已移除，`eda` 分区已删除；150 已并入 `eda15x`。
-- `node154` 仍为 154 独占分区，仅 `group_dedv` 可提交。
+- `node154` 仍为 154 独占分区；当前允许配置内多个组，可通过 Node Isolation 页面增删。
 - OOD 首页新增集群概览；Active Jobs 支持停作业/从列表移除；Node Isolation 应用已上线。
 - 注意：应用 Slurm 节点/分区变更时，原有运行作业被取消；后续变更须先排空队列并获得确认。
 
