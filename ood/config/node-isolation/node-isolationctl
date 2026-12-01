@@ -17,6 +17,7 @@ node-isolationctl — 节点隔离（把某个节点单独划成一个只对指�
 子命令:
   status                                -> JSON，供 Web 界面展示
   isolate <node> <group[,group...]> [--dry-run] -> 隔离/追加组（幂等）
+  remove-groups <node> <group[,group...]> [--dry-run] -> 从隔离分区移除组（幂等）
   release <node> [--dry-run]            -> 解除隔离（幂等）
   groups                                -> JSON，可选的组列表
   audit [N]                             -> JSON，最近 N 条操作审计
@@ -500,6 +501,53 @@ def cmd_isolate(conf_path, cfg_path, node_arg, group_arg, dry_run):
                       "backup": backup, "message": msg}, ensure_ascii=False))
 
 
+def cmd_remove_groups(conf_path, cfg_path, node_arg, group_arg, dry_run):
+    cfg = Config(cfg_path)
+    groups = [g.strip() for g in (group_arg or "").split(",") if g.strip()]
+    if not groups:
+        die("至少需要一个组名")
+    groups = sorted(set(groups))
+    for group in groups:
+        if not GROUP_RE.match(group):
+            die("组名非法: %r" % group)
+
+    conf = SlurmConf(conf_path)
+    node = resolve_node(conf, cfg, node_arg)
+    parts = conf.partitions()
+    current = isolation_partition(parts, node)
+    if not current:
+        msg = "节点 %s 当前不是隔离状态，无需移除组" % node
+        audit(actor_name(), "remove_groups", node, ",".join(groups), "noop", msg)
+        print(json.dumps({"ok": True, "noop": True, "message": msg}, ensure_ascii=False))
+        return
+
+    current_groups = [g.strip() for g in (current["allow_groups"] or "").split(",") if g.strip()]
+    remaining = sorted(set(current_groups) - set(groups))
+    if remaining == sorted(set(current_groups)):
+        msg = "节点 %s 的隔离分区 %s 不包含所选组，无需改动" % (node, current["name"])
+        audit(actor_name(), "remove_groups", node, ",".join(groups), "noop", msg)
+        print(json.dumps({"ok": True, "noop": True, "message": msg}, ensure_ascii=False))
+        return
+    if not remaining:
+        die("不能移除最后一个组；如需取消隔离，请使用 Release")
+
+    target = current["name"]
+    group_attr = ",".join(remaining)
+    new = conf.clone()
+    new.set_partition_groups(target, group_attr)
+
+    print("".join(difflib.unified_diff(conf.render().splitlines(True), new.render().splitlines(True),
+                                       fromfile=conf_path + " (current)", tofile=conf_path + " (target)")))
+    backup = apply_conf(conf, new, {target: [node]}, {target: group_attr}, [], dry_run)
+    msg = "节点 %s 的隔离分区 %s 已移除组：%s（当前允许组: %s）" % (
+        node, target, ",".join(groups), group_attr)
+    if dry_run:
+        msg = "[dry-run] " + msg
+    audit(actor_name(), "remove_groups", node, group_attr, "dry-run" if dry_run else "ok", msg)
+    print(json.dumps({"ok": True, "node": node, "partition": target, "group": group_attr,
+                      "backup": backup, "message": msg}, ensure_ascii=False))
+
+
 def cmd_release(conf_path, cfg_path, node_arg, dry_run):
     cfg = Config(cfg_path)
     conf = SlurmConf(conf_path)
@@ -582,6 +630,10 @@ def main(argv):
         if len(rest) != 3:
             die("用法: isolate <node> <group[,group...]> [--dry-run]")
         cmd_isolate(conf_path, cfg_path, rest[1], rest[2], dry_run)
+    elif action == "remove-groups":
+        if len(rest) != 3:
+            die("用法: remove-groups <node> <group[,group...]> [--dry-run]")
+        cmd_remove_groups(conf_path, cfg_path, rest[1], rest[2], dry_run)
     elif action == "release":
         if len(rest) != 2:
             die("用法: release <node> [--dry-run]")

@@ -124,14 +124,30 @@ function renderPage(base, st, me, admin, flash, audit) {
     const iso = n.isolation;
     const partsText = (n.partitions || []).join(', ') || '-';
     let action;
-    const groupOptions = (st.groups || []).map((g) => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
+    const allGroups = st.groups || [];
+    const isoGroups = iso ? String(iso.group || '').split(',').map((g) => g.trim()).filter(Boolean) : [];
+    const checkbox = (g) => '<label class="chk"><input type="checkbox" name="group" value="' + esc(g) + '"> ' + esc(g) + '</label>';
+    const picker = (groups) => groups.map(checkbox).join('');
+
     if (iso && admin) {
-      action = '<div class="actions">' +
-        '<form method="post" action="' + base + '/isolate" class="inline">' +
-        '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
-        '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<select name="group" multiple size="4" required>' + groupOptions + '</select>' +
-        '<button class="btn" type="submit">Add groups</button></form>' +
+      const addGroups = allGroups.filter((g) => !isoGroups.includes(g));
+      const addForm = addGroups.length
+        ? '<form method="post" action="' + base + '/isolate" class="inline">' +
+          '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+          '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+          '<div class="group-picker"><span class="muted">Add:</span>' + picker(addGroups) + '</div>' +
+          '<button class="btn" type="submit">Add selected</button></form>'
+        : '<div class="sub muted">All allowed groups are already added.</div>';
+      const removeForm = isoGroups.length > 1
+        ? '<form method="post" action="' + base + '/remove-groups" class="inline">' +
+          '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+          '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
+          '<div class="group-picker"><span class="muted">Remove:</span>' + picker(isoGroups) + '</div>' +
+          '<button class="btn danger" type="submit">Remove selected</button></form>'
+        : '<div class="sub muted">Use Release to remove the last group.</div>';
+      action = '<div class="group-editor">' +
+        '<div class="chips">' + isoGroups.map((g) => badge(g, 'b-lock')).join(' ') + '</div>' +
+        addForm + removeForm +
         '<form method="post" action="' + base + '/release" class="inline">' +
         '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
         '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
@@ -139,11 +155,12 @@ function renderPage(base, st, me, admin, flash, audit) {
     } else if (iso) {
       action = '<span class="muted">Admin required</span>';
     } else if (admin) {
-      action = '<form method="post" action="' + base + '/isolate" class="inline">' +
+      action = '<div class="group-editor">' +
+        '<form method="post" action="' + base + '/isolate" class="inline">' +
         '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
         '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<select name="group" multiple size="4" required>' + groupOptions + '</select>' +
-        '<button class="btn" type="submit">Isolate to groups</button></form>';
+        '<div class="group-picker">' + picker(allGroups) + '</div>' +
+        '<button class="btn" type="submit">Isolate selected groups</button></form></div>';
     } else {
       action = '<span class="muted">—</span>';
     }
@@ -196,6 +213,11 @@ function renderPage(base, st, me, admin, flash, audit) {
     '.b-bad{background:#fef2f2;color:var(--bad);border-color:#fecaca}.b-mute{background:#f3f4f6;color:var(--muted);border-color:#e5e7eb}' +
     '.b-lock{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}' +
     'form.inline{display:flex;gap:6px;align-items:center;margin:0;flex-wrap:wrap}' +
+    '.group-editor{display:flex;flex-direction:column;gap:6px;min-width:280px}' +
+    '.chips{display:flex;gap:4px;flex-wrap:wrap}' +
+    '.group-picker{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:12px}' +
+    '.chk{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}' +
+    '.chk input{margin:0}' +
     '.actions{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}' +
     'select{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px}' +
     'select[multiple]{min-width:150px;height:76px}' +
@@ -224,7 +246,7 @@ function renderPage(base, st, me, admin, flash, audit) {
     '<table><thead><tr><th>Node</th><th>State</th><th>Partitions</th><th>Isolation</th><th class="num">Running Jobs</th><th>Action</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="body hint">Isolation moves a node out of its shared partition and creates a dedicated partition with <code>AllowGroups=&lt;group1,group2,...&gt;</code>. ' +
-    'Select one or more groups; adding groups to an already-isolated node keeps existing groups and running jobs continue. ' +
+    'Select one or more groups with the checkboxes; adding groups keeps existing groups. Removing a group does not affect running jobs; use Release to remove the last group. ' +
     'It does not drain the node or kill jobs. Group membership changes require <code>scontrol reconfigure</code> to take effect.</div></div>' +
     '<div class="card"><h2>Partitions</h2><div class="body" style="padding:0">' +
     '<table><thead><tr><th>Partition</th><th>Nodes</th><th>AllowGroups</th><th>Default</th></tr></thead><tbody>' + partRows + '</tbody></table></div></div>' +
@@ -308,6 +330,16 @@ const server = http.createServer((req, res) => {
         if (!groups.length) return send(res, 400, '<pre>Select at least one group</pre>');
         if (!groups.every((g) => GROUP_RE.test(g))) return send(res, 400, '<pre>Invalid group parameter</pre>');
         const r = helper(['isolate', node, groups.join(',')], true);
+        let msg = r.out;
+        try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
+        return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+      }
+      if (path === '/remove-groups') {
+        let groups = Array.isArray(form.group) ? form.group : (form.group ? [form.group] : []);
+        groups = groups.map((g) => String(g).trim()).filter((g) => g.length > 0);
+        if (!groups.length) return send(res, 400, '<pre>Select at least one group</pre>');
+        if (!groups.every((g) => GROUP_RE.test(g))) return send(res, 400, '<pre>Invalid group parameter</pre>');
+        const r = helper(['remove-groups', node, groups.join(',')], true);
         let msg = r.out;
         try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
         return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
