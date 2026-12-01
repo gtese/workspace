@@ -28,6 +28,7 @@ node154             Nodes=172.16.50.154  AllowGroups=group_de_all,group_dedv,gro
 | [提交作业指南](docs/06-提交作业指南.md) | EDA 作业示例与错误处理 |
 | [Innovus 图形界面脚本注释指南](docs/08-Innovus图形界面脚本注释指南.md) | `innovus-gui-15x.sh` 逐段注解、参数速查、排错、二次开发 |
 | [配置文件说明](docs/04-配置文件.md) | slurm.conf、cgroup、OOD、SELinux、防火墙 |
+| [服务器角色与计算性能汇报](docs/服务器角色与计算性能汇报-20261201.md) | 131-133/150-155 角色、硬件规格、性能基准与调度建议 |
 | [2026-11-26 节点与分区调整](docs/2026-11-26-节点与分区调整.md) | 移除 131-133、删除 eda、150 并入 eda15x、作业影响说明 |
 | [Slurm 与 OOD 用户操作手册](../ood/docs/Slurm与OOD用户操作手册.md) | 登录、命令行作业、GUI 桌面、FAQ |
 
