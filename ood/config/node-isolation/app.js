@@ -7,6 +7,7 @@
 'use strict';
 
 const http = require('http');
+const net = require('net');
 const fs = require('fs');
 const crypto = require('crypto');
 const cp = require('child_process');
@@ -14,6 +15,7 @@ const querystring = require('querystring');
 
 const HELPER = '/usr/local/sbin/node-isolationctl';
 const SUDO = '/usr/bin/sudo';
+const API_SOCKET = '/run/node-isolation.sock';
 const CONFIG = '/etc/node-isolation/config.json';
 const BASE_RE = /^(\/pun\/sys\/node-isolation)/;
 const NODE_RE = /^[0-9a-zA-Z][0-9a-zA-Z.\-]*$/;
@@ -56,9 +58,35 @@ function execFileSafe(file, args, opts) {
 }
 
 function helper(args, useSudo) {
-  const cmd = useSudo ? 'sudo' : HELPER;
+  const cmd = useSudo ? SUDO : HELPER;
   const argv = useSudo ? ['-n', HELPER].concat(args) : args;
   return execFileSafe(cmd, argv);
+}
+
+function apiAction(action, payload, cb) {
+  const body = JSON.stringify(Object.assign({ action }, payload || {})) + '\n';
+  let out = '';
+  let finished = false;
+  const finish = (result) => {
+    if (finished) return;
+    finished = true;
+    cb(result);
+  };
+  const req = net.connect(API_SOCKET, () => req.write(body));
+  req.setTimeout(65000, () => {
+    req.destroy();
+    finish({ ok: false, out: 'Node Isolation API timeout', code: 0 });
+  });
+  req.on('data', (c) => out += c);
+  req.on('end', () => {
+    try {
+      const r = JSON.parse(out);
+      finish({ ok: !!r.ok, out: r.out || '', code: r.code || 0 });
+    } catch (e) {
+      finish({ ok: false, out: out || ('Node Isolation API unavailable: ' + e.message), code: 0 });
+    }
+  });
+  req.on('error', (e) => finish({ ok: false, out: 'Node Isolation API unavailable: ' + e.message, code: 0 }));
 }
 
 function status() {
@@ -68,7 +96,7 @@ function status() {
 }
 
 function auditEntries(limit) {
-  const r = helper(['audit', String(limit)], true);
+  const r = helper(['audit', String(limit)], false);
   if (!r.ok) return [];
   try { return JSON.parse(r.out).entries || []; } catch (e) { return []; }
 }
@@ -365,26 +393,29 @@ const server = http.createServer((req, res) => {
         groups = groups.map((g) => String(g).trim()).filter((g) => g.length > 0);
         if (!groups.length) return send(res, 400, '<pre>Select at least one group</pre>');
         if (!groups.every((g) => GROUP_RE.test(g))) return send(res, 400, '<pre>Invalid group parameter</pre>');
-        const r = helper(['isolate', node, groups.join(',')], true);
-        let msg = r.out;
-        try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
-        return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        return apiAction('isolate', { node, groups }, (r) => {
+          let msg = r.out;
+          try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
+          redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        });
       }
       if (path === '/remove-groups') {
         let groups = Array.isArray(form.group) ? form.group : (form.group ? [form.group] : []);
         groups = groups.map((g) => String(g).trim()).filter((g) => g.length > 0);
         if (!groups.length) return send(res, 400, '<pre>Select at least one group</pre>');
         if (!groups.every((g) => GROUP_RE.test(g))) return send(res, 400, '<pre>Invalid group parameter</pre>');
-        const r = helper(['remove-groups', node, groups.join(',')], true);
-        let msg = r.out;
-        try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
-        return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        return apiAction('remove-groups', { node, groups }, (r) => {
+          let msg = r.out;
+          try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
+          redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        });
       }
       if (path === '/release') {
-        const r = helper(['release', node], true);
-        let msg = r.out;
-        try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
-        return redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        return apiAction('release', { node }, (r) => {
+          let msg = r.out;
+          try { msg = JSON.parse(r.out).message || r.out; } catch (e) { /* keep raw */ }
+          redirect(r.ok, (r.ok ? '' : 'Operation failed: ') + msg);
+        });
       }
       return send(res, 404, '<pre>404</pre>');
     });

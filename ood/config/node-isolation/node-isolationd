@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# Root-owned local API for the OOD Node Isolation app.
+# Uses a Unix stream socket; the web app never calls sudo.
+import json
+import os
+import pwd
+import grp
+import re
+import socket
+import socketserver
+import struct
+import subprocess
+import sys
+
+SOCKET_PATH = '/run/node-isolation.sock'
+CONFIG_PATH = '/etc/node-isolation/config.json'
+HELPER = '/usr/local/sbin/node-isolationctl'
+NODE_RE = re.compile(r'^[0-9A-Za-z][0-9A-Za-z.\-]*$')
+GROUP_RE = re.compile(r'^[0-9A-Za-z_][0-9A-Za-z_.\-]*$')
+
+
+def load_config():
+    with open(CONFIG_PATH, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def peer_credentials(conn):
+    raw = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize('3i'))
+    _pid, uid, gid = struct.unpack('3i', raw)
+    try:
+        user = pwd.getpwuid(uid).pw_name
+    except KeyError:
+        return str(uid), set()
+    try:
+        gids = os.getgrouplist(user, gid)
+    except Exception:
+        gids = [gid]
+    names = set()
+    for item in gids:
+        try:
+            names.add(grp.getgrgid(item).gr_name)
+        except KeyError:
+            pass
+    return user, names
+
+
+class Handler(socketserver.StreamRequestHandler):
+    def handle(self):
+        try:
+            line = self.rfile.readline(65536)
+            if not line:
+                return
+            payload = json.loads(line.decode('utf-8'))
+            cfg = load_config()
+            user, user_groups = peer_credentials(self.connection)
+            if not (user_groups & set(cfg.get('admin_groups', []))):
+                resp = {'ok': False, 'out': 'Admin privileges required (caller=%s)' % user, 'code': 403}
+            else:
+                resp = self.dispatch(payload, user)
+        except Exception as exc:
+            resp = {'ok': False, 'out': 'API error: %s' % exc, 'code': 500}
+        try:
+            self.wfile.write((json.dumps(resp, ensure_ascii=False) + '\n').encode('utf-8'))
+        except Exception:
+            pass
+
+    def dispatch(self, payload, user):
+        action = str(payload.get('action', ''))
+        node = str(payload.get('node', ''))
+        groups = payload.get('groups', [])
+        if isinstance(groups, str):
+            groups = [g.strip() for g in groups.split(',') if g.strip()]
+        if not isinstance(groups, list):
+            return {'ok': False, 'out': 'groups must be a list', 'code': 400}
+        groups = [str(g).strip() for g in groups if str(g).strip()]
+
+        if action not in ('isolate', 'remove-groups', 'release', 'audit'):
+            return {'ok': False, 'out': 'Invalid action', 'code': 400}
+        if action in ('isolate', 'remove-groups', 'release') and not NODE_RE.match(node):
+            return {'ok': False, 'out': 'Invalid node', 'code': 400}
+        if action in ('isolate', 'remove-groups') and not groups:
+            return {'ok': False, 'out': 'Select at least one group', 'code': 400}
+        if any(not GROUP_RE.match(g) for g in groups):
+            return {'ok': False, 'out': 'Invalid group', 'code': 400}
+
+        if action in ('isolate', 'remove-groups'):
+            args = [HELPER, action, node, ','.join(groups)]
+        elif action == 'release':
+            args = [HELPER, 'release', node]
+        else:
+            args = [HELPER, 'audit', str(payload.get('limit', 10))]
+
+        env = os.environ.copy()
+        env['SUDO_USER'] = user
+        env.pop('SUDO_UID', None)
+        try:
+            proc = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, env=env, timeout=60)
+        except Exception as exc:
+            return {'ok': False, 'out': 'Helper failed: %s' % exc, 'code': 500}
+        out = (proc.stdout or '') + (proc.stderr or '')
+        return {'ok': proc.returncode == 0, 'out': out, 'code': proc.returncode}
+
+
+class ThreadingUnixServer(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
+    daemon_threads = True
+
+
+def main():
+    try:
+        os.unlink(SOCKET_PATH)
+    except FileNotFoundError:
+        pass
+    server = ThreadingUnixServer(SOCKET_PATH, Handler)
+    os.chmod(SOCKET_PATH, 0o666)
+    server.serve_forever()
+
+
+if __name__ == '__main__':
+    main()

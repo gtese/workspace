@@ -46,7 +46,7 @@ config/myjobs-env
 config/custom.css
 config/ood-jobctl
 config/ood-jobctl.sudoers
-config/node-isolation/         # app.js / manifest / config / helper / sudoers
+config/node-isolation/         # app.js / manifest / config / helper / sudoers / node-isolationd / service
 code/dashboard/                # 首页统计、Active Jobs 定制源码
 ```
 
