@@ -56,6 +56,34 @@ python3 extract.py
 
 优化杠杆（详见报表「情景测算」）：全部挪到谷时省 $53.30（-43%）；上下文压缩 30% 省 $36.89；两者叠加省 $74.20。缓存若失效，成本会从 $123 涨到 $2,190（**18 倍**）——缓存是当前最重要且已在生效的风控手段。
 
+
+## 官方 API 能拿到什么（DeepSeek）
+
+| 需求 | 官方支持 | 说明 |
+| --- | --- | --- |
+| 账户余额 | ✅ `GET https://api.deepseek.com/user/balance` | 唯一开放的消费相关接口，返回 `total_balance` / `granted_balance` / `topped_up_balance`，多币种 |
+| 每日用量、token 数 | ❌ 无 API | 只能在 platform.deepseek.com 控制台的用量页面查看 |
+| 账单明细、逐调用记录 | ❌ 无 API | 控制台提供充值/扣费记录，不提供按 API key 的消耗拆分 |
+| 分 key / 分项目消耗 | ❌ | 需要自建网关（one-api / new-api / LiteLLM）或用云厂商代购（百炼、ModelVerse） |
+
+实测：`/user/usage`、`/dashboard/billing/usage` 均返回 404，只有 `/user/balance` 可用。
+
+### 补丁方案：余额快照对账
+
+既然没有用量 API，就用「余额快照 + 本地 token 估算」两条口径互相校准：
+
+```bash
+./balance.py snap                    # 抓一次余额（建议每天 cron 一次）
+./balance.py show                    # 余额历史与相邻快照的扣费
+./balance.py reconcile --since 2026-11-01 --until 2026-12-01
+```
+
+- 余额口径：相邻快照的余额差 = 该区间真实扣费（权威，但受充值干扰）
+- 估算口径：本目录 `extract.py` + `pricing.json` 复算（有明细，但是估算）
+- 两者偏差超过 5% 时，说明价目表或峰谷/节假日假设需要更新
+
+cron 示例：`0 9 * * * ~/deepseek/workspace/ai-cost/balance.py snap`
+
 ## 与云账单的关系
 
 UCloud 账号（`../ucloud/`）2026-11 账单共 ¥8.61，全部是 uhost / eip / rssd，**没有模型服务类消费**；本报告的成本实际发生在 DeepSeek 官方平台（供 DSH 调用），两条账不要混算。
