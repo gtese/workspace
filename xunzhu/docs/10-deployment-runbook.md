@@ -30,7 +30,7 @@ edu-net（独立 bridge 172.19.0.0/16，与现有 v2txt 栈零共享）
 | nginx | `edu-nginx` | 128m | `./nginx/conf.d`、`./certs`、`./logs/nginx`、`./data/certbot` | TLS 终结、限流、SSE 反代 |
 | web | `edu-web` | 128m | 无 | 静态 dist，内网 80 |
 | api | `edu-api` | 1024m | `./data/files`、`./scripts` | FastAPI，2 workers |
-| 解析 worker | `edu-parse-worker` | 1536m | `./data/files` | `python -m app.workers.worker parse`，并发 1 |
+| 解析 worker | `edu-parse-worker` | 3072m | `./data/files` | `python -m app.workers.worker parse`，并发 1 |
 | （可选）realtime worker | — | — | — | 暂不启用；`/api/exercises/{id}/analyze` 当前由 API 内联 SSE |
 
 日志统一 `json-file`，`max-size=20m`、`max-file=3`；所有服务 `restart: unless-stopped`。
@@ -362,7 +362,7 @@ docker compose logs --tail=100 edu-api | grep -i vector
 
 ### 10.5 上传 413 / 504
 
-- nginx `client_max_body_size 300m`（单册上限），前端分片 8MB；
+- nginx `client_max_body_size 1024m`（单册上限 1GB），前端分片 8MB、增量 SHA-256；
 - `proxy_request_buffering off` 避免大文件先落 nginx 临时盘再转发；
 - `proxy_read_timeout 300s`；解析任务应走 RQ，不在请求内同步跑整册；
 - 检查磁盘余量：`df -h /`。

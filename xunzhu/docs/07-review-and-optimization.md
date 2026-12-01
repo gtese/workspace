@@ -40,7 +40,7 @@
 |---|---|---|---|
 | P0 | 登录 CSRF、JWT 7 天不可吊销 | 一次性 state（10 分钟、DB 持久化）；access 15 分钟 + refresh 7 天轮换；登出吊销会话 | ✅ |
 | P0 | 家长 IDOR | 所有孩子数据走 `parent_student` 关系校验，越权 404；审计留痕 | ✅ |
-| P0 | 200MB 上传路径穿越/超大包 | 服务端生成 upload_id；part 序号/大小/PDF magic/sha256 校验；存储目录 0700；key 白名单 | ✅ |
+| P0 | 1GB 上传路径穿越/超大包 | 服务端生成 upload_id；part 序号/大小/PDF magic/sha256 校验；存储目录 0700；key 白名单 | ✅ |
 | P0 | 管理员权限与审计缺失 | admin 路由独立角色依赖；改年级/角色/删教材/发码全部写 `audit_log` | ✅ |
 | P0 | AI 输出 XSS | 前端 DOMPurify 白名单 + KaTeX `trust:false`/禁 `\\href`；后端 prompts 限定 | ✅ |
 | P0 | 成本失控 | 日预算硬闸（503）+ 单用户每日讲解配额 + 每分钟限流（429）+ 用量台账 | ✅ |

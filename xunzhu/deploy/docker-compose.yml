@@ -193,7 +193,8 @@ services:
         condition: service_healthy
       edu-redis:
         condition: service_healthy
-    mem_limit: 1536m
+    # 单册最大 1GB：PyMuPDF 载入 + 200dpi 页渲染需要更大内存余量
+    mem_limit: 3072m
     networks: [edu-net]
     logging: *default-logging
 

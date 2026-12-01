@@ -135,7 +135,7 @@ def test_upload_init_rejects_bad_size_and_sha(client, admin):
         headers=headers,
         json={
             "filename": "a.pdf",
-            "size": 301 * 1024 * 1024,
+            "size": 1024 * 1024 * 1024 + 1,
             "sha256": _sha(PDF),
             "subject": "math",
             "grade": "高一",
@@ -273,3 +273,24 @@ def test_textbook_list_pagination_cap(client, admin):
     headers = _admin_headers(client, admin)
     assert client.get("/api/textbooks", headers=headers, params={"limit": 101}).status_code == 422
     assert client.get("/api/textbooks", headers=headers, params={"offset": -1}).status_code == 422
+
+
+def test_upload_init_accepts_1gb(client, admin):
+    headers = _admin_headers(client, admin)
+    size = 1000 * 1024 * 1024
+    resp = client.post(
+        "/api/textbooks/upload/init",
+        headers=headers,
+        json={
+            "filename": "big.pdf",
+            "size": size,
+            "sha256": "b" * 64,
+            "subject": "数学",
+            "grade": "8年级",
+            "title": "1GB 教材",
+        },
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["part_size"] == 8 * 1024 * 1024
+    assert body["parts"] == -(-size // (8 * 1024 * 1024))

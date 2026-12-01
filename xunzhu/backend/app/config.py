@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     storage_backend: str = "local"
     storage_local_dir: str = "./data/files"
 
-    max_upload_mb: int = 300
+    max_upload_mb: int = 1024
     max_image_mb: int = 8
     max_images_per_exercise: int = 9
     image_max_side: int = 2000

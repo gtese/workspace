@@ -75,12 +75,17 @@ export function previewUrl(file: File): string {
 }
 
 export async function fileSha256(file: File): Promise<string> {
+  // 1GB 教材不能整文件读入内存：用 hash-wasm 分片增量计算 SHA-256
   try {
-    const buffer = await file.arrayBuffer()
-    const digest = await crypto.subtle.digest('SHA-256', buffer)
-    return Array.from(new Uint8Array(digest))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('')
+    const { createSHA256 } = await import('hash-wasm')
+    const hasher = await createSHA256()
+    hasher.init()
+    const chunkSize = 4 * 1024 * 1024
+    for (let offset = 0; offset < file.size; offset += chunkSize) {
+      const buffer = await file.slice(offset, offset + chunkSize).arrayBuffer()
+      hasher.update(new Uint8Array(buffer))
+    }
+    return hasher.digest('hex')
   } catch {
     throw new Error('计算文件校验值失败，请更换浏览器后重试')
   }

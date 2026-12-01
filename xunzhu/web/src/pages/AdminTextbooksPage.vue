@@ -9,7 +9,7 @@
     <header class="tb-head">
       <div>
         <h1 class="page-title">教材</h1>
-        <p class="page-sub">PDF 分片上传（8MB）· 断点续传 · 解析进度</p>
+        <p class="page-sub">PDF 分片上传（8MB，单册 ≤1GB）· 断点续传 · 解析进度</p>
       </div>
     </header>
 
@@ -101,7 +101,7 @@
         <div class="upload-head">
           <div>
             <div class="upload-title">上传教材 PDF</div>
-            <div class="small muted">单册建议 ≤ 500MB，分片 8MB，失败可续传</div>
+            <div class="small muted">单册上限 1GB，分片 8MB，失败可续传</div>
           </div>
           <van-icon name="cross" size="20" @click="closeUpload" />
         </div>
@@ -267,6 +267,7 @@ const phase = ref<Phase>('idle')
 const uploadError = ref('')
 const uploadedParts = ref<number[]>([])
 const partIndices = ref<number[]>([])
+const MAX_TEXTBOOK_BYTES = 1024 * 1024 * 1024
 const partSize = ref(8 * 1024 * 1024)
 const chunkPercent = ref(0)
 const uploadId = ref('')
@@ -492,6 +493,10 @@ async function onFileChange(event: Event): Promise<void> {
   }
   if (file.size === 0) {
     uploadError.value = '文件为空，请重新导出 PDF'
+    return
+  }
+  if (file.size > MAX_TEXTBOOK_BYTES) {
+    uploadError.value = '单册教材不能超过 1GB'
     return
   }
   selectedFile.value = file
