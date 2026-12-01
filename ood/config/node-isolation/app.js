@@ -123,25 +123,20 @@ function oodCssLink() {
 
 function renderPage(base, st, me, admin, flash, audit) {
   const allGroups = st.groups || [];
+  const checkbox = (g) => '<label class="chk"><input type="checkbox" name="group" value="' + esc(g) + '"> ' + esc(g) + '</label>';
+  const picker = (groups) => groups.map(checkbox).join('');
   const rows = (st.nodes || []).map((n) => {
     const iso = n.isolation;
     const partsText = (n.partitions || []).join(', ') || '-';
     let action;
     const isoGroups = iso ? String(iso.group || '').split(',').map((g) => g.trim()).filter(Boolean) : [];
-    const checkbox = (g) => '<label class="chk"><input type="checkbox" name="group" value="' + esc(g) + '"> ' + esc(g) + '</label>';
-    const picker = (groups) => groups.map(checkbox).join('');
 
     if (iso && admin) {
       action = '<a class="btn" href="#group-' + esc(n.addr.replace(/\./g, '-')) + '">Manage groups</a>';
     } else if (iso) {
       action = '<span class="muted">Admin required</span>';
     } else if (admin) {
-      action = '<div class="group-editor">' +
-        '<form method="post" action="' + base + '/isolate" class="inline">' +
-        '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
-        '<input type="hidden" name="node" value="' + esc(n.addr) + '">' +
-        '<div class="group-picker">' + picker(allGroups) + '</div>' +
-        '<button class="btn" type="submit">Isolate selected groups</button></form></div>';
+      action = '<a class="btn" href="#shared-isolate">Isolate</a>';
     } else {
       action = '<span class="muted">—</span>';
     }
@@ -202,6 +197,20 @@ function renderPage(base, st, me, admin, flash, audit) {
       '<button class="btn danger" type="submit">Release isolation</button></form></div></div>';
   }).join('');
 
+  const sharedNodes = (st.nodes || []).filter((n) => !n.isolation);
+  const sharedCard = sharedNodes.length
+    ? '<div class="card" id="shared-isolate"><h2>Isolate a Shared Node</h2><div class="body">' +
+      '<form method="post" action="' + base + '/isolate">' +
+      '<input type="hidden" name="csrf" value="' + esc(flash.csrf) + '">' +
+      '<div class="form-row"><label for="shared-node-select">Node</label>' +
+      '<select id="shared-node-select" name="node" required>' +
+      sharedNodes.map((n) => '<option value="' + esc(n.addr) + '">' + esc(n.addr) + ' (' + esc(n.host) + ')</option>').join('') +
+      '</select></div>' +
+      '<div class="sub" style="margin-top:10px">Allowed groups (select one or more)</div>' +
+      '<div class="group-picker">' + picker(allGroups) + '</div>' +
+      '<div style="margin-top:10px"><button class="btn" type="submit">Isolate selected node</button></div>' +
+      '</form></div></div>'
+    : '';
   return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>Node Isolation · Tri EDA Cluster</title>' +
@@ -228,6 +237,8 @@ function renderPage(base, st, me, admin, flash, audit) {
     '.group-editor{display:flex;flex-direction:column;gap:6px;min-width:280px}' +
     '.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}' +
     '.group-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}' +
+    '.form-row{display:flex;gap:8px;align-items:center;margin:0}' +
+    '.form-row label{font-size:12px;color:var(--muted);min-width:38px}' +
     '.group-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}' +
     '.group-chip{display:inline-flex;align-items:center;gap:4px;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;border-radius:999px;padding:2px 4px 2px 9px;font-size:12px;margin:2px}' +
     '.chip-form{display:inline-flex;margin:0}' +
@@ -268,7 +279,7 @@ function renderPage(base, st, me, admin, flash, audit) {
     'Select one or more groups with the checkboxes; adding groups keeps existing groups. Removing a group does not affect running jobs; use Release to remove the last group. ' +
     'It does not drain the node or kill jobs. Group membership changes require <code>scontrol reconfigure</code> to take effect.</div></div>' +
     '<div class="card" id="group-management"><h2>Group Management</h2><div class="body">' +
-      (isolatedCards || '<div class="muted">No isolated nodes.</div>') + '</div></div>' +
+      (isolatedCards || '<div class="muted">No isolated nodes.</div>') + sharedCard + '</div></div>' +
     '<div class="card"><h2>Partitions</h2><div class="body" style="padding:0">' +
     '<table><thead><tr><th>Partition</th><th>Nodes</th><th>AllowGroups</th><th>Default</th></tr></thead><tbody>' + partRows + '</tbody></table></div></div>' +
     (admin ? '<div class="card"><h2>Recent Actions</h2><div class="body" style="padding:0">' +
