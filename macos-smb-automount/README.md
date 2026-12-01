@@ -48,5 +48,6 @@ umount "/Volumes/data_usershome"    # 可选：立即断开
 | 登录后没挂载 | 该会话没拿到票据：`klist` 检查，重新登录或 `kinit`；纯 SSH 会话不触发 LaunchAgent |
 | 挂载点是 `data_usershome-1` | 已有一个同名卷挂着，脚本会自动识别该后缀并链接正确路径 |
 | 访问报权限错误 | 票据过期或 NAS 端 ACL 未放行，`klist` 后重新登录 |
+| 断网后 `ls ~/nasdisk` 卡住/超时 | 旧挂载点已失效：`umount -f "/Volumes/data_usershome"`（或 `diskutil unmount force`），下一轮 5 分钟后会自动重挂 |
 
 脚本不保存任何密码：认证全部依赖 Kerberos 票据或用户自己的钥匙串。
