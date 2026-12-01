@@ -132,7 +132,7 @@ function renderPage(base, st, me, admin, flash, audit) {
     const isoGroups = iso ? String(iso.group || '').split(',').map((g) => g.trim()).filter(Boolean) : [];
 
     if (iso && admin) {
-      action = '<a class="btn" href="#group-' + esc(n.addr.replace(/\./g, '-')) + '">Manage groups</a>';
+      action = '<a class="btn" href="#group-' + esc(n.addr.replace(/\./g, '-')) + '">Manage</a>';
     } else if (iso) {
       action = '<span class="muted">Admin required</span>';
     } else if (admin) {
@@ -141,7 +141,8 @@ function renderPage(base, st, me, admin, flash, audit) {
       action = '<span class="muted">—</span>';
     }
     const isoCell = iso
-      ? badge('Only ' + iso.group, 'b-lock') + '<div class="sub">Partition ' + esc(iso.partition) + '</div>'
+      ? badge(isoGroups.length === 1 ? 'Only ' + isoGroups[0] : 'Isolated (' + isoGroups.length + ' groups)', 'b-lock') +
+        '<div class="sub">Partition ' + esc(iso.partition) + '</div>'
       : '<span class="muted">Shared</span>';
     return '<tr>' +
       '<td><code>' + esc(n.addr) + '</code><div class="sub">' + esc(n.host) + '</div></td>' +
@@ -226,6 +227,9 @@ function renderPage(base, st, me, admin, flash, audit) {
     '.card h2{font-size:14px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfcfd;font-weight:600}' +
     '.card .body{padding:14px 16px}.muted{color:var(--muted)}.sub{color:var(--muted);font-size:12px;margin-top:2px}.num{text-align:right}' +
     'table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}' +
+    '.nodes-table{table-layout:fixed}' +
+    '.nodes-table th,.nodes-table td{word-break:break-word;overflow-wrap:anywhere}' +
+    '.nodes-table td:last-child,.nodes-table th:last-child{white-space:nowrap}' +
     'th{color:var(--muted);font-weight:500;background:#fbfcfd;font-size:12px}tr:last-child td{border-bottom:0}' +
     'code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}code{background:#f3f4f6;padding:1px 5px;border-radius:4px}' +
     '.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted)}' +
@@ -273,7 +277,7 @@ function renderPage(base, st, me, admin, flash, audit) {
     '<main>' + (flash.html || '') +
     '<h1 class="h4 mb-3">Node Isolation</h1>' +
     '<div class="card"><h2>Nodes</h2><div class="body" style="padding:0">' +
-    '<table><thead><tr><th>Node</th><th>State</th><th>Partitions</th><th>Isolation</th><th class="num">Running Jobs</th><th>Action</th></tr></thead>' +
+    '<table class="nodes-table"><colgroup><col style="width:18%"><col style="width:10%"><col style="width:12%"><col style="width:30%"><col style="width:12%"><col style="width:18%"></colgroup><thead><tr><th>Node</th><th>State</th><th>Partitions</th><th>Isolation</th><th class="num">Running Jobs</th><th>Action</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div>' +
     '<div class="body hint">Isolation moves a node out of its shared partition and creates a dedicated partition with <code>AllowGroups=&lt;group1,group2,...&gt;</code>. ' +
     'Select one or more groups with the checkboxes; adding groups keeps existing groups. Removing a group does not affect running jobs; use Release to remove the last group. ' +
