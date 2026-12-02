@@ -5,7 +5,8 @@
  * - requestAuthCode 回调式 API 包成 Promise 并带超时。
  */
 
-const SDK_URL = 'https://lf1-cdn-tos.bytegoofy.com/goofy/lark/op/h5-js-sdk-1.5.4.js'
+// 官方当前地址（旧地址 goofy/lark/op/h5-js-sdk-1.5.4.js 已 404）
+const SDK_URL = 'https://lf-scm-cn.feishucdn.com/lark/op/h5-js-sdk-1.5.48.js'
 const SDK_ATTR = 'data-feishu-sdk'
 
 let loadPromise: Promise<void> | null = null
@@ -174,8 +175,13 @@ export function resetFeishuAutoTry(): void {
 
 export async function getFeishuCodeWithSdk(): Promise<{ code: string; state?: string }> {
   const appId = getFeishuAppId()
-  if (!appId) throw new Error('未配置飞书应用 appId（VITE_FEISHU_APP_ID）')
+  if (!appId) throw new Error('未配置飞书应用 appId')
   await loadFeishuSdk()
   await waitForTt()
   return requestAuthCode(appId)
+}
+
+/** OAuth 跳转登录：不依赖 JS-SDK，SDK 不可用时的兜底。 */
+export function startFeishuOAuth(next = '/'): void {
+  window.location.href = `/api/auth/feishu/login?next=${encodeURIComponent(next)}`
 }

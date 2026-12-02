@@ -132,7 +132,8 @@ import {
   canAttemptFeishuLogin,
   getFeishuCodeWithSdk,
   setFeishuAppId,
-  shouldAutoTryFeishu
+  shouldAutoTryFeishu,
+  startFeishuOAuth
 } from '@/utils/feishu'
 
 const route = useRoute()
@@ -189,10 +190,26 @@ async function loginWithFeishu(auto: boolean): Promise<void> {
     await meApi.get()
     redirectAfterLogin()
   } catch (err: any) {
-    error.value = err?.message || errorText(err)
-    if (auto) {
-      notice.value = '飞书免登未完成，请使用下方手动登录（不会自动循环重试）。'
+    // SDK 加载失败/超时：自动改用 OAuth 跳转（每个会话只尝试一次，避免循环）
+    const OAUTH_KEY = 'xz.feishu.oauthTried'
+    let tried = ''
+    try {
+      tried = sessionStorage.getItem(OAUTH_KEY) || ''
+    } catch {
+      tried = ''
     }
+    if (!tried) {
+      try {
+        sessionStorage.setItem(OAUTH_KEY, '1')
+      } catch {
+        // ignore
+      }
+      notice.value = '飞书 SDK 不可用，正在跳转飞书授权登录…'
+      startFeishuOAuth(route.fullPath || '/')
+      return
+    }
+    error.value = err?.message || errorText(err)
+    notice.value = '飞书免登未完成，请使用下方管理员账号登录。'
   } finally {
     feishuLoading.value = false
     autoTrying.value = false

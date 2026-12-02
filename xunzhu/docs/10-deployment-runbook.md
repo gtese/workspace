@@ -401,10 +401,13 @@ docker exec edu-redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning LLEN rq:q
 1. 前端通过 `GET /api/public/config` 运行时读取 `FEISHU_APP_ID`，无需重新构建；
    先在服务器验证：`curl -s https://edu.v2txt.cn:52066/api/public/config`。
 2. 返回为空 → 检查服务器 `.env` 的 `FEISHU_APP_ID` / `FEISHU_APP_SECRET` 并重启 `edu-api`。
-3. 返回正常但飞书内仍失败 → 检查开放平台「网页应用」主页地址、重定向 URL
+3. H5 JS-SDK 地址：当前使用 `https://lf-scm-cn.feishucdn.com/lark/op/h5-js-sdk-1.5.48.js`
+   （旧地址 `.../goofy/lark/op/h5-js-sdk-1.5.4.js` 已 404，会表现为「SDK 加载超时」）；
+   SDK 加载/授权失败时前端会自动跳转 `/api/auth/feishu/login` 走 OAuth 回跳（每会话一次）。
+4. 返回正常但飞书内仍失败 → 检查开放平台「网页应用」主页地址、重定向 URL
    `https://edu.v2txt.cn:52066/api/auth/feishu/callback`、权限（contact:user.base:readonly）；
    浏览器控制台看 SDK 是否被 CSP 拦截（script-src 已放行 `*.bytegoofy.com`）。
-4. 任何情况下都可用「管理员账号登录」（`POST /api/auth/password`）作为兜底。
+5. 任何情况下都可用「管理员账号登录」（`POST /api/auth/password`）作为兜底。
 
 ### 10.9 解析失败：AI 额度不足或模型不存在
 
