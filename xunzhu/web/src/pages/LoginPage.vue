@@ -27,7 +27,7 @@
           飞书免登
         </van-button>
         <p v-if="!feishuConfigured" class="login-hint">
-          未配置飞书应用（VITE_FEISHU_APP_ID），请使用下方开发登录；或在飞书客户端内打开后重试。
+          飞书免登暂不可用，请使用下方管理员账号登录；或稍后从飞书工作台重新进入。
         </p>
         <p v-else class="login-hint">在飞书内打开时自动免登；失败可重试或使用下方开发登录。</p>
 
@@ -125,12 +125,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { authApi, meApi } from '@/api'
+import { authApi, meApi, publicApi } from '@/api'
 import { errorText } from '@/api/client'
 import { currentRole, isAuthed, isFeishuWebView, roleHome } from '@/stores/auth'
 import {
   canAttemptFeishuLogin,
   getFeishuCodeWithSdk,
+  setFeishuAppId,
   shouldAutoTryFeishu
 } from '@/utils/feishu'
 
@@ -151,7 +152,8 @@ const autoTrying = ref(false)
 const error = ref('')
 const notice = ref('')
 
-const feishuConfigured = computed(() => canAttemptFeishuLogin())
+const runtimeAppId = ref('')
+const feishuConfigured = computed(() => !!runtimeAppId.value || canAttemptFeishuLogin())
 
 const roleActions = [
   { name: '学生', value: 'student', subname: '拍作业、问教材、复习错题' },
@@ -270,6 +272,14 @@ async function loginWithHashCode(code: string, state?: string): Promise<void> {
 }
 
 onMounted(async () => {
+  // 运行时读取公开配置：appId 由后端 .env 下发，不需要重新构建前端
+  try {
+    const cfg = await publicApi.config()
+    runtimeAppId.value = (cfg?.feishu_app_id || '').trim()
+    setFeishuAppId(runtimeAppId.value)
+  } catch {
+    // 配置接口不可用时退回手动登录
+  }
   const code = typeof route.query.code === 'string' ? route.query.code : ''
   const state = typeof route.query.state === 'string' ? route.query.state : ''
   if (code) {
@@ -281,7 +291,7 @@ onMounted(async () => {
     return
   }
   if (isFeishuWebView() && !feishuConfigured.value) {
-    notice.value = '当前在飞书内打开，但未配置 appId；可先使用开发登录联调。'
+    notice.value = '当前在飞书内打开，但未获取到 appId；请使用管理员账号登录。'
   }
   if (shouldAutoTryFeishu()) {
     loginWithFeishu(true)

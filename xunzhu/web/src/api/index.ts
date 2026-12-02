@@ -9,6 +9,14 @@ import {
   setTokens
 } from '@/stores/auth'
 
+// ────────────────────────────── 公开配置 ──────────────────────────────
+
+export const publicApi = {
+  config(): Promise<{ app_name: string; feishu_app_id: string; public_base_url: string }> {
+    return getJson('/public/config')
+  }
+}
+
 // ────────────────────────────── 鉴权 ──────────────────────────────
 
 export interface TokenResponse extends TokenPair {}

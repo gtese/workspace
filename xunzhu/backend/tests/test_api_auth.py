@@ -225,3 +225,14 @@ def test_feishu_browser_callback_redirects_with_code(client, db):
     assert "code=c1" in resp.headers["location"]
     # state 未知 / 过期
     assert client.get("/api/auth/feishu/callback", params={"code": "c1", "state": "nope"}).status_code == 401
+
+
+def test_public_config_exposes_feishu_app_id(client, monkeypatch):
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "feishu_app_id", "cli_test_public", raising=False)
+    resp = client.get("/api/public/config")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["feishu_app_id"] == "cli_test_public"
+    assert "app_name" in body

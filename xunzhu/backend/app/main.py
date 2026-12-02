@@ -80,6 +80,7 @@ def create_app() -> FastAPI:
         me,
         mistakes,
         parent,
+        public,
         qa,
         stats,
         textbooks,
@@ -99,6 +100,7 @@ def create_app() -> FastAPI:
         parent,
         admin,
         files,
+        public,
         invites,
     ):
         app.include_router(module.router)

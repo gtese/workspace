@@ -42,7 +42,7 @@
 
 | 项 | 命令 | 结果 |
 |---|---|---|
-| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **122 passed** |
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **123 passed** |
 | 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
 | 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
 | 前端单测 | `cd web && npm run test` | **12 passed**（SSE 帧、Markdown 消毒、引用解析、大文件 SHA-256） |

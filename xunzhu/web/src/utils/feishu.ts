@@ -134,8 +134,15 @@ export function requestAuthCode(
   })
 }
 
+let runtimeAppId = ''
+
+/** 运行时注入 appId（从 /api/public/config 读取），优先于构建期变量。 */
+export function setFeishuAppId(appId: string): void {
+  runtimeAppId = (appId || '').trim()
+}
+
 export function getFeishuAppId(): string {
-  return (import.meta.env.VITE_FEISHU_APP_ID || '').trim()
+  return (runtimeAppId || import.meta.env.VITE_FEISHU_APP_ID || '').trim()
 }
 
 /** 是否值得自动尝试飞书免登（在飞书 WebView 内且配置了 appId） */

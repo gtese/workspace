@@ -396,6 +396,16 @@ docker exec edu-redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning LLEN rq:q
 - 外部不可达但本机 `curl --resolve` 正常：多为防火墙未放行 52066 或 NAT 回环限制，用 4G 实测；
 - `ss -lntp | grep 52066` 确认只有 `edu-nginx` 监听。
 
+### 10.8.1 飞书免登不可用 / 登录页提示未配置 appId
+
+1. 前端通过 `GET /api/public/config` 运行时读取 `FEISHU_APP_ID`，无需重新构建；
+   先在服务器验证：`curl -s https://edu.v2txt.cn:52066/api/public/config`。
+2. 返回为空 → 检查服务器 `.env` 的 `FEISHU_APP_ID` / `FEISHU_APP_SECRET` 并重启 `edu-api`。
+3. 返回正常但飞书内仍失败 → 检查开放平台「网页应用」主页地址、重定向 URL
+   `https://edu.v2txt.cn:52066/api/auth/feishu/callback`、权限（contact:user.base:readonly）；
+   浏览器控制台看 SDK 是否被 CSP 拦截（script-src 已放行 `*.bytegoofy.com`）。
+4. 任何情况下都可用「管理员账号登录」（`POST /api/auth/password`）作为兜底。
+
 ### 10.9 解析失败：AI 额度不足或模型不存在
 
 现象：管理端教材显示「解析失败」，`jobs.error` 或 `textbooks.parse_stats.fatal_error` 含

@@ -79,6 +79,12 @@ docs/
 
 `TokenPair = {access_token, refresh_token, token_type:"bearer", expires_in}`
 
+### 5.1.1 公开配置
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/public/config` | 无需鉴权；返回 `app_name`、`feishu_app_id`、`public_base_url`，供前端运行时启用飞书免登（appId 不进构建产物） |
+
 ### 5.2 我
 
 | 方法 | 路径 | 说明 |
