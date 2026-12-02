@@ -12,6 +12,7 @@ if [[ ! "$JOB" =~ ^[0-9]+$ ]]; then
 fi
 
 CALLER="${SUDO_USER:-$(id -un)}"
+MAX_EXTEND_SEC=$((48 * 3600))
 
 is_admin() {
   id -nG "$CALLER" 2>/dev/null | tr ' ' '\n' | grep -qxE 'root|group_roots|group_support'
@@ -72,7 +73,11 @@ case "$ACTION" in
       RUNNING|PENDING|CONFIGURING|COMPLETING|SUSPENDED) ;;
       *) echo "job $JOB is ${STATE:-unknown}; time limit can only be extended for an active job" >&2; exit 4 ;;
     esac
-    REQ_SEC=$(time_to_sec "$TIME") || { echo "invalid time limit: $TIME (use e.g. 12:00:00 or 5-08:00:00)" >&2; exit 2; }
+    REQ_SEC=$(time_to_sec "$TIME") || { echo "invalid time limit: $TIME (use e.g. 12:00:00 or 2-00:00:00)" >&2; exit 2; }
+    if (( REQ_SEC > MAX_EXTEND_SEC )); then
+      echo "requested $TIME exceeds cluster policy limit 48:00:00" >&2
+      exit 5
+    fi
     PART=$(job_field Partition)
     [[ -z "$PART" ]] && { echo "cannot determine partition for job $JOB" >&2; exit 4; }
     MAX=$(scontrol show partition "$PART" -o 2>/dev/null | sed -n 's/.*MaxTime=\([^ ]*\).*/\1/p' | head -1)
