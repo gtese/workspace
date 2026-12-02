@@ -44,7 +44,7 @@ config/dashboard-initializer-ood.rb
 config/shell-manifest.yml
 config/myjobs-env
 config/custom.css
-config/ood-jobctl
+config/ood-jobctl            # root helper：stop/delete/extend，带作业归属与分区上限校验
 config/ood-jobctl.sudoers
 config/node-isolation/         # app.js / manifest / config / helper / sudoers / node-isolationd / service
 code/dashboard/                # 首页统计、Active Jobs 定制源码
@@ -89,3 +89,17 @@ code/dashboard/                # 首页统计、Active Jobs 定制源码
 ## 8. OOD RPM 版本说明
 
 当前存在 `ondemand-3.1.16` 与 `ondemand-apache/nginx/ruby/runtime-3.1.6` 混用；仓库暂无 3.1.16 基础组件。UI 已通过 `custom.css` 统一，后续应在维护窗口统一包版本。
+
+
+### ood-jobctl 延长时间
+
+运行中作业可由作业所有者或管理员通过 root helper 延长，不需要直接执行 `scontrol update`：
+
+```bash
+sudo -n /usr/local/sbin/ood-jobctl extend <JobID> 5-08:00:00
+```
+
+- 只允许作业 owner 或 `group_roots`/`group_support` 管理员；
+- 不能超过分区 `MaxTime`；
+- 不允许缩短运行中作业；
+- 只更新 `TimeLimit`，不会重启/中断作业。
