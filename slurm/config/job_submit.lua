@@ -20,6 +20,8 @@ local enforced = {
 --   未指定          -> NO_VAL64 = 0xFFFFFFFFFFFFFFFF  ≈ 1.8446744e19
 --   --mem=<MB>      -> 正常整数（如 4096）
 --   --mem-per-cpu   -> 0x8000000000000000 | MB/cpu ≈ 9.2233720e18（低位数被 double 舍入）
+local NO_VAL = 4294967294  -- Slurm NO_VAL for unspecified time_limit; DefaultTime is applied later
+
 local function mem_unset(m)
     if m == nil then return true end
     if type(m) ~= "number" then return true end
@@ -39,7 +41,7 @@ function slurm_job_submit(job_desc, part_list, submit_uid)
     -- 避免超过上限的作业进入 PENDING PartitionConfig 队列。
     local MAX_TIME_MINUTES = 128 * 60
     local t = job_desc.time_limit
-    if t ~= nil and t > 0 and t < 1.5e19 and t > MAX_TIME_MINUTES then
+    if t ~= nil and t > 0 and t < 1.5e19 and t ~= NO_VAL and t > MAX_TIME_MINUTES then
         local msg = "提交被拒绝：作业时长上限为 128 小时（5-08:00:00）。" ..
             "当前请求: " .. tostring(t) .. " 分钟。请把 --time 改为 128:00:00 或更短。"
         slurm.log_user(msg)
