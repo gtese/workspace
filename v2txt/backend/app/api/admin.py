@@ -486,3 +486,193 @@ def org_members(
             for row in rows
         ]
     }
+
+
+# ---------------------------------------------------------------- 安全审计
+SECURITY_PREFIXES = ("auth.", "admin.")
+SECURITY_ACTIONS: dict[str, str] = {
+    k: v for k, v in ACTIONS.items() if k.startswith(SECURITY_PREFIXES)
+}
+
+# 告警阈值（同一窗口内计数）
+ALERT_RULES = {
+    "brute_ip": 10,      # 同一 IP 登录失败次数
+    "brute_actor": 5,    # 同一账号登录失败次数
+    "denied_ip": 3,      # 同一 IP 越权访问运营接口
+    "ratelimit_ip": 5,   # 同一 IP 触发限流
+}
+SECURITY_WINDOW_MAX_HOURS = 24 * 90
+
+
+def _security_since(hours: int):  # noqa: ANN202
+    return utcnow() - timedelta(hours=min(max(hours, 1), SECURITY_WINDOW_MAX_HOURS))
+
+
+def _security_rows(db: Session, hours: int) -> list[AuditEvent]:
+    stmt = (
+        select(AuditEvent)
+        .where(AuditEvent.created_at >= _security_since(hours))
+        .where(AuditEvent.action.in_(tuple(SECURITY_ACTIONS)))
+        .order_by(AuditEvent.created_at.desc())
+    )
+    return list(db.scalars(stmt.limit(20000)).all())
+
+
+@router.get("/security/summary")
+def security_summary(
+    hours: int = 24,
+    admin: User = Depends(require_ops()),
+    db: Session = Depends(get_db),
+) -> dict:
+    """安全概览：登录失败/越权/限流、独立 IP 与账号、逐小时趋势。"""
+    rows = _security_rows(db, hours)
+    counts = {"login_ok": 0, "login_fail": 0, "denied": 0, "ratelimit": 0}
+    ips: set[str] = set()
+    actors: set[str] = set()
+    hourly: dict[str, int] = {}
+    for row in rows:
+        if row.action == "auth.login":
+            counts["login_ok"] += 1
+        elif row.action == "auth.login.failed":
+            counts["login_fail"] += 1
+        elif row.action == "admin.denied":
+            counts["denied"] += 1
+        elif row.action == "auth.ratelimit":
+            counts["ratelimit"] += 1
+        if row.ip:
+            ips.add(row.ip)
+        if row.actor:
+            actors.add(row.actor)
+        if row.action in ("auth.login.failed", "admin.denied", "auth.ratelimit"):
+            key = row.created_at.strftime("%Y-%m-%d %H:00")
+            hourly[key] = hourly.get(key, 0) + 1
+    return {
+        "hours": hours,
+        "total": len(rows),
+        "counts": counts,
+        "unique_ips": len(ips),
+        "unique_actors": len(actors),
+        "hourly": [{"hour": k, "count": v} for k, v in sorted(hourly.items())],
+    }
+
+
+@router.get("/security/events")
+def security_events(
+    action: str = "",
+    result: str = "",
+    q: str = "",
+    ip: str = "",
+    hours: int = 24,
+    limit: int = 200,
+    offset: int = 0,
+    admin: User = Depends(require_ops()),
+    db: Session = Depends(get_db),
+) -> dict:
+    """安全日志明细（只含认证与后台操作类事件）。"""
+    stmt = (
+        select(AuditEvent)
+        .where(AuditEvent.created_at >= _security_since(hours))
+        .where(AuditEvent.action.in_(tuple(SECURITY_ACTIONS)))
+    )
+    if action and action in SECURITY_ACTIONS:
+        stmt = stmt.where(AuditEvent.action == action)
+    if result in ("ok", "fail", "denied"):
+        stmt = stmt.where(AuditEvent.result == result)
+    if ip:
+        stmt = stmt.where(AuditEvent.ip == ip.strip())
+    if q:
+        like = f"%{q.strip()}%"
+        stmt = stmt.where(
+            AuditEvent.actor.like(like)
+            | AuditEvent.ip.like(like)
+            | AuditEvent.target.like(like)
+            | AuditEvent.detail.like(like)
+        )
+    rows = db.scalars(
+        stmt.order_by(AuditEvent.created_at.desc())
+        .limit(min(max(limit, 1), 1000))
+        .offset(max(offset, 0))
+    ).all()
+    return {
+        "items": [
+            {
+                "id": r.id,
+                "created_at": r.created_at.isoformat(),
+                "action": r.action,
+                "action_label": SECURITY_ACTIONS.get(r.action, r.action),
+                "result": r.result,
+                "actor": r.actor,
+                "user_id": r.user_id,
+                "ip": r.ip,
+                "ua": r.ua,
+                "target": r.target,
+                "detail": r.detail,
+            }
+            for r in rows
+        ],
+        "actions": [{"value": k, "label": v} for k, v in SECURITY_ACTIONS.items()],
+        "hours": hours,
+    }
+
+
+@router.get("/security/alerts")
+def security_alerts(
+    hours: int = 24,
+    admin: User = Depends(require_ops()),
+    db: Session = Depends(get_db),
+) -> dict:
+    """按规则识别可疑行为：暴力破解、越权探测、限流撞击。"""
+    rows = _security_rows(db, hours)
+    buckets: dict[tuple[str, str], list[AuditEvent]] = {}
+    for row in rows:
+        if row.action == "auth.login.failed" and row.ip:
+            buckets.setdefault(("brute_ip", row.ip), []).append(row)
+        if row.action == "auth.login.failed" and row.actor:
+            buckets.setdefault(("brute_actor", row.actor), []).append(row)
+        if row.action == "admin.denied" and row.ip:
+            buckets.setdefault(("denied_ip", row.ip), []).append(row)
+        if row.action == "auth.ratelimit" and row.ip:
+            buckets.setdefault(("ratelimit_ip", row.ip), []).append(row)
+
+    level_of = {
+        "brute_ip": "high",
+        "brute_actor": "medium",
+        "denied_ip": "high",
+        "ratelimit_ip": "medium",
+    }
+    title_of = {
+        "brute_ip": "同一 IP 多次登录失败",
+        "brute_actor": "账号被反复试错",
+        "denied_ip": "越权访问运营接口",
+        "ratelimit_ip": "触发接口限流",
+    }
+    items = []
+    for (rule, subject), events in buckets.items():
+        threshold = ALERT_RULES[rule]
+        if len(events) < threshold:
+            continue
+        ordered = sorted(events, key=lambda r: r.created_at)
+        items.append(
+            {
+                "rule": rule,
+                "level": level_of[rule],
+                "title": title_of[rule],
+                "subject": subject,
+                "count": len(ordered),
+                "threshold": threshold,
+                "first_at": ordered[0].created_at.isoformat(),
+                "last_at": ordered[-1].created_at.isoformat(),
+                "sample": [
+                    {
+                        "created_at": e.created_at.isoformat(),
+                        "action": e.action,
+                        "actor": e.actor,
+                        "ip": e.ip,
+                        "detail": e.detail,
+                    }
+                    for e in ordered[-5:]
+                ],
+            }
+        )
+    items.sort(key=lambda x: (x["level"] != "high", -x["count"]))
+    return {"hours": hours, "thresholds": ALERT_RULES, "items": items}

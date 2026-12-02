@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from fastapi import Depends, Header, HTTPException
+from fastapi import Depends, Header, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .. import audit
 from ..accounts import resolve_login_session
 from ..config import get_settings
 from ..db import get_db
@@ -89,9 +90,23 @@ def ops_role_of(user: User) -> str:
 def require_ops(*roles: str):
     """用法：Depends(require_ops("support", "superadmin"))。"""
 
-    def _dep(user: User = Depends(current_user)) -> User:
+    def _dep(
+        request: Request,
+        user: User = Depends(current_user),
+        db: Session = Depends(get_db),
+    ) -> User:
         role = ops_role_of(user)
         if not role or (roles and role not in roles):
+            audit.record(
+                db,
+                "admin.denied",
+                request=request,
+                user_id=user.id,
+                actor=user.email,
+                result="denied",
+                target=request.url.path,
+                detail={"role": role, "need": list(roles)},
+            )
             raise HTTPException(status_code=403, detail="需要运营权限")
         return user
 

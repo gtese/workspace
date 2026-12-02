@@ -83,7 +83,6 @@ try { if (localStorage.getItem('vt_token')) { document.getElementById('gate').cl
     <a href="#billing" data-tab="billing">账单</a>
     <a href="#team" data-tab="team">团队</a>
     <a href="#settings" data-tab="settings">设置</a>
-    <a href="/admin" id="adminLink" class="hide">运营后台</a>
   </div>
 
   <!-- 录音 -->
@@ -438,7 +437,6 @@ async function loadMe() {
     location.reload();
   };
   const current = (ME.orgs || []).find(o => o.id === ME.current_org_id);
-  $('adminLink').classList.toggle('hide', !ME.is_admin);
   return current;
 }
 

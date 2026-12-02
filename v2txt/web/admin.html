@@ -32,6 +32,7 @@
     <a href="#orgs" data-nav="orgs">团队</a>
     <a href="#orders" data-nav="orders">订单</a>
     <a href="#events" data-nav="events">审计事件</a>
+    <a href="#security" data-nav="security">安全日志</a>
     <a href="#apps" data-nav="apps">企业应用</a>
     <div style="margin-top:18px;padding:0 8px" class="tiny muted" id="roleBox"></div>
     <div style="margin-top:8px;padding:0 8px"><a href="/app" class="tiny">← 返回控制台</a></div>
@@ -65,6 +66,43 @@
         <button class="btn small" id="prevPage">上一页</button>
         <span id="pageInfo">1</span>
         <button class="btn small" id="nextPage">下一页</button>
+      </div>
+    </section>
+
+    <section id="view-security" class="hide">
+      <div class="kpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">
+        <div class="card"><span class="muted small">登录失败</span><b id="sFail">-</b></div>
+        <div class="card"><span class="muted small">越权访问</span><b id="sDenied">-</b></div>
+        <div class="card"><span class="muted small">触发限流</span><b id="sRate">-</b></div>
+        <div class="card"><span class="muted small">独立 IP</span><b id="sIps">-</b></div>
+      </div>
+      <div class="card" id="alertBox" style="margin-bottom:14px">
+        <div class="spread"><h3 style="margin:0">安全告警</h3><span class="tiny muted" id="alertHint"></span></div>
+        <div class="list" id="alertList" style="margin-top:8px"><p class="muted small">加载中…</p></div>
+      </div>
+      <div class="toolbar">
+        <select id="secHours" style="max-width:130px">
+          <option value="24" selected>近 24 小时</option>
+          <option value="168">近 7 天</option>
+          <option value="720">近 30 天</option>
+        </select>
+        <select id="secAction" style="max-width:190px"><option value="">全部动作</option></select>
+        <select id="secResult" style="max-width:130px">
+          <option value="">全部结果</option>
+          <option value="fail">失败</option>
+          <option value="denied">拒绝</option>
+          <option value="ok">成功</option>
+        </select>
+        <input type="text" id="secQ" placeholder="账号 / IP / 详情">
+        <input type="text" id="secIp" placeholder="精确 IP" style="max-width:150px">
+        <button class="btn small" id="secSearch">查询</button>
+        <button class="btn small" id="secExport">导出 CSV</button>
+      </div>
+      <div style="overflow:auto;max-height:calc(100vh - 430px)"><table id="secGrid"></table></div>
+      <div class="pager">
+        <button class="btn small" id="secPrev">上一页</button>
+        <span id="secPageInfo">1</span>
+        <button class="btn small" id="secNext">下一页</button>
       </div>
     </section>
 
@@ -135,8 +173,10 @@ function setView(v) {
   $('view-overview').classList.toggle('hide', v !== 'overview');
   $('view-table').classList.toggle('hide', !isTable);
   $('view-apps').classList.toggle('hide', v !== 'apps');
+  $('view-security').classList.toggle('hide', v !== 'security');
   if (v === 'overview') { $('pageTitle').textContent = '概览'; loadOverview(); }
   else if (v === 'apps') { $('pageTitle').textContent = '企业应用'; loadApps(); }
+  else if (v === 'security') { $('pageTitle').textContent = '安全日志'; STATE.page = 0; loadSecurity(); }
   else { $('pageTitle').textContent = SCHEMAS[v].title; STATE.page = 0; loadTable(); }
 }
 window.addEventListener('hashchange', () => setView((location.hash || '#overview').slice(1)));
@@ -252,6 +292,115 @@ $('faCreate').onclick = async () => {
     $('faName').value = $('faSlug').value = $('faAppId').value = $('faSecret').value = '';
     loadApps();
   } catch (e) { toast(e.message, true); }
+};
+
+/* ------------------------------------------------ 安全日志 */
+const SEC = {
+  page: 0, size: 50, rows: [], sortKey: '', sortAsc: false,
+  cols: [
+    ['created_at', '时间'], ['action_label', '动作'], ['result', '结果'], ['actor', '账号'],
+    ['ip', 'IP'], ['ua', 'UA'], ['detail', '详情'],
+  ],
+};
+
+function secParams() {
+  const p = new URLSearchParams();
+  p.set('hours', $('secHours').value);
+  p.set('limit', SEC.size);
+  p.set('offset', SEC.page * SEC.size);
+  if ($('secAction').value) p.set('action', $('secAction').value);
+  if ($('secResult').value) p.set('result', $('secResult').value);
+  if ($('secQ').value.trim()) p.set('q', $('secQ').value.trim());
+  if ($('secIp').value.trim()) p.set('ip', $('secIp').value.trim());
+  return p;
+}
+
+function renderAlerts(d) {
+  const items = d.items || [];
+  $('alertHint').textContent = items.length
+    ? `${items.length} 条告警 · 阈值 ${JSON.stringify(d.thresholds)}`
+    : `无告警 · 阈值 ${JSON.stringify(d.thresholds)}`;
+  if (!items.length) {
+    $('alertList').innerHTML = '<p class="muted small">近一段时间没有触发任何告警规则</p>';
+    return;
+  }
+  $('alertList').innerHTML = items.map((a) => `
+    <div class="item" style="align-items:flex-start">
+      <span class="badge ${a.level === 'high' ? 'err' : 'warn'}" style="margin-right:10px">${a.level === 'high' ? '高危' : '中危'}</span>
+      <div class="grow">
+        <b>${a.title}</b>
+        <span class="tiny muted"> · ${a.subject} · ${a.count} 次（阈值 ${a.threshold}）</span>
+        <div class="tiny muted">${fmtDate(a.first_at, true)} → ${fmtDate(a.last_at, true)}</div>
+        <div class="tiny" style="margin-top:4px">
+          ${(a.sample || []).map((x) => `${fmtDate(x.created_at, true)} ${x.actor || '-'} ${x.ip || ''}`).join('<br>')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSecTable() {
+  const cols = SEC.cols;
+  const head = cols.map(([k, label]) =>
+    `<th data-k="${k}">${label}${SEC.sortKey === k ? (SEC.sortAsc ? ' ▲' : ' ▼') : ''}</th>`).join('');
+  const body = SEC.rows.map((r) => '<tr>' + cols.map(([k]) => `<td>${cell(r, k)}</td>`).join('') + '</tr>').join('')
+    || `<tr><td colspan="${cols.length}" class="muted small">没有数据</td></tr>`;
+  $('secGrid').innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+  $('secGrid').querySelectorAll('th').forEach((th) => {
+    th.onclick = () => {
+      const k = th.dataset.k;
+      if (SEC.sortKey === k) SEC.sortAsc = !SEC.sortAsc;
+      else { SEC.sortKey = k; SEC.sortAsc = true; }
+      renderSecTable();
+    };
+  });
+  $('secPageInfo').textContent = `第 ${SEC.page + 1} 页 · ${SEC.rows.length} 条`;
+}
+
+async function loadSecEvents() {
+  try {
+    const d = await Api.req('/api/v1/admin/security/events?' + secParams().toString());
+    if ((d.actions || []).length && !$('secAction').dataset.filled) {
+      $('secAction').insertAdjacentHTML(
+        'beforeend',
+        d.actions.map((a) => `<option value="${a.value}">${a.label}</option>`).join(''),
+      );
+      $('secAction').dataset.filled = '1';
+    }
+    SEC.rows = d.items || [];
+    renderSecTable();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function loadSecurity() {
+  const hours = $('secHours').value;
+  try {
+    const [sum, alerts] = await Promise.all([
+      Api.req(`/api/v1/admin/security/summary?hours=${hours}`),
+      Api.req(`/api/v1/admin/security/alerts?hours=${hours}`),
+    ]);
+    $('sFail').textContent = sum.counts.login_fail;
+    $('sDenied').textContent = sum.counts.denied;
+    $('sRate').textContent = sum.counts.ratelimit;
+    $('sIps').textContent = sum.unique_ips;
+    renderAlerts(alerts);
+  } catch (e) { toast(e.message, true); }
+  loadSecEvents();
+}
+
+$('secSearch').onclick = () => { SEC.page = 0; loadSecurity(); };
+$('secHours').onchange = () => { SEC.page = 0; loadSecurity(); };
+$('secPrev').onclick = () => { if (SEC.page > 0) { SEC.page--; loadSecEvents(); } };
+$('secNext').onclick = () => { if (SEC.rows.length === SEC.size) { SEC.page++; loadSecEvents(); } };
+$('secExport').onclick = () => {
+  if (!SEC.rows.length) return;
+  const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const csv = [SEC.cols.map((c) => esc(c[1])).join(',')]
+    .concat(SEC.rows.map((r) => SEC.cols.map(([k]) => esc(r[k])).join(','))).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `security-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
 };
 
 $('logout').onclick = async () => {

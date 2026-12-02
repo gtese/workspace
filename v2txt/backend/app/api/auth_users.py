@@ -173,8 +173,15 @@ def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)) 
 @router.post("/auth/login")
 def login(body: LoginIn, request: Request, db: Session = Depends(get_db)) -> dict:
     ip, ua = _client(request)
-    enforce(ip or "anon", "auth_login")
     email = normalize_email(body.email)
+    try:
+        enforce(ip or "anon", "auth_login")
+    except HTTPException as exc:
+        if exc.status_code == 429:
+            # 限流本身是安全信号：撞库/暴力破解的第一道拦截，必须留痕
+            audit.record(db, "auth.ratelimit", request=request, actor=email,
+                         result="denied", detail={"action": "auth_login"})
+        raise
     user = db.scalars(select(User).where(User.email == email)).first()
     if user is not None and not user.password_hash:
         audit.record(db, "auth.login.failed", request=request, user_id=user.id, actor=email,

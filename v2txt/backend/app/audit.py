@@ -31,6 +31,8 @@ ACTIONS: dict[str, str] = {
     "auth.password.changed": "修改密码",
     "auth.feishu.login": "飞书登录",
     "auth.feishu.failed": "飞书登录失败",
+    "auth.ratelimit": "触发限流",
+    "auth.session.invalid": "会话失效",
     "org.create": "创建团队",
     "org.rename": "团队改名",
     "org.switch": "切换空间",
@@ -52,6 +54,7 @@ ACTIONS: dict[str, str] = {
     "recording.email": "邮件交付",
     "admin.user.status": "停用/启用账号",
     "admin.view": "查看运营后台",
+    "admin.denied": "越权访问运营接口",
 }
 
 
