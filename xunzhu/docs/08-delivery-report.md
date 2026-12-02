@@ -45,7 +45,7 @@
 | 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **122 passed** |
 | 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
 | 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
-| 前端单测 | `cd web && npm run test` | **11 passed**（SSE 帧、Markdown 消毒、引用解析） |
+| 前端单测 | `cd web && npm run test` | **12 passed**（SSE 帧、Markdown 消毒、引用解析、大文件 SHA-256） |
 | 端到端 | `./.venv/bin/python scripts/e2e_mock.py` | **32 checks PASS** |
 | 部署静态校验 | `bash scripts/validate_static.sh` | **70/70 PASS** |
 | 敏感信息 | `python scripts/security_check.py` | 通过 |
@@ -105,6 +105,7 @@ cd ../web && npm install && npm run dev
 | 首个管理员 | 已创建本地管理员账号 `admin`（scrypt 哈希入库；密码未写入仓库/文档/日志）；`POST /api/auth/password` 实测 200，`/api/me` 返回 role=admin；前端「管理员账号登录」可用 |
 | nginx 稳定性 | 上游改为 `resolver 127.0.0.11 + 变量 proxy_pass`，api 容器重建后不再出现 502 |
 | 首册解析成功（2026-11-30） | 157 页：L2 73 页 / L3 66 页 / 失败 0，产出 101 个 chunk，成本 3.06 元，耗时 21.7 分钟；检索问答实测命中 8 条并带教材引用 |
+| 上传校验失败（2026-12-02） | 191MB PDF 选择后报「计算文件校验值失败」：nginx CSP 未允许 `wasm-unsafe-eval`，hash-wasm 的 WASM 被浏览器拦截。已加 CSP 白名单，并增加 `@noble/hashes` 纯 JS 回退（分片 FileReader 读取，兼容老 WebView/jsdom），前端单测覆盖 SHA-256 |
 | 解析故障（2026-11-30） | 首册 157 页解析失败：DashScope 免费额度耗尽（`insufficient_quota`）+ `qwen-vl-max` 返回 404。已新增 401/403/404 快速失败（不再逐页重试 20 分钟）、失败 job 正确置 failed、管理端展示具体原因；2026-11-30 确认该付费工作空间覆盖 `qwen3.8-max`（文本）与 `qwen3.5-omni-plus`（视觉），切模型后 157 页教材解析恢复正常（L2/L3 混合，约 0.02 元/页） |
 
 对外访问仍取决于：ICP 备案覆盖、公网 52066 放行、4G 实测。

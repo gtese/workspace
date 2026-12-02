@@ -184,7 +184,7 @@ nginx 已配置 `client_max_body_size 300m`、`proxy_read_timeout 300s`，满足
 |---|---|---|
 | 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **122 passed** |
 | 前端构建 | `cd web && npm run build` | 通过（KaTeX/marked 分包） |
-| 前端单测 | `cd web && npm run test` | **11 passed**（SSE 解析 / Markdown 消毒 / 引用） |
+| 前端单测 | `cd web && npm run test` | **12 passed**（SSE 解析 / Markdown 消毒 / 引用 / 大文件 SHA-256） |
 | 端到端 | `cd backend && ./.venv/bin/python scripts/e2e_mock.py` | **32 checks PASS**（登录→问答→上传→OCR→确认→讲解→错题→家长→管理端→签名文件） |
 | 部署静态校验 | `bash scripts/validate_static.sh` | **70/70 PASS** |
 | 敏感信息扫描 | `python scripts/security_check.py` | 通过 |

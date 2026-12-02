@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@noble/hashes": "^2.4.0",
     "axios": "^1.7.9",
     "dompurify": "^3.2.4",
     "hash-wasm": "^4.13.0",

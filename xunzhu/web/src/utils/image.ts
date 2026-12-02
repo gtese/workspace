@@ -74,20 +74,56 @@ export function previewUrl(file: File): string {
   return URL.createObjectURL(file)
 }
 
+const SHA_CHUNK = 4 * 1024 * 1024
+
+/** 用 FileReader 读取分片：兼容老 WebView / jsdom 中没有 Blob.arrayBuffer 的环境。 */
+function readChunk(blob: Blob): Promise<Uint8Array> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(new Uint8Array(reader.result as ArrayBuffer))
+    reader.onerror = () => reject(reader.error || new Error('读取文件分片失败'))
+    reader.readAsArrayBuffer(blob)
+  })
+}
+
+function toHex(bytes: Uint8Array): string {
+  return Array.from(bytes)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+async function sha256WithWasm(file: File): Promise<string> {
+  const { createSHA256 } = await import('hash-wasm')
+  const hasher = await createSHA256()
+  hasher.init()
+  for (let offset = 0; offset < file.size; offset += SHA_CHUNK) {
+    hasher.update(await readChunk(file.slice(offset, offset + SHA_CHUNK)))
+  }
+  return hasher.digest('hex')
+}
+
+/** 纯 JS 回退：Feishu WebView / CSP 禁用 WebAssembly 时仍能算 1GB 文件的 SHA-256。 */
+async function sha256WithJs(file: File): Promise<string> {
+  const { sha256 } = await import('@noble/hashes/sha2.js')
+  const hasher = sha256.create()
+  for (let offset = 0; offset < file.size; offset += SHA_CHUNK) {
+    hasher.update(await readChunk(file.slice(offset, offset + SHA_CHUNK)))
+  }
+  return toHex(hasher.digest())
+}
+
 export async function fileSha256(file: File): Promise<string> {
-  // 1GB 教材不能整文件读入内存：用 hash-wasm 分片增量计算 SHA-256
+  // 1GB 教材不能整文件读入内存：分片增量计算
   try {
-    const { createSHA256 } = await import('hash-wasm')
-    const hasher = await createSHA256()
-    hasher.init()
-    const chunkSize = 4 * 1024 * 1024
-    for (let offset = 0; offset < file.size; offset += chunkSize) {
-      const buffer = await file.slice(offset, offset + chunkSize).arrayBuffer()
-      hasher.update(new Uint8Array(buffer))
-    }
-    return hasher.digest('hex')
-  } catch {
-    throw new Error('计算文件校验值失败，请更换浏览器后重试')
+    return await sha256WithWasm(file)
+  } catch (wasmError) {
+    console.warn('[xunzhu] WebAssembly 校验不可用，改用纯 JS 计算', wasmError)
+  }
+  try {
+    return await sha256WithJs(file)
+  } catch (jsError) {
+    console.error('[xunzhu] 文件校验失败', jsError)
+    throw new Error('计算文件校验值失败：浏览器限制了 WebAssembly，请刷新页面或更换浏览器后重试')
   }
 }
 

@@ -367,6 +367,12 @@ docker compose logs --tail=100 edu-api | grep -i vector
 - `proxy_read_timeout 300s`；解析任务应走 RQ，不在请求内同步跑整册；
 - 检查磁盘余量：`df -h /`。
 
+### 10.5.1 前端报「计算文件校验值失败」
+
+- 大文件 SHA-256 使用 `hash-wasm`（WASM，快）并带 `@noble/hashes` 纯 JS 回退；
+- nginx CSP 必须包含 `'wasm-unsafe-eval'`（已在 `deploy/nginx-edu.conf` 配置），否则 WASM 被拦截；
+- 若两者都失败，检查浏览器是否禁用脚本/WASM、或构建产物 `assets/index.esm-*.js` 是否 404。
+
 ### 10.6 Redis 内存打满 / 队列异常
 
 `noeviction` 下写满会返回 OOM 错误，而不是淘汰队列。排查：
