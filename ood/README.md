@@ -100,6 +100,6 @@ sudo -n /usr/local/sbin/ood-jobctl extend <JobID> 5-08:00:00
 ```
 
 - 只允许作业 owner 或 `group_roots`/`group_support` 管理员；
-- 不能超过集群 48 小时上限（以及分区 `MaxTime`）；
+- 不能超过集群 128 小时上限（以及分区 `MaxTime`）；
 - 不允许缩短运行中作业；
 - 只更新 `TimeLimit`，不会重启/中断作业。

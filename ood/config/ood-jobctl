@@ -12,7 +12,7 @@ if [[ ! "$JOB" =~ ^[0-9]+$ ]]; then
 fi
 
 CALLER="${SUDO_USER:-$(id -un)}"
-MAX_EXTEND_SEC=$((48 * 3600))
+MAX_EXTEND_SEC=$((128 * 3600))
 
 is_admin() {
   id -nG "$CALLER" 2>/dev/null | tr ' ' '\n' | grep -qxE 'root|group_roots|group_support'
@@ -75,7 +75,7 @@ case "$ACTION" in
     esac
     REQ_SEC=$(time_to_sec "$TIME") || { echo "invalid time limit: $TIME (use e.g. 12:00:00 or 2-00:00:00)" >&2; exit 2; }
     if (( REQ_SEC > MAX_EXTEND_SEC )); then
-      echo "requested $TIME exceeds cluster policy limit 48:00:00" >&2
+      echo "requested $TIME exceeds cluster policy limit 128:00:00" >&2
       exit 5
     fi
     PART=$(job_field Partition)
