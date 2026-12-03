@@ -29,6 +29,7 @@
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 1.05s；qwen3.8-flash/qwen3.8-max 已定价并跑通流式对话（其余模型上游免费额度耗尽） |
 | UCloud AstraFlow 渠道 | ✅ 渠道测试 1.72s；58 个文本模型（GPT/Claude/Gemini 等）已定价上线，网关内共 62 个模型 |
+| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（2）、UCloud AstraFlow（58），62 个模型均已归属 |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
