@@ -25,10 +25,11 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
+| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` 组 6 个国内模型；`svip` 组 16 个（含 10 个海外） |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
-| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 14 个模型 |
+| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 16 个模型 |
 | 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、UCloud AstraFlow（10），16 个模型均已归属 |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
 | Open WebUI 切换网关 | ⏳ 三期 |
