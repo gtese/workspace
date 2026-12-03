@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（已启用）｜阿里云百炼（已配置，**禁用中**：上游额度+定价待处理） |
+| 上游 | DeepSeek（deepseek-chat/reasoner）｜阿里云百炼（qwen3.8-flash / qwen3.8-max，已启用） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 
@@ -25,7 +25,7 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
-| 阿里云百炼渠道 | ⏳ **禁用**：工作区“仅免费额度”已用尽；且新模型价格未配置 |
+| 阿里云百炼渠道 | ✅ 渠道测试 1.05s；qwen3.8-flash/qwen3.8-max 已定价并跑通流式对话（其余模型上游免费额度耗尽） |
 | 海外模型（Claude/ChatGPT） | ⏳ 二期（122 出口不通） |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
@@ -71,7 +71,7 @@ systemctl restart tri-newapi       # 重启
 
 ## 已知阻塞项（需用户处理）
 
-1. **百炼**：阿里云工作区“仅用免费额度”已耗尽，需充值或关闭该模式；同时为 qwen3.8-* 等新模型配置价格后再启用渠道。
+- 百炼工作区“仅用免费额度”已耗尽，qwen-plus / qwen3-coder 等旧模型仍不可用；如需更多模型，充值或在控制台关闭该模式后，在渠道 2 的模型列表里追加并补价格。
 
 ## 后续计划（非阻塞）
 
