@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT/Claude/Gemini 等 58 个文本模型） |
+| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT-6.2 / Claude 5.5 / Gemini 4 等 10 个最新一代模型） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 
@@ -28,8 +28,8 @@
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 1.05s；qwen3.8-flash/qwen3.8-max 已定价并跑通流式对话（其余模型上游免费额度耗尽） |
-| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.72s；58 个文本模型（GPT/Claude/Gemini 等）已定价上线，网关内共 62 个模型 |
-| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（2）、UCloud AstraFlow（58），62 个模型均已归属 |
+| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 14 个模型 |
+| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（2）、UCloud AstraFlow（10），14 个模型均已归属 |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
