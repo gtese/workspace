@@ -15,7 +15,7 @@
 | 队列 | RQ `parse` 队列（超时 3600s，页级幂等/断点续跑）+ 解析 worker |
 | 数据 | 生产 PostgreSQL 16 + pgvector 0.8.7；本地测试 SQLite（同一套代码按 dialect 切换） |
 | 部署 | 六服务 Docker Compose，唯一对外端口 52066，TLS 已由 P1 落地 |
-| 测试 | 后端 pytest 127 项、前端 vitest 12 项、E2E 32 项、部署静态校验 70 项 |
+| 测试 | 后端 pytest 129 项、前端 vitest 12 项、E2E 32 项、部署静态校验 70 项 |
 | 外部待确认 | ICP 备案覆盖 `edu.v2txt.cn`、公网 52066 入向放行与 4G 实测 |
 
 ## 功能
@@ -44,7 +44,7 @@ cd web && npm install && npm run dev      # http://127.0.0.1:5173
 
 ```bash
 # 一键验证
-cd backend && ./.venv/bin/python -m pytest          # 127 passed
+cd backend && ./.venv/bin/python -m pytest          # 129 passed
 ./.venv/bin/python scripts/e2e_mock.py              # 32 checks
 cd ../web && npm run test && npm run build          # 12 passed + 构建
 cd .. && bash scripts/validate_static.sh            # 70/70

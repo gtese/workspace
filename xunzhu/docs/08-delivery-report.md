@@ -42,7 +42,7 @@
 
 | 项 | 命令 | 结果 |
 |---|---|---|
-| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **127 passed** |
+| 后端测试 | `cd backend && ./.venv/bin/python -m pytest` | **129 passed** |
 | 后端 Lint | `./.venv/bin/python -m ruff check app tests` | 通过 |
 | 前端构建 | `cd web && npm run build` | 通过（dist 约 800KB，gzip 约 250KB） |
 | 前端单测 | `cd web && npm run test` | **12 passed**（SSE 帧、Markdown 消毒、引用解析、大文件 SHA-256） |
@@ -105,6 +105,7 @@ cd ../web && npm install && npm run dev
 | 首个管理员 | 已创建本地管理员账号 `admin`（scrypt 哈希入库；密码未写入仓库/文档/日志）；`POST /api/auth/password` 实测 200，`/api/me` 返回 role=admin；前端「管理员账号登录」可用 |
 | nginx 稳定性 | 上游改为 `resolver 127.0.0.11 + 变量 proxy_pass`，api 容器重建后不再出现 502 |
 | 首册解析成功（2026-11-30） | 157 页：L2 73 页 / L3 66 页 / 失败 0，产出 101 个 chunk，成本 3.06 元，耗时 21.7 分钟；检索问答实测命中 8 条并带教材引用 |
+| 讲解 JSON 容错（2026-12-03） | 讲解报 `Expecting ',' delimiter`：模型把 LaTeX 反斜杠直接写进 JSON。已加 LaTeX 转义保护 + 内置 JSON 修复（截断补齐/非法转义）、max_tokens 3500、友好错误文案；新增 2 项测试（共 129） |
 | 网站账号与 UI（2026-12-03） | 管理员可创建学生/家长网站账号（用户名+密码）并重置密码，学生/家长可脱离飞书在浏览器登录；修复 primary plain 按钮蓝底蓝字不可见、禁用按钮低对比、次要文字与占位符过淡、暗色模式若干变量缺失、管理看板教材图标缺失等问题（已用无头 Chrome 逐页截图核对） |
 | 飞书免登（2026-12-02） | 飞书内点免登报「SDK 加载超时」：旧 SDK 地址 `h5-js-sdk-1.5.4.js` 已 404。已切换官方 `lf-scm-cn.feishucdn.com/lark/op/h5-js-sdk-1.5.48.js`，并增加 OAuth 跳转兜底（SDK 失败每会话自动跳转一次） |
 | 上传校验失败（2026-12-02） | 191MB PDF 选择后报「计算文件校验值失败」：nginx CSP 未允许 `wasm-unsafe-eval`，hash-wasm 的 WASM 被浏览器拦截。已加 CSP 白名单，并增加 `@noble/hashes` 纯 JS 回退（分片 FileReader 读取，兼容老 WebView/jsdom），前端单测覆盖 SHA-256 |

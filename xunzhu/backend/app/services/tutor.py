@@ -26,8 +26,73 @@ _MAX_STEP_CONTENT = 4000
 
 # ------------------------------------------------------------------ 通用解析
 
+_LATEX_COMMANDS = (
+    "frac|dfrac|tfrac|sqrt|left|right|times|cdot|div|pm|mp|leq|geq|neq|approx|equiv|sim|"
+    "propto|infty|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|"
+    "kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|"
+    "Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|"
+    "log|ln|lg|exp|lim|sum|prod|int|iint|oint|to|rightarrow|leftarrow|Rightarrow|Leftarrow|"
+    "leftrightarrow|quad|qquad|text|textrm|textbf|mathrm|mathbf|mathit|mathbb|mathcal|"
+    "operatorname|overline|underline|vec|hat|bar|tilde|dot|ddot|angle|triangle|circ|"
+    "degree|in|notin|subset|supset|subseteq|supseteq|cup|cap|setminus|emptyset|forall|"
+    "exists|neg|land|lor|implies|iff|begin|end|binom|pmatrix|bmatrix|vmatrix|cases|aligned|"
+    "array|label|tag|nonumber|displaystyle|textstyle|scriptstyle|limits|nolimits|cdots|"
+    "ldots|vdots|ddots|partial|nabla|hbar|ell|Re|Im|max|min|sup|inf|det|dim|ker|deg|gcd|"
+    "lcm|bmod|pmod|mod"
+)
+_LATEX_ESCAPE_RE = re.compile(r"(?<!\\)\\(?=(?:" + _LATEX_COMMANDS + r")\b)")
+
+
+def _protect_latex_escapes(text: str) -> str:
+    r"""把 JSON 字符串里未转义的 LaTeX 命令（\frac、\left...）补成 \\frac。
+
+    大模型经常直接输出单反斜杠，json.loads 会把 \f 当换页符、\t 当制表符；
+    这里只处理明确的 LaTeX 命令名，避免破坏正常的 \n、\t 换行/制表。
+    """
+    return _LATEX_ESCAPE_RE.sub(r"\\\\", text)
+
+
+_INVALID_ESCAPE_RE = re.compile(r'\\(?![\\"/bfnrtu])')
+
+
+def _fix_invalid_escapes(text: str) -> str:
+    r"""把 JSON 中非法转义（如 \{、\%）补成合法转义。"""
+    return _INVALID_ESCAPE_RE.sub(r"\\\\", text)
+
+
+def _close_json(text: str) -> str:
+    """补齐被 max_tokens 截断的 JSON：闭合字符串与括号、去掉尾逗号。"""
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    for ch in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+        else:
+            if ch == '"':
+                in_string = True
+            elif ch in "{[":
+                stack.append(ch)
+            elif ch in "}]" and stack:
+                stack.pop()
+    result = text + ('"' if in_string else "")
+    result = re.sub(r",\s*$", "", result)
+    for opener in reversed(stack):
+        result += "}" if opener == "{" else "]"
+    return result
+
+
 def _extract_json(raw: str) -> dict:
-    """从模型输出中提取 JSON（容忍 ```json 围栏与前后废话）。"""
+    r"""从模型输出中提取 JSON。
+
+    大模型常把 LaTeX 的 rac / \left 直接写进 JSON 字符串（非法转义），
+    或因 max_tokens 截断；先做 LaTeX 转义保护再严格解析，失败后用 json-repair 修复。
+    """
     text = (raw or "").strip()
     if text.startswith("```"):
         text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
@@ -36,7 +101,22 @@ def _extract_json(raw: str) -> dict:
     end = text.rfind("}")
     if start < 0 or end <= start:
         raise ValueError("模型未返回 JSON 对象")
-    return json.loads(text[start : end + 1])
+    source = text[start:]
+    candidate = text[start : end + 1]
+    # 顺序很重要：截断输出时 candidate 会丢掉后半段字段，优先尝试完整 source
+    for raw in (source, candidate):
+        protected = _protect_latex_escapes(raw)
+        escaped = _fix_invalid_escapes(protected)
+        for variant in (protected, escaped, _close_json(escaped)):
+            try:
+                parsed = json.loads(variant)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(parsed, dict):
+                if variant is not protected:
+                    logger.warning("model JSON repaired (%s chars)", len(protected))
+                return parsed
+    raise ValueError("模型返回的 JSON 无法解析")
 
 
 def _normalize(text_value: str) -> str:
@@ -286,7 +366,7 @@ def analyze_exercise(db: Session, exercise: Exercise) -> Iterator[dict]:
                     ),
                 }
             ]
-            result = ai.chat(messages, model=settings.hard_model, json_mode=True)
+            result = ai.chat(messages, model=settings.hard_model, json_mode=True, max_tokens=3500)
             tutor_result = result
             record_ai_usage(db, user_id, "tutor", result)
             body = _extract_json(result.text)
@@ -326,7 +406,10 @@ def analyze_exercise(db: Session, exercise: Exercise) -> Iterator[dict]:
             if tutor_result is not None:
                 # 生成调用已经发生并计费：失败事务回滚后补记用量
                 record_ai_usage(db, user_id, "tutor", tutor_result)
-            message = f"第 {q_no} 题讲解生成失败：{str(exc)[:300]}"
+            detail = str(exc)
+            if "JSON" in detail or "Expecting" in detail or "delimiter" in detail:
+                detail = "AI 返回格式异常，请点击「重试生成」"
+            message = f"第 {q_no} 题讲解生成失败：{detail[:300]}"
             try:
                 _supersede_attempts(db, exercise_id, q_no)
                 failed = Attempt(

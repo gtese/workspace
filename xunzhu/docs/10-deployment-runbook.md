@@ -409,6 +409,17 @@ docker exec edu-redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning LLEN rq:q
    浏览器控制台看 SDK 是否被 CSP 拦截（script-src 已放行 `*.bytegoofy.com`）。
 5. 任何情况下都可用「管理员账号登录」（`POST /api/auth/password`）作为兜底。
 
+### 10.8.2 讲解生成失败：Expecting ',' delimiter / JSON 格式异常
+
+原因：模型把 LaTeX 的 `\frac`、`\left` 直接写进 JSON 字符串（未转义），
+或输出被 max_tokens 截断，导致 `json.loads` 报错。
+
+已处理：
+- 解析前对常见 LaTeX 命令做转义保护（`\frac` → `\\frac`），正常换行 `\n` 不受影响；
+- 失败后用内置修复器补齐括号/非法转义（不引入额外依赖）；
+- 讲解 `max_tokens` 提到 3500；
+- 最终仍失败时，界面显示「AI 返回格式异常，请点击重试生成」，不再暴露 Python 异常。
+
 ### 10.9 解析失败：AI 额度不足或模型不存在
 
 现象：管理端教材显示「解析失败」，`jobs.error` 或 `textbooks.parse_stats.fatal_error` 含
