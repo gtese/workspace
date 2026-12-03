@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT-6.2 / Claude 5.5 / Gemini 4 等 10 个最新一代模型） |
+| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max）｜UCloud AstraFlow（GPT-6.2 / Claude 5.5 / Gemini 4 等 10 个最新一代模型） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 
@@ -27,9 +27,9 @@
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
-| 阿里云百炼渠道 | ✅ 渠道测试 1.05s；qwen3.8-flash/qwen3.8-max 已定价并跑通流式对话（其余模型上游免费额度耗尽） |
+| 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
 | UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 14 个模型 |
-| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（2）、UCloud AstraFlow（10），14 个模型均已归属 |
+| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、UCloud AstraFlow（10），16 个模型均已归属 |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
@@ -75,7 +75,7 @@ systemctl restart tri-newapi       # 重启
 
 ## 已知阻塞项（需用户处理）
 
-- 百炼工作区“仅用免费额度”已耗尽，qwen-plus / qwen3-coder 等旧模型仍不可用；如需更多模型，充值或在控制台关闭该模式后，在渠道 2 的模型列表里追加并补价格。
+- 百炼已按量付费：qwen-plus/qwen-max 的「免费额度用完即停」已关闭；如要再接 qwen3.7/qwen3.6 等，先同样关闭对应模型的开关再追加。
 
 ## 后续计划（非阻塞）
 
