@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（chat/reasoner）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT/Claude/Gemini 等 58 个文本模型） |
+| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT/Claude/Gemini 等 58 个文本模型） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 
@@ -21,7 +21,7 @@
 | 能力 | 状态 |
 |---|---|
 | 站点 HTTPS / nginx / 证书 | ✅ 上线 |
-| DeepSeek 渠道 + 渠道测试 | ✅ 通过（0.8s） |
+| DeepSeek 渠道 + 渠道测试 | ✅ V4 模型 deepseek-flash / deepseek-v4-pro，测试 0.385s |
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
