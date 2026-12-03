@@ -167,7 +167,7 @@ def test_analyze_parse_failure_yields_error_not_raise(db, monkeypatch):
     exercise = _exercise(db, student)
 
     class BrokenAI:
-        def chat(self, messages, model=None, json_mode=False):
+        def chat(self, messages, model=None, json_mode=False, **_kwargs):
             prompt = messages[0]["content"]
             if "[[TASK:KP]]" in prompt:
                 return AIResult('{"kp_tags":["牛顿第二定律"]}', model or "mock")

@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from sqlalchemy.orm import Session
 
 from app.ai import prompts
-from app.ai.client import get_ai
+from app.ai.client import AIResult, get_ai
 from app.config import settings
 from app.errors import conflict
 from app.models import Attempt, Exercise, User
@@ -94,9 +94,29 @@ def _extract_json(raw: str) -> dict:
     或因 max_tokens 截断；先做 LaTeX 转义保护再严格解析，失败后用 json-repair 修复。
     """
     text = (raw or "").strip()
+    if not text:
+        raise ValueError("AI 未返回内容")
     if text.startswith("```"):
         text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
         text = re.sub(r"\s*```$", "", text).strip()
+
+    # 模型有时直接返回步骤数组（[{step,title,content_md}, ...]），而不是 {"steps": [...]}
+    if text.startswith("["):
+        end_arr = text.rfind("]")
+        array_candidates = (text, text[: end_arr + 1]) if end_arr > 0 else (text,)
+        for raw_array in array_candidates:
+            protected = _protect_latex_escapes(raw_array)
+            escaped = _fix_invalid_escapes(protected)
+            for variant in (protected, escaped, _close_json(escaped)):
+                try:
+                    parsed = json.loads(variant)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(parsed, list):
+                    logger.warning("model returned top-level step array, wrapped")
+                    return {"steps": parsed}
+        raise ValueError("模型返回的 JSON 无法解析")
+
     start = text.find("{")
     end = text.rfind("}")
     if start < 0 or end <= start:
@@ -246,7 +266,7 @@ def stream_qa(db: Session, student: User, question: str, hits: list[ChunkHit]) -
     ]
     parts: list[str] = []
     try:
-        for delta in get_ai().stream(messages, model=settings.llm_model):
+        for delta in get_ai().stream(messages, model=settings.llm_model, enable_thinking=False):
             if delta:
                 parts.append(delta)
                 yield delta
@@ -283,6 +303,28 @@ def _error(message: str, **extra) -> dict:
     return {"event": "error", "data": data}
 
 
+def _json_chat(ai, db: Session, user_id: int, messages: list[dict]) -> AIResult:
+    """讲解生成：关闭思考链并用更大预算重试空响应。
+
+    该模型默认开启推理，长 context 下可能把 max_tokens 全部耗在 reasoning 上，
+    返回空 content（finish_reason=length）。关闭 enable_thinking 后正常输出 JSON。
+    """
+    for budget in (3500, 6000):
+        result = ai.chat(
+            messages,
+            model=settings.hard_model,
+            json_mode=True,
+            max_tokens=budget,
+            enable_thinking=False,
+        )
+        record_ai_usage(db, user_id, "tutor", result)
+        if (result.text or "").strip():
+            return result
+        finish = result.raw.get("finish_reason") if isinstance(result.raw, dict) else None
+        logger.warning("empty tutor output (finish=%s), retry with %s tokens", finish, budget)
+    raise ValueError("AI 未返回内容")
+
+
 def _supersede_attempts(db: Session, exercise_id: int, q_no: int) -> None:
     for old in (
         db.query(Attempt)
@@ -298,6 +340,7 @@ def _kp_tags(db: Session, user_id: int, ai, question: str) -> list[str]:
             [{"role": "user", "content": prompts.KP_SYSTEM.format(question=question)}],
             model=settings.llm_model,
             json_mode=True,
+            enable_thinking=False,
         )
         record_ai_usage(db, user_id, "tutor", result)
         body = _extract_json(result.text)
@@ -366,9 +409,8 @@ def analyze_exercise(db: Session, exercise: Exercise) -> Iterator[dict]:
                     ),
                 }
             ]
-            result = ai.chat(messages, model=settings.hard_model, json_mode=True, max_tokens=3500)
+            result = _json_chat(ai, db, user_id, messages)
             tutor_result = result
-            record_ai_usage(db, user_id, "tutor", result)
             body = _extract_json(result.text)
             raw_steps = body.get("steps")
             if not isinstance(raw_steps, list):
@@ -407,7 +449,9 @@ def analyze_exercise(db: Session, exercise: Exercise) -> Iterator[dict]:
                 # 生成调用已经发生并计费：失败事务回滚后补记用量
                 record_ai_usage(db, user_id, "tutor", tutor_result)
             detail = str(exc)
-            if "JSON" in detail or "Expecting" in detail or "delimiter" in detail:
+            if "未返回内容" in detail:
+                detail = "AI 未返回内容，请点击「重试生成」"
+            elif "JSON" in detail or "Expecting" in detail or "delimiter" in detail:
                 detail = "AI 返回格式异常，请点击「重试生成」"
             message = f"第 {q_no} 题讲解生成失败：{detail[:300]}"
             try:

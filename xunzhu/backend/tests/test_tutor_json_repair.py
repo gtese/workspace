@@ -61,3 +61,41 @@ def test_analyze_survives_malformed_json(db, monkeypatch):
     attempt = db.query(Attempt).filter(Attempt.exercise_id == exercise.id).one()
     assert attempt.status == "done"
     assert attempt.steps and "\\frac" in attempt.steps[0]["content_md"]
+
+
+def test_extract_json_empty_raises():
+    import pytest
+
+    with pytest.raises(ValueError, match="未返回内容"):
+        tutor._extract_json("   ")
+
+
+class _EmptyThenOkAI:
+    def __init__(self):
+        self.calls = 0
+
+    def chat(self, *_args, **_kwargs):
+        self.calls += 1
+        if self.calls == 1:
+            return AIResult("", "fake-model", 100, 0, {"finish_reason": "length"})
+        return AIResult('{"steps":[],"final_answer":"ok"}', "fake-model", 50, 20, {})
+
+
+def test_json_chat_retries_empty_output(db, monkeypatch):
+    student = User(feishu_open_id="stu-empty", name="小明", role="student", grade="8年级", edition="沪教版")
+    db.add(student)
+    db.commit()
+    ai = _EmptyThenOkAI()
+    result = tutor._json_chat(ai, db, student.id, [{"role": "user", "content": "输出 json"}])
+    assert result.text.startswith("{")
+    assert ai.calls == 2
+
+
+def test_extract_json_wraps_top_level_step_array():
+    arr = (
+        '[{"step":1,"title":"t","content_md":"$\\\\frac{1}{2}$ 与 $\\\\left(x\\\\right)$"},'
+        '{"step":2,"title":"u","content_md":"$\\\\triangle ABC$"}]'
+    )
+    body = tutor._extract_json(arr)
+    assert len(body["steps"]) == 2
+    assert "\\frac" in body["steps"][0]["content_md"]

@@ -239,7 +239,7 @@ async function analyze(auto: boolean): Promise<void> {
     if (err?.name === 'AbortError') return
     if (err instanceof ApiError && (err.status === 409 || err.code === 'invalid_state')) {
       analyzeError.value =
-        '当前作业状态不允许重新生成讲解（后端 analyze 仅接受 confirmed/failed）。可等待后端开放“重讲”接口后再试。'
+        '当前作业还不能生成讲解，请先确认题目后再试。'
     } else {
       analyzeError.value = errorText(err)
     }

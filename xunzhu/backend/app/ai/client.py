@@ -244,6 +244,7 @@ class DashScopeAI:
         json_mode: bool = False,
         temperature: float = 0.2,
         max_tokens: int = 2000,
+        enable_thinking: bool | None = None,
     ) -> AIResult:
         model = model or settings.llm_model
         payload: dict = {
@@ -252,6 +253,8 @@ class DashScopeAI:
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
+        if enable_thinking is not None:
+            payload["enable_thinking"] = enable_thinking
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         try:
@@ -260,7 +263,10 @@ class DashScopeAI:
             # 部分模型要求 prompt 中出现 json 才允许 response_format，或干脆不支持；
             # 降级为普通文本再解析，避免整页失败。
             message = str(exc).lower()
-            if json_mode and ("response_format" in message or "must contain" in message):
+            if "enable_thinking" in payload and "invalid_parameter" in message:
+                payload.pop("enable_thinking", None)
+                data = self._post("/chat/completions", payload)
+            elif json_mode and ("response_format" in message or "must contain" in message):
                 payload.pop("response_format", None)
                 data = self._post("/chat/completions", payload)
             else:
@@ -274,9 +280,17 @@ class DashScopeAI:
             data,
         )
 
-    def stream(self, messages: list[dict], model: str | None = None, temperature: float = 0.3) -> Iterator[str]:
+    def stream(
+        self,
+        messages: list[dict],
+        model: str | None = None,
+        temperature: float = 0.3,
+        enable_thinking: bool | None = None,
+    ) -> Iterator[str]:
         model = model or settings.llm_model
         payload = {"model": model, "messages": messages, "temperature": temperature, "stream": True}
+        if enable_thinking is not None:
+            payload["enable_thinking"] = enable_thinking
         with httpx.Client(timeout=300) as client:
             with client.stream("POST", f"{self.base}/chat/completions", json=payload, headers=self.headers) as resp:
                 resp.raise_for_status()

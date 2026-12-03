@@ -418,7 +418,10 @@ docker exec edu-redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning LLEN rq:q
 - 解析前对常见 LaTeX 命令做转义保护（`\frac` → `\\frac`），正常换行 `\n` 不受影响；
 - 失败后用内置修复器补齐括号/非法转义（不引入额外依赖）；
 - 讲解 `max_tokens` 提到 3500；
-- 最终仍失败时，界面显示「AI 返回格式异常，请点击重试生成」，不再暴露 Python 异常。
+- 模型可能把顶层直接返回成步骤数组（`[{...}]`），已自动包装为 `{"steps":[...]}`；
+- `enable_thinking=false` 关闭推理链：长 context 下推理会吃光 max_tokens 导致空响应（finish_reason=length），关闭后正常；
+- 空响应自动用更大预算重试一次；
+- 最终仍失败时，界面显示「AI 返回格式异常 / 未返回内容，请点击重试生成」，不再暴露 Python 异常。
 
 ### 10.9 解析失败：AI 额度不足或模型不存在
 
