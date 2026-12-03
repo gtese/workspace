@@ -29,7 +29,7 @@
         <p v-if="!feishuConfigured" class="login-hint">
           飞书免登暂不可用，请使用下方账号登录；或稍后从飞书工作台重新进入。
         </p>
-        <p v-else class="login-hint">在飞书内打开时自动免登；失败可重试或使用下方开发登录。</p>
+        <p v-else class="login-hint">在飞书内打开时自动免登；失败可重试，或使用下方账号登录。</p>
 
         <div class="login-divider"><span>账号登录</span></div>
 
@@ -310,7 +310,8 @@ onMounted(async () => {
   if (isFeishuWebView() && !feishuConfigured.value) {
     notice.value = '当前在飞书内打开，但未获取到 appId；请使用账号登录。'
   }
-  if (shouldAutoTryFeishu()) {
+  // 仅在飞书容器内自动免登；普通浏览器/PC 直接停在账号登录页，避免被弹去飞书授权
+  if (isFeishuWebView() && shouldAutoTryFeishu()) {
     loginWithFeishu(true)
   }
 })
