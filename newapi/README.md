@@ -24,7 +24,7 @@
 | DeepSeek 渠道 + 渠道测试 | ✅ 通过（0.8s） |
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
-| Keycloak OIDC 单点登录 | ⏳ **待提供 `~/.mm/keycloak` 管理凭据** |
+| Keycloak OIDC 单点登录 | ⏳ **待提供 `~/.mm/keycloak` 管理凭据**（脚本已就绪，容器→sso 连通性已验证） |
 | 阿里云百炼渠道 | ⏳ **禁用**：工作区“仅免费额度”已用尽；且新模型价格未配置 |
 | 海外模型（Claude/ChatGPT） | ⏳ 二期（122 出口不通） |
 | Open WebUI 切换网关 | ⏳ 三期 |
@@ -45,7 +45,7 @@ newapi/
 │   ├── Dockerfile                  # 官方镜像 + 企业根 CA
 │   ├── nginx-api.tri.local.conf
 │   ├── deploy.sh
-│   └── scripts/{ensure_oidc_client.py, verify.sh}
+│   └── scripts/{ensure_oidc_client.py, enable_oidc.py, verify.sh}
 └── certs/tri.local_ca.crt          # 仅公开根证书
 ```
 
@@ -72,4 +72,5 @@ systemctl restart tri-newapi       # 重启
 ## 已知阻塞项（需用户处理）
 
 1. **OIDC**：需要 Keycloak `tri` realm 的管理凭据（`~/.mm/keycloak`），或由 IT 手动创建 client `newapi`。
+   拿到凭据后两条命令：`ensure_oidc_client.py`（建 client）→ `enable_oidc.py`（写配置并启用）。
 2. **百炼**：阿里云工作区“仅用免费额度”已耗尽，需充值或关闭该模式；同时为 qwen3.8-* 等新模型配置价格后再启用渠道。
