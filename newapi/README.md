@@ -11,7 +11,7 @@
 | 反代 | 宿主机 nginx，`*.tri.local` 通配证书 |
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
-| 登录 | root 口令（应急）；**Keycloak OIDC 待凭据接入** |
+| 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
 | 上游 | DeepSeek（已启用）｜阿里云百炼（已配置，**禁用中**：上游额度+定价待处理） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
@@ -24,7 +24,7 @@
 | DeepSeek 渠道 + 渠道测试 | ✅ 通过（0.8s） |
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
-| Keycloak OIDC 单点登录 | ⏳ **待提供 `~/.mm/keycloak` 管理凭据**（脚本已就绪，容器→sso 连通性已验证） |
+| Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ⏳ **禁用**：工作区“仅免费额度”已用尽；且新模型价格未配置 |
 | 海外模型（Claude/ChatGPT） | ⏳ 二期（122 出口不通） |
 | Open WebUI 切换网关 | ⏳ 三期 |
@@ -71,6 +71,12 @@ systemctl restart tri-newapi       # 重启
 
 ## 已知阻塞项（需用户处理）
 
-1. **OIDC**：需要 Keycloak `tri` realm 的管理凭据（`~/.mm/keycloak`），或由 IT 手动创建 client `newapi`。
-   拿到凭据后两条命令：`ensure_oidc_client.py`（建 client）→ `enable_oidc.py`（写配置并启用）。
-2. **百炼**：阿里云工作区“仅用免费额度”已耗尽，需充值或关闭该模式；同时为 qwen3.8-* 等新模型配置价格后再启用渠道。
+1. **百炼**：阿里云工作区“仅用免费额度”已耗尽，需充值或关闭该模式；同时为 qwen3.8-* 等新模型配置价格后再启用渠道。
+
+## 后续计划（非阻塞）
+
+- 二期：Claude/ChatGPT 渠道（需 253→ECS 出口 + 对应 Key）
+- 三期：Open WebUI 切换到网关（建 `openwebui-prod` 令牌 → 改连接 → 移除内置 Key）
+
+> OIDC client `newapi` 由 Keycloak Admin REST 创建于 2026-12-03（未走 101 的 `configure.py`）。
+> 若后续有人执行 `deploy.sh provision`，该 client 不受影响；建议把它补进 `configure.py` 的 specs 以保持幂等。
