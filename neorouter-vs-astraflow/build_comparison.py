@@ -207,6 +207,47 @@ def main():
         for cell in row:
             cell.alignment = Alignment(vertical='top', wrap_text=True)
 
+    # ---- 成本示例 ----
+    SCEN = [('高缓存 Agent（80% 缓存命中）', 0.8), ('无缓存批量生成', 0.0)]
+    IN_M, OUT_M = 100.0, 20.0  # 每月：输入 1 亿 tokens、输出 2000 万 tokens
+    pick = ['gpt-6.2-astra', 'gpt-6.2-sol', 'claude-opus-5-5', 'claude-sonnet-5-5',
+            'gemini-3.8-flash', 'gemini-3.1-pro-preview']
+    by_model = {r['模型']: r for r in rows}
+    ws4 = wb.create_sheet('成本示例')
+    h6 = ['场景', '模型', 'UCloud 月成本(元)', 'NeoRouter 月成本(元)', '差额(元)', 'NeoRouter 节省']
+    ws4.append(h6)
+    for c in range(1, len(h6) + 1):
+        cell = ws4.cell(row=1, column=c)
+        cell.fill, cell.font, cell.border = HDR, HF, BD
+        cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+    for scen, cache_ratio in SCEN:
+        for m in pick:
+            r = by_model.get(m)
+            if not r or r['UCloud 输入(元)'] is None:
+                continue
+            uc_in, uc_out = float(r['UCloud 输入(元)']), float(r['UCloud 输出(元)'])
+            uc_cache = float(r['UCloud 缓存读(元)'] or 0)
+            nr_in = float(r['NeoRouter 折后输入($)']) * RATE
+            nr_out = float(r['NeoRouter 折后输出($)']) * RATE
+            nr_cache = float(r['NeoRouter 缓存读($)']) * RATE
+            # IN_M / OUT_M 单位即「百万 token」
+            uc_cost = IN_M * ((1 - cache_ratio) * uc_in + cache_ratio * uc_cache) + OUT_M * uc_out
+            nr_cost = IN_M * ((1 - cache_ratio) * nr_in + cache_ratio * nr_cache) + OUT_M * nr_out
+            ws4.append([scen, m, round(uc_cost, 1), round(nr_cost, 1),
+                        round(nr_cost - uc_cost, 1), round(nr_cost / uc_cost - 1, 4)])
+    for i, w in enumerate([30, 24, 18, 20, 14, 16], 1):
+        ws4.column_dimensions[get_column_letter(i)].width = w
+    for row in ws4.iter_rows(min_row=2, max_row=ws4.max_row, max_col=len(h6)):
+        for cell in row:
+            cell.border = BD
+            if cell.column in (3, 4, 5):
+                cell.number_format = '#,##0'
+            elif cell.column == 6:
+                cell.number_format = '0.0%'
+                if isinstance(cell.value, (int, float)):
+                    cell.fill = WIN
+    ws4.freeze_panes = 'A2'
+
     wb.save('neorouter_vs_astraflow.xlsx')
 
     print(f'NeoRouter 三家族模型 {len(rows)} 个，UCloud 有对应 {len(matched)} 个，缺 {missing}')

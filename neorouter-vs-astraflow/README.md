@@ -1,6 +1,6 @@
 # NeoRouter.AI vs UCloud AstraFlow 价格对比（GPT / Google Gemini / Claude）
 
-对比日期：2026-12-03。NeoRouter 数据抓取于 2026-12-03；UCloud(AstraFlow) 用 2026-11-19 的价格快照。
+对比日期：2026-12-03。两家数据均为 2026-12-03 抓取（UCloud 经 UAPI 签名接口，297 个模型）。
 统一口径：元 / 百万 Token；汇率按 **1 USD = 7.2 CNY**（AstraFlow 人民币定价即官方美元价 ×7.2，逐模型核对一致）。
 
 ## 数据来源
@@ -8,11 +8,11 @@
 | 来源 | 方式 | 说明 |
 | --- | --- | --- |
 | NeoRouter.AI | 页面 <https://neorouter.ai/#/models> 调用的公开接口 `web.neorouter.ai/api/v1/org/models-info/v1?page=1&pageSize=1000` | `originalPrice` = 官方原价（美元/百万 Token），`modePrice` = 默认模式折后价，当前 `modeDiscount = 0.8`（8 折）。共 38 个模型 |
-| UCloud AstraFlow | `../astraflow-prices/`（登录态抓 `GetUFSquareModelPrices`） | 列表价（元/百万 Token），含 priority/fast/batch/长上下文档位 |
+| UCloud AstraFlow | `../astraflow-prices/`（2026-12-03 经 UAPI 签名抓 `GetUFSquareModelPrices`） | 列表价（元/百万 Token），含 priority/fast/batch/长上下文档位 |
 
 ## 交付
 
-- `neorouter_vs_astraflow.xlsx`：3 个 sheet（对比总表 / 说明 / 结论），价差列绿=NeoRouter 更便宜、红=UCloud 更便宜
+- `neorouter_vs_astraflow.xlsx`：4 个 sheet（对比总表 / 说明 / 结论 / 成本示例），价差列绿=NeoRouter 更便宜、红=UCloud 更便宜
 - `neorouter_vs_astraflow.csv`：对比总表的 CSV 版
 - `neorouter_models_raw_2026-12-03.json`：NeoRouter 接口原始返回
 - `build_comparison.py`：可重跑
@@ -46,3 +46,14 @@
 
 - UCloud 快照是 2026-11-19，距今两周，价格可能已变动（尤其 gemini-4-argon 的限时活动标注截止 2026-12 月）。要最新数据需重新登录 astraflow 抓一次。
 - 对比取的是标准档最低上下文档位、不含促销/priority/fast/batch；UCloud 长上下文场景实际单价会高于表中数值。
+
+## 成本示例（每月 1 亿输入 + 2000 万输出 tokens）
+
+| 场景 | 模型 | UCloud | NeoRouter 折后 | 差额 |
+| --- | --- | --- | --- | --- |
+| 高缓存 Agent（80% 命中） | gpt-6.2-astra | 7,142 元 | 5,714 元 | −1,429 元 |
+| 高缓存 Agent（80% 命中） | claude-opus-5-5 | 3,571 元 | 2,857 元 | −714 元 |
+| 无缓存批量生成 | gpt-6.2-astra | 11,520 元 | 9,216 元 | −2,304 元 |
+| 无缓存批量生成 | claude-sonnet-5-5 | 2,880 元 | 2,304 元 | −576 元 |
+
+完整 12 行见工作簿 `成本示例` sheet。
