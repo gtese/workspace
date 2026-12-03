@@ -1,0 +1,63 @@
+# ============================================================
+# New API 内部 AI 网关（api.tri.local）— 编排定义
+# ============================================================
+# 宿主机 nginx 终止 TLS，反代到 127.0.0.1:8097。
+# 密钥、数据库口令全部来自 .env（600，不入库）。
+#
+#   sudo podman-compose -f compose.yaml up -d
+#
+# 说明：
+#   - 固定容器网络 10.90.9.0/24，便于 New API 的 TRUSTED_PROXIES 精确放行；
+#   - 不启用 Redis（单节点足够），后续多节点再补；
+#   - 数据卷 tri-newapi-data / tri-newapi-pgdata 容器重建不丢。
+# ============================================================
+services:
+  newapi:
+    image: localhost/tri-newapi:1.0.0-rc.52
+    container_name: tri-newapi
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8097:3000"
+    volumes:
+      - tri-newapi-data:/data:Z
+    networks:
+      - tri-newapi-net
+    depends_on:
+      - db
+    logging:
+      driver: journald
+
+  db:
+    image: docker.1ms.run/library/postgres:16-alpine
+    container_name: tri-newapi-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - tri-newapi-pgdata:/var/lib/postgresql/data:Z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - tri-newapi-net
+    logging:
+      driver: journald
+
+volumes:
+  tri-newapi-data:
+    name: tri-newapi-data
+  tri-newapi-pgdata:
+    name: tri-newapi-pgdata
+
+networks:
+  tri-newapi-net:
+    name: tri-newapi-net
+    ipam:
+      config:
+        - subnet: 10.90.9.0/24
