@@ -3,13 +3,20 @@
     <van-nav-bar title="用户与年级" left-arrow fixed placeholder @click-left="router.back()" />
 
     <header class="users-head">
-      <h1 class="page-title">用户</h1>
-      <p class="page-sub">设置学生年级/版本与账号角色</p>
+      <div class="row-between">
+        <div>
+          <h1 class="page-title">用户</h1>
+          <p class="page-sub">设置年级/版本，创建网站登录账号</p>
+        </div>
+        <van-button size="small" round type="primary" icon="plus" @click="openCreate">
+          新建账号
+        </van-button>
+      </div>
     </header>
 
     <van-search
       v-model="q"
-      placeholder="搜索姓名 / open_id"
+      placeholder="搜索姓名 / 用户名 / open_id"
       shape="round"
       background="transparent"
       @search="load"
@@ -57,7 +64,7 @@
               {{ user.grade || '年级未设置' }}{{ user.edition ? ' · ' + user.edition : '' }}
             </div>
             <div class="small muted ellipsis">
-              open_id: {{ user.feishu_open_id || user.open_id || '—' }}
+              网站账号：{{ user.username || '未开通' }}
             </div>
           </div>
           <van-icon name="edit" class="muted" />
@@ -95,6 +102,42 @@
           <van-switch v-model="activeStatus" size="22" />
         </div>
 
+        <div class="editor-block">
+          <div class="editor-label">网站登录</div>
+          <div class="small muted web-login-tip">
+            {{ editing?.username ? '当前账号：' + editing?.username : '该用户尚未开通网站登录' }}
+          </div>
+          <van-field
+            v-model="webLogin.username"
+            label="用户名"
+            placeholder="3~32 位字母/数字/._-"
+            maxlength="32"
+            autocomplete="off"
+          />
+          <van-field
+            v-model="webLogin.password"
+            type="password"
+            label="新密码"
+            placeholder="至少 8 位"
+            maxlength="128"
+            autocomplete="new-password"
+          />
+          <van-button
+            size="small"
+            round
+            plain
+            type="primary"
+            class="web-login-btn"
+            :loading="webSaving"
+            @click="saveWebLogin"
+          >
+            {{ editing?.username ? '重置密码' : '开通网站登录' }}
+          </van-button>
+          <p class="small muted editor-tip">
+            开通后学生/家长可在任意浏览器用用户名 + 密码登录本系统。
+          </p>
+        </div>
+
         <p v-if="saveError" class="small error-text">{{ saveError }}</p>
         <van-button
           block
@@ -108,6 +151,54 @@
         </van-button>
         <p class="small muted editor-tip">
           年级/版本决定该学生可检索的教材范围，请谨慎修改。
+        </p>
+      </div>
+    </van-popup>
+
+    <van-popup v-model:show="showCreate" position="bottom" round teleport="body">
+      <div class="editor-sheet">
+        <div class="editor-head">
+          <div>
+            <div class="editor-title">新建网站账号</div>
+            <div class="small muted">学生 / 家长 / 管理员</div>
+          </div>
+          <van-icon name="cross" size="20" @click="showCreate = false" />
+        </div>
+
+        <div class="editor-block">
+          <div class="editor-label">角色</div>
+          <van-radio-group v-model="createDraft.role" direction="horizontal" class="role-radios">
+            <van-radio name="student">学生</van-radio>
+            <van-radio name="parent">家长</van-radio>
+            <van-radio name="admin">管理员</van-radio>
+          </van-radio-group>
+        </div>
+
+        <van-field v-model="createDraft.username" label="用户名" placeholder="3~32 位字母/数字/._-" maxlength="32" autocomplete="off" />
+        <van-field v-model="createDraft.password" type="password" label="初始密码" placeholder="至少 8 位" maxlength="128" autocomplete="new-password" />
+        <van-field v-model="createDraft.name" label="姓名" placeholder="如：张三" maxlength="32" />
+        <van-field
+          v-if="createDraft.role === 'student'"
+          v-model="createDraft.grade"
+          label="年级"
+          placeholder="如：8年级"
+          maxlength="20"
+        />
+        <van-field v-model="createDraft.edition" label="教材版本" placeholder="默认人教版" maxlength="20" />
+        <van-field
+          v-if="createDraft.role === 'parent'"
+          v-model="createDraft.relation"
+          label="关系"
+          placeholder="母亲 / 父亲 / 监护人（选填）"
+          maxlength="16"
+        />
+
+        <p v-if="createError" class="small error-text">{{ createError }}</p>
+        <van-button block round type="primary" class="save-btn" :loading="creating" @click="createUser">
+          创建账号
+        </van-button>
+        <p class="small muted editor-tip">
+          学生必须填写年级；创建后可用用户名 + 密码在网页登录（家长仍需邀请码绑定孩子）。
         </p>
       </div>
     </van-popup>
@@ -140,6 +231,20 @@ const draft = ref({ grade: '', edition: '', role: 'student' })
 const activeStatus = ref(true)
 const saving = ref(false)
 const saveError = ref('')
+const webLogin = ref({ username: '', password: '' })
+const webSaving = ref(false)
+const showCreate = ref(false)
+const creating = ref(false)
+const createError = ref('')
+const createDraft = ref({
+  role: 'student' as 'student' | 'parent' | 'admin',
+  username: '',
+  password: '',
+  name: '',
+  grade: '',
+  edition: '人教版',
+  relation: ''
+})
 
 const state = computed(() => {
   if (loading.value) return 'loading'
@@ -173,8 +278,91 @@ function openEditor(user: User): void {
     role: (user.role as string) || 'student'
   }
   activeStatus.value = (user.status || 'active') === 'active'
+  webLogin.value = { username: user.username || '', password: '' }
   saveError.value = ''
   showEditor.value = true
+}
+
+function openCreate(): void {
+  createDraft.value = {
+    role: 'student',
+    username: '',
+    password: '',
+    name: '',
+    grade: '',
+    edition: '人教版',
+    relation: ''
+  }
+  createError.value = ''
+  showCreate.value = true
+}
+
+async function createUser(): Promise<void> {
+  if (creating.value) return
+  const draft = createDraft.value
+  if (!/^[A-Za-z0-9_.-]{3,32}$/.test(draft.username.trim())) {
+    createError.value = '用户名需为 3~32 位字母/数字/._-'
+    return
+  }
+  if (draft.password.length < 8) {
+    createError.value = '密码至少 8 位'
+    return
+  }
+  if (draft.role === 'student' && !draft.grade.trim()) {
+    createError.value = '学生必须填写年级'
+    return
+  }
+  creating.value = true
+  createError.value = ''
+  try {
+    await adminApi.createUser({
+      username: draft.username.trim(),
+      password: draft.password,
+      name: draft.name.trim() || undefined,
+      role: draft.role,
+      grade: draft.grade.trim() || null,
+      edition: draft.edition.trim() || null,
+      relation: draft.relation.trim() || null
+    })
+    notice.value = '账号已创建，可用用户名 + 密码登录'
+    showCreate.value = false
+    await load()
+  } catch (err) {
+    createError.value = errorText(err)
+  } finally {
+    creating.value = false
+  }
+}
+
+async function saveWebLogin(): Promise<void> {
+  if (!editing.value || webSaving.value) return
+  const username = webLogin.value.username.trim()
+  if (!/^[A-Za-z0-9_.-]{3,32}$/.test(username)) {
+    saveError.value = '用户名需为 3~32 位字母/数字/._-'
+    return
+  }
+  if (webLogin.value.password.length < 8) {
+    saveError.value = '密码至少 8 位'
+    return
+  }
+  webSaving.value = true
+  saveError.value = ''
+  try {
+    const updated = await adminApi.resetPassword(editing.value.id, {
+      username,
+      password: webLogin.value.password
+    })
+    const index = users.value.findIndex((u) => String(u.id) === String(editing.value?.id))
+    if (index >= 0) {
+      users.value[index] = { ...users.value[index], ...(updated || {}), username }
+    }
+    webLogin.value.password = ''
+    notice.value = '网站登录已开通/密码已更新'
+  } catch (err) {
+    saveError.value = errorText(err)
+  } finally {
+    webSaving.value = false
+  }
 }
 
 async function save(): Promise<void> {
@@ -217,6 +405,12 @@ onMounted(load)
 }
 .users-head {
   margin: 6px 0 14px;
+}
+.web-login-tip {
+  margin-bottom: 8px;
+}
+.web-login-btn {
+  margin-top: 10px;
 }
 .role-tabs {
   margin: 4px -4px 12px;

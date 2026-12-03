@@ -259,6 +259,23 @@ export const adminApi = {
   updateUser(id: number | string, body: Record<string, any>): Promise<User> {
     return patchJson(`/admin/users/${id}`, body)
   },
+  createUser(body: {
+    username: string
+    password: string
+    name?: string
+    role: 'student' | 'parent' | 'admin'
+    grade?: string | null
+    edition?: string | null
+    relation?: string | null
+  }): Promise<User> {
+    return postJson('/admin/users', body)
+  },
+  resetPassword(
+    id: number | string,
+    body: { password: string; username?: string }
+  ): Promise<User> {
+    return postJson(`/admin/users/${id}/password`, body)
+  },
   stats(): Promise<any> {
     return getJson('/admin/stats')
   },

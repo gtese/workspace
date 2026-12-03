@@ -6,7 +6,7 @@
   --xz-card: #ffffff;
   --xz-fill: #f2f5fa;
   --xz-text: #1b2433;
-  --xz-text-2: #7b8499;
+  --xz-text-2: #5f6b7f;
   --xz-border: #e8ecf3;
   --xz-danger: #e5484d;
   --xz-success: #1a9c63;
@@ -19,6 +19,9 @@
   --van-font-size-md: 15px;
   --van-cell-font-size: 15px;
   --van-button-default-height: 42px;
+  --van-cell-value-color: #5f6b7f;
+  --van-field-placeholder-text-color: #98a2b3;
+  --van-tabbar-item-text-color: #6b7688;
 }
 
 html.van-theme-dark {
@@ -28,7 +31,7 @@ html.van-theme-dark {
   --xz-card: #181d26;
   --xz-fill: #202632;
   --xz-text: #e8ecf3;
-  --xz-text-2: #8f99ad;
+  --xz-text-2: #9aa4b8;
   --xz-border: #2a3240;
   --xz-danger: #ff6b6f;
   --xz-success: #3ed598;
@@ -44,6 +47,9 @@ html.van-theme-dark {
   --van-field-input-text-color: #e8ecf3;
   --van-nav-bar-background: #181d26;
   --van-tabbar-background: #181d26;
+  --van-tabbar-item-text-color: #9aa4b8;
+  --van-cell-value-color: #b8c0cf;
+  --van-field-placeholder-text-color: #7f8a9e;
 }
 
 * {
@@ -549,6 +555,18 @@ html.van-theme-dark .pill--success {
   font-size: 14px;
 }
 
+/* 蓝色渐变卡片内的禁用按钮：用半透明白，避免白字压浅色不可见 */
+.card--tint .van-button.van-button--disabled {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+html.van-theme-dark .van-button--primary.van-button--disabled,
+html.van-theme-dark .van-button--primary.van-button--plain.van-button--disabled {
+  color: #9dbaff;
+}
+
 /* 引用角标（v-html 注入，必须用全局样式） */
 .citation-chip {
   display: inline-flex;
@@ -602,9 +620,25 @@ html.van-theme-dark .pill--success {
   color: var(--xz-text-2);
 }
 
-.van-button--primary {
+.van-button--primary:not(.van-button--plain) {
   border-color: var(--xz-primary);
   background: var(--xz-primary);
+}
+
+/* 禁用态：不要整体降透明度（白字压在浅蓝上几乎不可见） */
+.van-button--disabled {
+  opacity: 1;
+}
+.van-button--primary.van-button--disabled,
+.van-button--primary.van-button--plain.van-button--disabled {
+  background: var(--xz-primary-weak);
+  border-color: transparent;
+  color: var(--xz-primary);
+}
+.van-button--default.van-button--disabled {
+  background: var(--xz-fill);
+  border-color: var(--xz-border);
+  color: var(--xz-text-2);
 }
 
 .van-toast {

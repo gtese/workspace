@@ -56,7 +56,7 @@
 
         <div class="quick-grid admin-quick">
           <button type="button" class="quick-item" @click="router.push('/admin/textbooks')">
-            <van-icon name="book-o" />
+            <van-icon name="notes-o" />
             <span>教材</span>
           </button>
           <button type="button" class="quick-item" @click="router.push('/admin/users')">

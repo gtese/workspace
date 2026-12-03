@@ -175,6 +175,8 @@ event: error  data: {"message":"…"}
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/admin/users?role=&q=` | |
+| POST | `/admin/users` | 创建网站账号：`{username,password,role,grade,edition,name}`；学生必须填年级 |
+| POST | `/admin/users/{id}/password` | 设置/重置网站登录：`{password,username?}`（飞书用户可补用户名） |
 | PATCH | `/admin/users/{id}` | 改 grade/edition/role/status，写审计 |
 | GET | `/admin/stats` | 用户/教材/作业/成本/失败任务 |
 | GET | `/admin/usage?days=30` | 按日成本 |

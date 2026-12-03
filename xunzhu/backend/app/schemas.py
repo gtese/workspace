@@ -277,11 +277,27 @@ class AdminUserPatchIn(BaseModel):
 class AdminUserOut(ORMModel):
     id: int
     name: str | None
+    username: str | None = None
     role: str
     grade: str | None
     edition: str | None
     status: str
     created_at: datetime | None = None
+
+
+class AdminUserCreateIn(BaseModel):
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_.-]+$")
+    password: str = Field(min_length=8, max_length=128)
+    name: str | None = Field(default=None, max_length=64)
+    role: str = Field(pattern="^(student|parent|admin)$")
+    grade: str | None = Field(default=None, max_length=32)
+    edition: str | None = Field(default=None, max_length=32)
+    relation: str | None = Field(default=None, max_length=16)
+
+
+class AdminPasswordResetIn(BaseModel):
+    password: str = Field(min_length=8, max_length=128)
+    username: str | None = Field(default=None, min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_.-]+$")
 
 
 class AdminStatsOut(BaseModel):

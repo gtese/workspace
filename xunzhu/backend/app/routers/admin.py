@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import client_ip, require_roles
-from app.errors import not_found
+from app.errors import bad_request, conflict, not_found
 from app.models import (
     Attempt,
     AuditLog,
@@ -20,12 +20,15 @@ from app.models import (
     User,
 )
 from app.schemas import (
+    AdminPasswordResetIn,
     AdminStatsOut,
+    AdminUserCreateIn,
     AdminUserOut,
     AdminUserPatchIn,
     AuditOut,
     UsageDay,
 )
+from app.security import hash_password
 from app.services import audit, usage
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -50,8 +53,100 @@ def list_users(
         query = query.filter(User.role == role)
     if q:
         like = f"%{q}%"
-        query = query.filter(or_(User.name.ilike(like), User.feishu_open_id.ilike(like)))
+        query = query.filter(
+            or_(
+                User.name.ilike(like),
+                User.username.ilike(like),
+                User.feishu_open_id.ilike(like),
+            )
+        )
     return query.order_by(User.id.asc()).offset(offset).limit(limit).all()
+
+
+@router.post("/users", response_model=AdminUserOut, status_code=201)
+def create_user(
+    payload: AdminUserCreateIn,
+    request: Request,
+    current: User = Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+) -> User:
+    """创建网站账号（本地用户名+密码），学生/家长/管理员均可。"""
+    username = payload.username.strip()
+    if payload.role == "student" and not payload.grade:
+        raise bad_request("学生账号必须设置年级", "grade_required")
+    exists = (
+        db.query(User)
+        .filter(
+            or_(
+                func.lower(User.username) == username.lower(),
+                User.feishu_open_id == f"local:{username}",
+            )
+        )
+        .first()
+    )
+    if exists is not None:
+        raise conflict("用户名已存在", "username_taken")
+    user = User(
+        feishu_open_id=f"local:{username}",
+        username=username,
+        name=(payload.name or username)[:64],
+        role=payload.role,
+        grade=payload.grade,
+        edition=payload.edition or "人教版",
+        relation=payload.relation,
+        status="active",
+        password_hash=hash_password(payload.password),
+    )
+    db.add(user)
+    db.flush()
+    audit.record(
+        db,
+        current.id,
+        "admin.user.create",
+        target=str(user.id),
+        detail={"username": username, "role": payload.role},
+        ip=client_ip(request),
+    )
+    db.commit()
+    db.refresh(user)
+    return user
+
+
+@router.post("/users/{user_id}/password", response_model=AdminUserOut)
+def reset_user_password(
+    user_id: int,
+    payload: AdminPasswordResetIn,
+    request: Request,
+    current: User = Depends(require_roles("admin")),
+    db: Session = Depends(get_db),
+) -> User:
+    """为已有账号设置网站登录密码（飞书账号也可补设用户名后网站登录）。"""
+    target = db.get(User, user_id)
+    if target is None:
+        raise not_found("用户不存在")
+    username = (payload.username or target.username or "").strip()
+    if not username:
+        raise bad_request("请为该用户设置用户名", "username_required")
+    dup = (
+        db.query(User)
+        .filter(func.lower(User.username) == username.lower(), User.id != target.id)
+        .first()
+    )
+    if dup is not None:
+        raise conflict("用户名已存在", "username_taken")
+    target.username = username
+    target.password_hash = hash_password(payload.password)
+    audit.record(
+        db,
+        current.id,
+        "admin.user.password",
+        target=str(target.id),
+        detail={"username": username},
+        ip=client_ip(request),
+    )
+    db.commit()
+    db.refresh(target)
+    return target
 
 
 @router.patch("/users/{user_id}", response_model=AdminUserOut)

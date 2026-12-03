@@ -10,6 +10,7 @@ export interface TokenPair {
 export interface User {
   id: number | string
   name?: string
+  username?: string | null
   nickname?: string
   role?: 'student' | 'parent' | 'admin' | string
   grade?: string

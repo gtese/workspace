@@ -27,17 +27,17 @@
           飞书免登
         </van-button>
         <p v-if="!feishuConfigured" class="login-hint">
-          飞书免登暂不可用，请使用下方管理员账号登录；或稍后从飞书工作台重新进入。
+          飞书免登暂不可用，请使用下方账号登录；或稍后从飞书工作台重新进入。
         </p>
         <p v-else class="login-hint">在飞书内打开时自动免登；失败可重试或使用下方开发登录。</p>
 
-        <div class="login-divider"><span>管理员账号登录</span></div>
+        <div class="login-divider"><span>账号登录</span></div>
 
         <van-cell-group inset class="login-form">
           <van-field
             v-model="username"
             label="用户名"
-            placeholder="管理员用户名"
+            placeholder="用户名"
             clearable
             autocomplete="username"
           />
@@ -45,7 +45,7 @@
             v-model="password"
             type="password"
             label="密码"
-            placeholder="管理员密码"
+            placeholder="密码"
             autocomplete="current-password"
             @keyup.enter="passwordLogin"
           />
@@ -209,7 +209,7 @@ async function loginWithFeishu(auto: boolean): Promise<void> {
       return
     }
     error.value = err?.message || errorText(err)
-    notice.value = '飞书免登未完成，请使用下方管理员账号登录。'
+    notice.value = '飞书免登未完成，请使用下方账号登录。'
   } finally {
     feishuLoading.value = false
     autoTrying.value = false
@@ -219,7 +219,7 @@ async function loginWithFeishu(auto: boolean): Promise<void> {
 async function passwordLogin(): Promise<void> {
   const user = username.value.trim()
   if (!user || !password.value) {
-    error.value = '请输入管理员用户名和密码'
+    error.value = '请输入用户名和密码'
     return
   }
   pwdLoading.value = true
@@ -280,7 +280,7 @@ async function loginWithHashCode(code: string, state?: string): Promise<void> {
     redirectAfterLogin()
   } catch (err) {
     error.value = errorText(err)
-    notice.value = '飞书授权回跳登录失败，请使用下方手动登录，或重新从飞书工作台进入。'
+    notice.value = '飞书授权回跳登录失败，请使用下方账号登录，或重新从飞书工作台进入。'
     autoTrying.value = false
     feishuLoading.value = false
     // code 一次性，清掉 hash query，避免刷新时重复消费失败
@@ -308,7 +308,7 @@ onMounted(async () => {
     return
   }
   if (isFeishuWebView() && !feishuConfigured.value) {
-    notice.value = '当前在飞书内打开，但未获取到 appId；请使用管理员账号登录。'
+    notice.value = '当前在飞书内打开，但未获取到 appId；请使用账号登录。'
   }
   if (shouldAutoTryFeishu()) {
     loginWithFeishu(true)
