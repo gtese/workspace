@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（deepseek-chat/reasoner）｜阿里云百炼（qwen3.8-flash / qwen3.8-max，已启用） |
+| 上游 | DeepSeek（chat/reasoner）｜阿里云百炼（qwen3.8-flash/max）｜UCloud AstraFlow（GPT/Claude/Gemini 等 58 个文本模型） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 
@@ -28,7 +28,8 @@
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 1.05s；qwen3.8-flash/qwen3.8-max 已定价并跑通流式对话（其余模型上游免费额度耗尽） |
-| 海外模型（Claude/ChatGPT） | ⏳ 二期（122 出口不通） |
+| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.72s；58 个文本模型（GPT/Claude/Gemini 等）已定价上线，网关内共 62 个模型 |
+| 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
 ## 目录
@@ -77,8 +78,8 @@ systemctl restart tri-newapi       # 重启
 
 ## 后续计划（非阻塞）
 
-- 二期：Claude/ChatGPT 渠道（需 253→ECS 出口 + 对应 Key）
 - 三期：Open WebUI 切换到网关（建 `openwebui-prod` 令牌 → 改连接 → 移除内置 Key）
+- 直连 OpenAI/Anthropic 仍不通，但已无需自建出口：海外模型统一走 AstraFlow
 
 > OIDC client `newapi` 由 Keycloak Admin REST 创建于 2026-12-03（未走 101 的 `configure.py`）。
 > 若后续有人执行 `deploy.sh provision`，该 client 不受影响；建议把它补进 `configure.py` 的 specs 以保持幂等。
