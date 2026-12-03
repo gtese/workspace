@@ -26,6 +26,7 @@
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
 | 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` 组 6 个国内模型；`svip` 组 16 个（含 10 个海外） |
+| 游乐场（Playground） | ✅ 已关闭（侧边栏隐藏，直接访问 `/playground` 会重定向到仪表盘） |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
