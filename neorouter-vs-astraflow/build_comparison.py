@@ -19,7 +19,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 RATE = 7.2
-AF_CSV = '../astraflow-prices/astraflow_model_prices_2026-11-19.csv'
+AF_CSV = '../astraflow-prices/astraflow_model_prices_2026-12-03.csv'
 NEO_JSON = 'neorouter_models_raw_2026-12-03.json'
 FAMILIES = ['OpenAI', 'Gemini', 'Anthropic']
 FAMILY_ZH = {'OpenAI': 'GPT（OpenAI）', 'Gemini': 'Google（Gemini）', 'Anthropic': 'Claude（Anthropic）'}
@@ -164,11 +164,11 @@ def main():
     notes = [
         ['项目', '说明'],
         ['NeoRouter 数据', 'https://neorouter.ai/#/models 页面调用的公开接口 web.neorouter.ai/api/v1/org/models-info/v1，抓取于 2026-12-03。原价 originalPrice 为官方标价，modePrice 为默认模式折后价，当前 modeDiscount=0.8（8 折）。'],
-        ['UCloud 数据', 'AstraFlow（UCloud ModelVerse）价格页快照，抓取于 2026-11-19；取标准档、最低上下文档位、不含促销/priority/fast/batch。'],
+        ['UCloud 数据', 'AstraFlow（UCloud ModelVerse）价格，2026-12-03 经 UCloud UAPI 签名接口抓取（297 个模型）；取标准档、最低上下文档位、不含促销/priority/fast/batch。'],
         ['汇率', '1 USD = 7.2 CNY。AstraFlow 的人民币定价即官方美元价 ×7.2（逐模型核对一致，个别 Gemini 模型用 7.12，误差 <1.2%）。'],
         ['价差列', '负数=NeoRouter 折后更便宜，正数=UCloud 更便宜。计算方式：NeoRouter 折后美元 ×7.2 ÷ UCloud 人民币 − 1。'],
         ['注意事项 1', 'NeoRouter 页面注明「价格为示例，实际价格请咨询商务」，即折后价可能随商务协议变化；UCloud 价格为页面列表价。'],
-        ['注意事项 2', 'UCloud 快照为 2026-11-19，距今约两周，个别价格可能已变（如 gemini-4-argon 有 2026-10-14 起的限时 5 折活动，页面标注截止 2026-12 月）。'],
+        ['注意事项 2', 'UCloud 与 NeoRouter 均为 2026-12-03 抓取；2026-11-19 → 12-03 对比显示同款同档价格无一变动，仅新增 17 个模型、下线 9 个模型。'],
         ['注意事项 3', '两家模型覆盖不同：NeoRouter 共 38 个模型（GPT 10 / Gemini 8 / Claude 10 / 其他 10）；UCloud 有 289 个模型但不含 gemini-2.5-pro 等部分型号。'],
         ['上下文/档位', 'NeoRouter 未区分长上下文加价与 priority/fast/batch 档；UCloud 的 GPT-6.x 超过 272K 输入价格翻倍，Gemini 按 200K 分档（对比表取最小档）。'],
     ]
@@ -192,7 +192,7 @@ def main():
         ['价差中位数', f"{statistics.median(diffs):.1%}（输入），区间 {min(diffs):.1%} ~ {max(diffs):.1%}"],
         ['较大的例外', 'gpt-5.6-sol：UCloud 5/30 美元，NeoRouter 原价 4/20、折后 3.2/16，便宜 36%/47%；gemini-4-argon：UCloud 标准价 4/20 美元，NeoRouter 原价 2/10、折后 1.6/8，便宜 60%。'],
         ['汇率小差', 'gpt-5.5、gemini-3-flash-preview、gemini-3.1-pro-preview、gemini-3.5-flash、claude-opus-4-6/4-7/4-8 的价差是 -19.1% 而非 -20%，因为 UCloud 这些模型按 7.12 而非 7.2 折算人民币。'],
-        ['促销', 'UCloud gemini-4-argon 有 2026-10-14 起的限时 5 折（14.4/72 元 = 2/10 美元），与 NeoRouter 的“原价”相同；但 NeoRouter 折后 1.6/8 仍低 20%。'],
+        ['促销', 'UCloud gemini-4-argon 曾有 2026-10-14 08:00 至 2026-12-01 08:00 的限时 5 折（14.4/72 元 = 2/10 美元），12-03 快照里该活动已过期，现按标准价 28.8/144 元 = 4/20 美元计。'],
         ['缓存', '缓存读取价两边同为官方价的固定比例（如 5%），NeoRouter 折后同样比 UCloud 低 20%。'],
         ['选型提示', 'NeoRouter 未区分长上下文加价、priority/fast/batch 档，且页面注明“价格为示例，实际以商务报价为准”；UCloud 有完整分档与企业采购流程，适合需要合同/发票/专属支持的场景。'],
     ]

@@ -89,7 +89,7 @@ AF_ITEM = {'输入': '输入', '缓存': '缓存读取', '缓存读取': '缓存
 
 
 def parse_astraflow():
-    path = sorted(glob.glob(f'{BASE}/../astraflow-prices/astraflow_model_prices_2026-11-19.csv'))[-1]
+    path = sorted(glob.glob(f'{BASE}/../astraflow-prices/astraflow_model_prices_*.csv'))[-1]
     rows = []
     with open(path, encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):

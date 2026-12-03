@@ -10,8 +10,9 @@
 import csv
 import re
 
-SRC = 'astraflow_model_prices_2026-11-19.csv'
-OUT = 'astraflow_gpt_claude_prices_2026-11-19.csv'
+import sys
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'astraflow_model_prices_2026-12-03.csv'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'astraflow_gpt_claude_prices_2026-12-03.csv'
 
 VENDOR_TAG = {'openai': 'OpenAI', 'gpt': 'OpenAI', 'claude': 'Anthropic', 'o3': 'OpenAI'}
 
