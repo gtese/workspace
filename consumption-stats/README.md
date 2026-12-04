@@ -56,7 +56,33 @@
 - 11 月有笔 374 元的新购订单当天全额退款，净额接近零。
 - 账号于 11 月新建，2026-01~10、12 月无账单；**AstraFlow/ModelVerse 的 Token 消耗未体现在账单里**（目前应为免费额度内使用）。
 
-### AstraFlow 为什么没有消费记录（2026-12-04 排查结论）
+### AstraFlow 有调用记录，但没有计费记录（2026-12-04 补查）
+
+**先纠正上一条结论**：AstraFlow 有公开的日志查询 API，能拿到逐请求用量，只是**没有计费**。
+
+数据来源：AstraFlow API 参考里的 `log-management` 三个接口（`ListUMInferRequestLogs` / `GetUMInferRequestLogDetail` / `DownloadUMInferRequestLog`），用 UAPI 公钥签名调用：
+
+```bash
+python3 collect_af_logs.py     # 拉 raw/af_logs_2026-11_12.json
+```
+
+- 查询范围：`Region=cn-wlcb`、`Zone=cn-wlcb-01`（其余 4 个地域 + 7 个可用区均为 0 条），2026-11-01 ~ 2026-12-04，时间窗上限 60 天、`Limit` 只能取 10/20/50/100。
+- 结果：**6,772 次推理请求**（另有 20 条内部 `_count` 汇总行已剔除），**22.3 亿输入 tokens + 590 万输出 tokens**，缓存命中 19.4 亿 tokens。
+- 按 `../astraflow-prices` 的目录价估算：**约 13,733 元**（11 月 13,321 + 12 月 412）。
+
+| 模型 | 请求数 | 输入(百万) | 缓存命中(百万) | 估算费用(元) | 占比 |
+| --- | --- | --- | --- | --- | --- |
+| claude-opus-5-5 | 4,774 | 1,769.2 | 1,556.9 | 10,486.51 | 76.4% |
+| claude-fable-5-2 | 542 | 153.5 | 132.9 | 2,003.55 | 14.6% |
+| claude-sonnet-5-5 | 943 | 200.9 | 157.1 | 903.15 | 6.6% |
+| qwen3.8-max | 431 | 101.1 | 87.6 | 337.71 | 2.5% |
+| 其他 24 个模型 | 82 | 2.1 | 0.9 | 2.12 | 0.0% |
+
+**关键反差**：按目录价估算花了 1.37 万元，但 UCloud 账单里对模型调用计费为 **0**——说明这些调用都在免费额度/内部额度内，或者账单要等结算日才出（11 月账单已出，仍无该计费项，更可能是免费额度）。claude-opus-5-5 的估算费用里 72% 是**缓存写入**（2.1 亿 tokens × 36 元/百万）。
+
+### 附：早期排查（无公开用量接口的部分）
+
+
 
 1. **账单侧**：`ListUBillDetail` 逐月拉取，2026-01~10、12 月均为 0 条，11 月 72 条里 ResourceType 只有 `uhost` / `eip` / `rssd`，没有任何模型 Token 计费项。
 2. **接口侧**：试探了 22 个可能的用量接口（`GetUFSquareModelUsage`、`ListUFModelLog`、`GetUFModelStat`、`ListUFModelMetrics` 等），UCloud UAPI 全部返回 `RetCode 161 Action not found`；ModelVerse 的 OpenAI 兼容入口 `https://api.modelverse.cn/v1` 只有 `/models`，`/usage`、`/dashboard`、`/billing` 均 404。
