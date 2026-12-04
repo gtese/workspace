@@ -93,3 +93,5 @@ scontrol reconfigure
 > 分区 `eda15x` / `node154`：`MaxTime=5-08:00:00`，`DefaultTime=5-08:00:00`（未指定 `--time` 时默认 128 小时）。
 
 | [172.16.50.150-155 任务与CPU资源调查](reports/2026-12/172.16.50.150-155-任务与CPU资源调查-20261202.md) | 全节点任务/用户/软件/进程与资源利用调查 |
+
+| [Slurm 管理节点高可用方案](docs/Slurm控制器高可用方案-20261204.md) | slurmctld 主备、共享状态、VIP、slurmdbd/DB HA 设计 |
