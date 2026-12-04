@@ -95,3 +95,5 @@ scontrol reconfigure
 | [172.16.50.150-155 任务与CPU资源调查](reports/2026-12/172.16.50.150-155-任务与CPU资源调查-20261202.md) | 全节点任务/用户/软件/进程与资源利用调查 |
 
 | [Slurm 管理节点高可用方案](docs/Slurm控制器高可用方案-20261204.md) | slurmctld 主备、共享状态、VIP、slurmdbd/DB HA 设计 |
+
+| [Slurm 管理节点 HA 改造计划](docs/Slurm管理节点HA改造计划-20261204.md) | 工期、维护窗口、实施步骤与验收标准 |
