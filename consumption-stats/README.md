@@ -56,6 +56,13 @@
 - 11 月有笔 374 元的新购订单当天全额退款，净额接近零。
 - 账号于 11 月新建，2026-01~10、12 月无账单；**AstraFlow/ModelVerse 的 Token 消耗未体现在账单里**（目前应为免费额度内使用）。
 
+### AstraFlow 为什么没有消费记录（2026-12-04 排查结论）
+
+1. **账单侧**：`ListUBillDetail` 逐月拉取，2026-01~10、12 月均为 0 条，11 月 72 条里 ResourceType 只有 `uhost` / `eip` / `rssd`，没有任何模型 Token 计费项。
+2. **接口侧**：试探了 22 个可能的用量接口（`GetUFSquareModelUsage`、`ListUFModelLog`、`GetUFModelStat`、`ListUFModelMetrics` 等），UCloud UAPI 全部返回 `RetCode 161 Action not found`；ModelVerse 的 OpenAI 兼容入口 `https://api.modelverse.cn/v1` 只有 `/models`，`/usage`、`/dashboard`、`/billing` 均 404。
+3. **控制台侧**：模型调用明细在 AstraFlow 控制台的「模型日志 / 模型监控 / 导出记录」里（日志底层是 ULogService，导出任务在「导出记录」），这些页面走的是登录态会话接口，没有公开 API。
+4. **结论**：该账号目前没有产生 AstraFlow 计费消费（应在免费额度内）；要看调用量/Token 明细，只能登录控制台看「模型日志」，或建导出任务后下载。
+
 ## 口径与限制
 
 - 阿里云金额取 `QueryAccountBill` 的 `PretaxAmount`（优惠后应付，不含税）；逐条明细取 `DescribeInstanceBill`（`ProductCode=sfm`，`IsBillingItem=true`）。
