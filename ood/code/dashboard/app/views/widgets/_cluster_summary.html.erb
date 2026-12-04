@@ -106,7 +106,7 @@
       <div class="card-body py-2">
         <div class="d-flex justify-content-between mb-1"><span class="text-muted small">CPU Used</span><strong><%= format('%.1f', summary[:cpu_used_percent]) %>%</strong></div>
         <div class="progress mb-2" style="height: 6px;"><div class="progress-bar" role="progressbar" style="width: <%= [summary[:cpu_used_percent], 100].min %>%;"></div></div>
-        <div class="d-flex justify-content-between mb-1"><span class="text-muted small">Memory Used</span><strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></div>
+        <div class="d-flex justify-content-between mb-1"><span class="text-muted small">Slurm Memory Allocated</span><strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></div>
         <div class="progress mb-2" style="height: 6px;"><div class="progress-bar bg-info" role="progressbar" style="width: <%= [summary[:memory_used_percent], 100].min %>%;"></div></div>
         <div class="d-flex justify-content-between small"><span class="text-muted">Average Load</span><strong><%= format('%.2f', summary[:average_load]) %></strong></div>
       </div>
@@ -128,12 +128,12 @@
           <th>State</th>
           <th class="text-right">Load</th>
           <th class="text-right">CPU %</th>
-          <th class="text-right">Mem %</th>
+          <th class="text-right" title="Slurm allocation: (RealMemory - AllocMem) / RealMemory. This is not Linux MemAvailable and does not include page cache.">Slurm Mem %</th>
           <th class="text-right">CPUs</th>
           <th class="text-right">Memory</th>
           <th class="text-right">Users</th>
           <th class="text-right">Avail CPUs</th>
-          <th class="text-right">Avail Mem</th>
+          <th class="text-right" title="Slurm available memory: RealMemory - AllocMem. Page cache and local non-Slurm processes are not counted.">Slurm Avail Mem</th>
           <th class="text-right">Current Jobs</th>
           <th class="text-right">Historical Jobs</th>
         </tr>
@@ -164,6 +164,6 @@
     </table>
   </div>
   <div class="card-footer py-2">
-    <span class="text-muted small">State colors: green = idle/available; blue = mix/partially allocated; red = alloc/down/drain/unavailable; yellow = restricted partition (not available to all users). Hover a state badge for details.</span>
+    <span class="text-muted small">Memory columns use Slurm allocation (RealMemory/AllocMem), not Linux MemAvailable; page cache/local non-Slurm processes are not counted. State colors: green = idle/available; blue = mix/partially allocated; red = alloc/down/drain/unavailable; yellow = restricted partition.</span>
   </div>
 </div>

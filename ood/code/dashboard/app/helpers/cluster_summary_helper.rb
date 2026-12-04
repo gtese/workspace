@@ -4,10 +4,33 @@ require 'open3'
 require 'time'
 
 module ClusterSummaryHelper
+  # Slurm allocation view: RealMemory/AllocMem, not Linux MemFree/MemAvailable.
+  # The OOD dashboard must show what Slurm will actually schedule, otherwise
+  # page cache is misreported as unavailable memory.
+  def slurm_node_allocations
+    details = {}
+    out, status = Open3.capture2('scontrol', 'show', 'node', '-o')
+    return details unless status.success?
+
+    out.each_line do |line|
+      name = line[/\bNodeName=([^\s]+)/, 1]
+      next if name.blank?
+
+      real = line[/\bRealMemory=(\d+)/, 1].to_i
+      alloc = line[/\bAllocMem=(\d+)/, 1].to_i
+      details[name] = { real_memory: real, alloc_memory: alloc }
+    end
+    details
+  rescue StandardError => e
+    Rails.logger.warn("slurm_node_allocations failed: #{e.class}: #{e.message}")
+    {}
+  end
+
   def cluster_summary
     return @cluster_summary if defined?(@cluster_summary) && @cluster_summary
 
     nodes = []
+    alloc_details = slurm_node_allocations
     out, status = Open3.capture2('sinfo', '-a', '-N', '-h', '-o', '%N|%P|%t|%c|%m|%e|%C|%O')
     if status.success?
       out.each_line do |line|
@@ -19,7 +42,15 @@ module ClusterSummaryHelper
         total_cpus = cpus.to_i
         total_mem = memory_mb.to_i
         avail_cpus = [idle.to_i, total_cpus].min
-        avail_mem = [free_memory_mb.to_i, total_mem].min
+        node_name = name.sub(/\*\z/, '')
+        detail = alloc_details[node_name]
+        if detail && detail[:real_memory].to_i > 0
+          total_mem = detail[:real_memory].to_i
+          avail_mem = [total_mem - detail[:alloc_memory].to_i, 0].max
+        else
+          # Fallback only when scontrol did not provide the node.
+          avail_mem = [free_memory_mb.to_i, total_mem].min
+        end
         nodes << {
           name: name.sub(/\*\z/, ''),
           partitions: node_partitions,
@@ -32,6 +63,7 @@ module ClusterSummaryHelper
           load: load.to_f,
           cpu_used_percent: total_cpus > 0 ? [[(total_cpus - avail_cpus).to_f / total_cpus * 100.0, 0.0].max, 100.0].min : 0.0,
           memory_used_percent: total_mem > 0 ? [[(total_mem - avail_mem).to_f / total_mem * 100.0, 0.0].max, 100.0].min : 0.0,
+          memory_source: detail ? 'slurm_allocation' : 'free_mem_fallback',
           current_users: 0,
           current_jobs: 0,
           historical_jobs: 0
