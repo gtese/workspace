@@ -1,0 +1,8705 @@
+[
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.1",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 14.895412,
+  "usage": "531.979",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-4.7",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "kimi-k2.6",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "kimi-k2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-v4-pro",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.6-plus",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-r1",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-v3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-r1",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-flash",
+  "item": "context_0-128k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "8.727",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-plus",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-v4-pro",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.5-397b-a17b",
+  "item": "context_0-128k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.002884,
+  "usage": "0.103",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-plus",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "kimi-k2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "7.96",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.062464,
+  "usage": "31.232",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-4.7",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.6-flash",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-v3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.5-flash",
+  "item": "context_0-128k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2-fast-preview",
+  "item": "input_token_cache",
+  "net": 0.002048,
+  "usage": "0.512",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2-fast-preview",
+  "item": "output_token",
+  "net": 0.040992,
+  "usage": "0.732",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-flash",
+  "item": "context_0-128k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "2.034",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen-plus",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "4.355",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "MiniMax-M2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "kimi-k2.6",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token_cache",
+  "net": 0.0,
+  "usage": "10.24",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.004968,
+  "usage": "0.621",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "6.883",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.1",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "deepseek-v4-pro",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.5-flash",
+  "item": "context_0-128k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.6-flash",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 2.930152,
+  "usage": "366.269",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-plus",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.6-plus",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": -0.005608,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.5-397b-a17b",
+  "item": "context_0-128k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "MiniMax-M2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "qwen3.7-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "71.07",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.1",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-07",
+  "model": "glm-5.2-fast-preview",
+  "item": "input_token",
+  "net": 0.006688,
+  "usage": "0.418",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "ws-zk61tbe8vqs7ykg1",
+  "item": "web-search-turbo",
+  "net": -0.008,
+  "usage": "1",
+  "unit": "",
+  "detail": "阿里云百炼自研工具"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "ws-zk61tbe8vqs7ykg1",
+  "item": "web-search-turbo",
+  "net": 0.168,
+  "usage": "56",
+  "unit": "次",
+  "detail": "阿里云百炼自研工具"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 143.828672,
+  "usage": "17978.584",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-turbo",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 124.604392,
+  "usage": "15575.549",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.6-plus",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v4-pro",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3-max",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "MiniMax-M2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "3.072",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-plus-latest",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.6",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-plus-2026-05-26",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 152.51964,
+  "usage": "5447.13",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": -0.001316,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "MiniMax-M2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-plus-2026-05-26",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3-max",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 1.384704,
+  "usage": "692.352",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "40.125",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3-max",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 4.170752,
+  "usage": "2085.376",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-turbo",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 9.973712,
+  "usage": "356.204",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-plus",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v4-pro",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 20.970824,
+  "usage": "748.958",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "MiniMax-M2.5",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "325.141",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 91.207168,
+  "usage": "45603.584",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.6-plus",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 63.83488,
+  "usage": "31917.44",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-plus",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "5.622",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-plus-latest",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 7.243592,
+  "usage": "905.449",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.1",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.6",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 197.378412,
+  "usage": "7049.229",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.6",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 38.154568,
+  "usage": "4769.321",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token_cache",
+  "net": 0.0,
+  "usage": "11.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "41.799",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "kimi-k2.5",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5.1",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "deepseek-v3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "glm-5",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-08",
+  "model": "qwen3.7-flash",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "output_token",
+  "net": 1.236456,
+  "usage": "51.519",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 2.317824,
+  "usage": "1545.216",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "input_token",
+  "net": 2.866164,
+  "usage": "238.847",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 11.2122,
+  "usage": "1401.525",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.000136,
+  "usage": "0.017",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.084744,
+  "usage": "7.062",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 0.562104,
+  "usage": "70.263",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.584968,
+  "usage": "73.121",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.000896,
+  "usage": "0.032",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 323.23556,
+  "usage": "323235.56",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 517.5402,
+  "usage": "34502.68",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.000104,
+  "usage": "0.013",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 16.352892,
+  "usage": "1362.741",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 2.013696,
+  "usage": "1006.848",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 294.34624,
+  "usage": "147173.12",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 0.688996,
+  "usage": "24.607",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 4.081392,
+  "usage": "113.372",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "input_token_cache",
+  "net": 4.914176,
+  "usage": "4914.176",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 69.838704,
+  "usage": "1939.964",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 11.39474,
+  "usage": "406.955",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "deepseek-v4-pro",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 56.304216,
+  "usage": "7038.027",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.036352,
+  "usage": "18.176",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 5.6e-05,
+  "usage": "0.002",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 78.890532,
+  "usage": "2817.519",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 11.603968,
+  "usage": "5801.984",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": -0.006348,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-09",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.319032,
+  "usage": "11.394",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "",
+  "item": "web-search-turbo",
+  "net": 0.003,
+  "usage": "1",
+  "unit": "次",
+  "detail": "阿里云百炼自研工具"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "",
+  "item": "web-search-turbo",
+  "net": -0.003,
+  "usage": "1",
+  "unit": "",
+  "detail": "阿里云百炼自研工具"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.7-text-embedding",
+  "item": "embedding_token",
+  "net": -0.0023805,
+  "usage": "1",
+  "unit": "",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.7-text-embedding",
+  "item": "embedding_token",
+  "net": 0.0023805,
+  "usage": "4.761",
+  "unit": "千tokens",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.7-text-embedding-flash",
+  "item": "embedding_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.7-text-embedding",
+  "item": "embedding_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 2.1582848,
+  "usage": "10791.424",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 49.236894,
+  "usage": "24618.447",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0.04",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.331694,
+  "usage": "165.847",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_32k-128k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 0.210432,
+  "usage": "2104.32",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.525376,
+  "usage": "65.672",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 0.001396,
+  "usage": "0.349",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.000112,
+  "usage": "0.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 0.2222248,
+  "usage": "39.683",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token_cache",
+  "net": 8.0626215,
+  "usage": "5375.081",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "text-embedding-v4",
+  "item": "embedding_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 1.037142,
+  "usage": "518.571",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0018972,
+  "usage": "0.186",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 14.420292,
+  "usage": "3605.073",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 6.744866,
+  "usage": "3372.433",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 15.343872,
+  "usage": "153438.72",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 10.353076,
+  "usage": "2588.269",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "web_search",
+  "net": 0.008,
+  "usage": "0.002",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 602.9871104,
+  "usage": "3014935.552",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 4.619958,
+  "usage": "300.53",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0.516",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_offpeak",
+  "net": 7.4040704,
+  "usage": "74040.704",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.0866248,
+  "usage": "45.592",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 0.016488,
+  "usage": "4.122",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 7.854276,
+  "usage": "3927.138",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "web_search",
+  "net": 0.004,
+  "usage": "0.001",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 7.041696,
+  "usage": "880.212",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.254125,
+  "usage": "2.675",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 12.823056,
+  "usage": "1602.882",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 9.2242425,
+  "usage": "723.47",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 31.08992,
+  "usage": "31089.92",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 0.115444,
+  "usage": "28.861",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0403308,
+  "usage": "1.318",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 6.055552,
+  "usage": "5988.224",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.003825,
+  "usage": "0.125",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 45.8619224,
+  "usage": "8189.629",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 3.28024,
+  "usage": "410.03",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_peak",
+  "net": 8.2908315,
+  "usage": "1316.005",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 0.320768,
+  "usage": "229.12",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 310.526302,
+  "usage": "155263.151",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache_offpeak",
+  "net": 11.7624192,
+  "usage": "78416.128",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 0.0029696,
+  "usage": "29.696",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 3.6160476,
+  "usage": "18080.238",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.6-flash",
+  "item": "context_0-256k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_offpeak",
+  "net": 3.5653425,
+  "usage": "2376.895",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_32k-128k_input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 54.501022,
+  "usage": "27250.511",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.068016,
+  "usage": "8.502",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 12.882108,
+  "usage": "12882.108",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen-plus",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 211.0391604,
+  "usage": "1055195.802",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_0-32k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.020502,
+  "usage": "0.67",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 8.3817888,
+  "usage": "6573.952",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.057038,
+  "usage": "3.002",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 61.7891372,
+  "usage": "3152.507",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "output_token_peak",
+  "net": 3.9898089,
+  "usage": "211.101",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_0-32k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "251.709",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 97.9446272,
+  "usage": "69960.448",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.0004096,
+  "usage": "2.048",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 23.451304,
+  "usage": "2931.413",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 0.0086016,
+  "usage": "43.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.09903,
+  "usage": "49.515",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token_cache",
+  "net": 0.343296,
+  "usage": "228.864",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache_peak",
+  "net": 172.377219,
+  "usage": "574590.73",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 2.464632,
+  "usage": "308.079",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0112914,
+  "usage": "1.107",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_cache_peak",
+  "net": 31.06188288,
+  "usage": "49304.576",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 0.016336,
+  "usage": "4.084",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.000138,
+  "usage": "0.069",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 0.506436,
+  "usage": "42.203",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 34.1692,
+  "usage": "4271.15",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 10.4599776,
+  "usage": "1025.488",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 5.44101065,
+  "usage": "6401.189",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3-prime",
+  "item": "output_token",
+  "net": 0.00112,
+  "usage": "0.02",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_cache_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.843024,
+  "usage": "105.378",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 0.224395,
+  "usage": "224.395",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.9220096,
+  "usage": "4610.048",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 0.103936,
+  "usage": "519.68",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 2.169436,
+  "usage": "1084.718",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 22.512604,
+  "usage": "5628.151",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 2.6148924,
+  "usage": "85.454",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_cache_peak",
+  "net": 8.91104256,
+  "usage": "14144.512",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_offpeak",
+  "net": 0.6133504,
+  "usage": "6133.504",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 5.288505,
+  "usage": "5288.505",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 2.012864,
+  "usage": "251.608",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "20.414",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.6-flash",
+  "item": "context_0-256k_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 3.7802,
+  "usage": "862.73",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 64.770984,
+  "usage": "8096.373",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 7.967448,
+  "usage": "221.318",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.453946,
+  "usage": "226.973",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0064668,
+  "usage": "0.634",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.00096,
+  "usage": "0.12",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_32k-128k_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.105072,
+  "usage": "13.134",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 5.152209,
+  "usage": "5152.209",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_peak",
+  "net": 56.134161,
+  "usage": "18711.387",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_peak",
+  "net": 85.884147,
+  "usage": "9542.683",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 9.066676,
+  "usage": "4533.338",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k2.5",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 0.895036,
+  "usage": "895.036",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "web_search",
+  "net": 0.116,
+  "usage": "0.029",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen-plus",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_offpeak",
+  "net": 0.0073728,
+  "usage": "73.728",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "output_token_peak",
+  "net": 7.9098768,
+  "usage": "418.512",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_32k-128k_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 0.046861,
+  "usage": "46.861",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_peak",
+  "net": 6.9391224,
+  "usage": "1101.448",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 7.641108,
+  "usage": "636.759",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 0.025223,
+  "usage": "25.223",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 5.3025536,
+  "usage": "26512.768",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 51.014416,
+  "usage": "6376.802",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 2.8e-05,
+  "usage": "0.007",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 20.6624,
+  "usage": "103312",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 0.549456,
+  "usage": "137.364",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 26.2303744,
+  "usage": "131151.872",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 31.8855936,
+  "usage": "159427.968",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 202.2393856,
+  "usage": "2022393.856",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 53.3004,
+  "usage": "6662.55",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 3.7384844,
+  "usage": "190.739",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": -0.00480979,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 8.5903074,
+  "usage": "280.729",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 6.288828,
+  "usage": "3144.414",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 357.4717184,
+  "usage": "1787358.592",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3-coder-plus",
+  "item": "context_32k-128k_input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 2.2726,
+  "usage": "568.15",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 19.215546,
+  "usage": "9607.773",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 11.9115776,
+  "usage": "59557.888",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 0.000207,
+  "usage": "0.207",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_offpeak",
+  "net": 7.844409,
+  "usage": "1743.202",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache_peak",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0605472,
+  "usage": "5.936",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 126.440324,
+  "usage": "63220.162",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 0.742824,
+  "usage": "20.634",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_offpeak",
+  "net": 7.5728256,
+  "usage": "75728.256",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-10",
+  "model": "glm-5.3-prime",
+  "item": "input_token",
+  "net": 0.00024,
+  "usage": "0.015",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.0-asr-flash",
+  "item": "duration",
+  "net": 0.00132,
+  "usage": "6",
+  "unit": "秒",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.0-asr-flash",
+  "item": "duration",
+  "net": -0.00132,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-omni-flash",
+  "item": "omni_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.5-omni-flash",
+  "item": "omni_no_audio_output_token",
+  "net": 0.0003857,
+  "usage": "0.029",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.5-omni-plus",
+  "item": "omni_no_audio_output_token",
+  "net": 8.86132,
+  "usage": "221.533",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.5-omni-plus",
+  "item": "omni_no_audio_output_token",
+  "net": -0.0015079,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.5-omni-flash",
+  "item": "omni_no_audio_input_token",
+  "net": 0.0028292,
+  "usage": "1.286",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-omni-flash",
+  "item": "omni_input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.5-omni-plus",
+  "item": "omni_no_audio_input_token",
+  "net": 5.796973,
+  "usage": "828.139",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-omni-flash",
+  "item": "omni_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.7-text-embedding",
+  "item": "embedding_token",
+  "net": 86.817316,
+  "usage": "173634.632",
+  "unit": "千tokens",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.7-text-embedding",
+  "item": "embedding_token",
+  "net": -0.007316,
+  "usage": "1",
+  "unit": "",
+  "detail": "阿里云百炼大模型-向量排序模型"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_offpeak",
+  "net": 0.02028032,
+  "usage": "1014.016",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "text-embedding-v3",
+  "item": "embedding_token",
+  "net": 0.0693865,
+  "usage": "138.773",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.10624,
+  "usage": "2656",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_offpeak",
+  "net": 0.000147,
+  "usage": "0.098",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 2.7986148,
+  "usage": "274.374",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 14.3154054,
+  "usage": "5302.002",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_peak",
+  "net": 0.2665026,
+  "usage": "42.302",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 0.0119136,
+  "usage": "9.344",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.017724,
+  "usage": "1.266",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.0425296,
+  "usage": "8.807",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_peak",
+  "net": 3.358233,
+  "usage": "1119.411",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 0.002592,
+  "usage": "0.072",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 0.6188544,
+  "usage": "485.376",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.2625072,
+  "usage": "54.689",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-27b",
+  "item": "input_token",
+  "net": 0.000186,
+  "usage": "0.062",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0613104,
+  "usage": "76.638",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 5.12e-05,
+  "usage": "0.256",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_peak",
+  "net": 0.001287,
+  "usage": "0.143",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.7237632,
+  "usage": "380.928",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 18.6259548,
+  "usage": "1826.074",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 138.27089408,
+  "usage": "698437.376",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_peak",
+  "net": 0.000252,
+  "usage": "0.084",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache_peak",
+  "net": 7.68e-05,
+  "usage": "0.256",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache_read",
+  "net": 21.7149885,
+  "usage": "217149.885",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": -0.00957484,
+  "usage": "1",
+  "unit": "",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.00028672,
+  "usage": "7.168",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3-asr-flash",
+  "item": "duration",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "秒",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 118.9944384,
+  "usage": "18291.714",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache_creation_5m",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "web_search",
+  "net": 0.296,
+  "usage": "0.074",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_read",
+  "net": 33.0417423,
+  "usage": "38872.638",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_offpeak",
+  "net": 3.15e-05,
+  "usage": "0.007",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 279.16214784,
+  "usage": "2879380.224",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 112.3304704,
+  "usage": "2808261.76",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 0.263136,
+  "usage": "21.928",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen4-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.0002208,
+  "usage": "0.046",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 5.2e-05,
+  "usage": "0.013",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 2.751548,
+  "usage": "2751.548",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 1.4e-05,
+  "usage": "0.001",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 17.474456,
+  "usage": "3318.073",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_peak",
+  "net": 0.002928,
+  "usage": "0.976",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_cache_peak",
+  "net": 0.11676672,
+  "usage": "185.344",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.1030914,
+  "usage": "10.107",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 31.493144,
+  "usage": "8339.228",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 6.2e-05,
+  "usage": "0.031",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "output_token",
+  "net": 981.818272,
+  "usage": "14438.504",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 17.5410288,
+  "usage": "2506.693",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 2.381088,
+  "usage": "1867.52",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.000256,
+  "usage": "1.28",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.012274,
+  "usage": "0.646",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache_read",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.1356796,
+  "usage": "111.809",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 52.860154,
+  "usage": "32487.025",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 7.73228032,
+  "usage": "193307.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.5897334,
+  "usage": "57.817",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-image-3.0-pro",
+  "item": "qima_output_1k",
+  "net": 0.25,
+  "usage": "1",
+  "unit": "张",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-2.4t-a95b",
+  "item": "output_token",
+  "net": 0.019332,
+  "usage": "0.537",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 0.2628,
+  "usage": "7.3",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "MiniMax-M2.5",
+  "item": "output_token",
+  "net": 0.0010332,
+  "usage": "0.123",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "input_token_cache",
+  "net": 0.00384,
+  "usage": "3.84",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.628615,
+  "usage": "6.617",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 6.24e-05,
+  "usage": "0.104",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.3",
+  "item": "input_token_cache",
+  "net": 0.001792,
+  "usage": "1.28",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.0005076,
+  "usage": "0.188",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-2.4t-a95b",
+  "item": "input_token",
+  "net": 0.008616,
+  "usage": "0.718",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 830.17307136,
+  "usage": "4360542.464",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "output_token",
+  "net": 0.000288,
+  "usage": "0.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.01558,
+  "usage": "0.164",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 24.69912576,
+  "usage": "617478.144",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.0186368,
+  "usage": "93.184",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "input_token_cache_peak",
+  "net": 7.2191232,
+  "usage": "24063.744",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro",
+  "item": "output_token",
+  "net": 0.000696,
+  "usage": "0.029",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.9197256,
+  "usage": "578.892",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-27b",
+  "item": "output_token",
+  "net": 0.00024,
+  "usage": "0.02",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 0.0033516,
+  "usage": "0.171",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "text-embedding-v3",
+  "item": "embedding_token",
+  "net": 2.5e-06,
+  "usage": "0.005",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0233172,
+  "usage": "0.762",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 159.8278392,
+  "usage": "15669.396",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro-0813",
+  "item": "output_token_offpeak",
+  "net": 7.56e-05,
+  "usage": "0.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.1707084,
+  "usage": "142.257",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_peak",
+  "net": 7.539543,
+  "usage": "837.727",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "MiniMax-M2.5",
+  "item": "output_token",
+  "net": 0.0059892,
+  "usage": "0.713",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.011912,
+  "usage": "1.489",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 5.50713344,
+  "usage": "28167.68",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 9.6119472,
+  "usage": "4004.978",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro-0813",
+  "item": "output_token_peak",
+  "net": 0.0784539,
+  "usage": "4.151",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 3.440256,
+  "usage": "2698.24",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.256311,
+  "usage": "94.93",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "MiniMax-M2.5",
+  "item": "input_token",
+  "net": 0.0003192,
+  "usage": "0.152",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.1599972,
+  "usage": "15.686",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.8143696,
+  "usage": "126.211",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen4-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 0.000756,
+  "usage": "0.063",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 5.838984,
+  "usage": "2296.058",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 1.196487,
+  "usage": "62.973",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.5138658,
+  "usage": "16.793",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 17.8911756,
+  "usage": "13679.277",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_offpeak",
+  "net": 0.0003504,
+  "usage": "0.146",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "input_token",
+  "net": 838.627374,
+  "usage": "64509.798",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 3.6611064,
+  "usage": "119.644",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 17.0038336,
+  "usage": "3381.93",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 18.5387652,
+  "usage": "605.842",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 28.3277686,
+  "usage": "31188.225",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 118.9442128,
+  "usage": "74395.728",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 15.7947136,
+  "usage": "157947.136",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0006528,
+  "usage": "0.816",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_offpeak",
+  "net": 2.1551004,
+  "usage": "3591.834",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 13.72540928,
+  "usage": "70571.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro-0813",
+  "item": "input_token_offpeak",
+  "net": 0.0003087,
+  "usage": "0.098",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.046932,
+  "usage": "58.665",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 0.1000048,
+  "usage": "17.858",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "output_token_peak",
+  "net": 7.2e-05,
+  "usage": "0.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_offpeak",
+  "net": 5.3348274,
+  "usage": "7760.681",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 33.3236754,
+  "usage": "1089.009",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 0.2075136,
+  "usage": "1037.568",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0374544,
+  "usage": "1.224",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.0004224,
+  "usage": "0.352",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token_cache",
+  "net": 0.035136,
+  "usage": "23.424",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3.1-pro",
+  "item": "input_token_cache",
+  "net": 717.4353446,
+  "usage": "551873.342",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.7224354,
+  "usage": "23.609",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "output_token",
+  "net": 0.000336,
+  "usage": "0.024",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 56.3976192,
+  "usage": "281988.096",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "web_extractor",
+  "net": 0.0,
+  "usage": "0.029",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache_creation_5m",
+  "net": 209.25282625,
+  "usage": "167402.261",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 6.4e-05,
+  "usage": "0.008",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 38.3300976,
+  "usage": "7444.853",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.03246,
+  "usage": "8.115",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_offpeak",
+  "net": 2.52736,
+  "usage": "631.84",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 0.199424,
+  "usage": "4985.6",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache_creation_5m",
+  "net": 42.60821775,
+  "usage": "3341.821",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max-0902",
+  "item": "input_token",
+  "net": 0.004908,
+  "usage": "0.409",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.3",
+  "item": "output_token",
+  "net": 0.00343,
+  "usage": "0.175",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.187012,
+  "usage": "93.506",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 23.0903848,
+  "usage": "17216.404",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 73.76651776,
+  "usage": "1844162.944",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-flash-0731",
+  "item": "web_search",
+  "net": 0.024,
+  "usage": "0.006",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "input_token",
+  "net": 0.911335,
+  "usage": "47.965",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen-image-3.0-pro",
+  "item": "qima_input_1k",
+  "net": 0.06,
+  "usage": "3",
+  "unit": "张",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 33.62127104,
+  "usage": "1681063.552",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0009384,
+  "usage": "0.092",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 1.10038016,
+  "usage": "11016.704",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.2",
+  "item": "input_token",
+  "net": 0.0001,
+  "usage": "0.025",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4-pro",
+  "item": "input_token",
+  "net": 0.005244,
+  "usage": "0.437",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 0.001362,
+  "usage": "0.681",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "input_token_cache",
+  "net": 0.3813376,
+  "usage": "200.704",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 16.4351784,
+  "usage": "1611.292",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "kimi-k3",
+  "item": "output_token",
+  "net": 0.931475,
+  "usage": "9.805",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "input_token_cache",
+  "net": 34.1921952,
+  "usage": "26817.408",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-flash",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "glm-5.3",
+  "item": "input_token",
+  "net": 0.0705152,
+  "usage": "12.592",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 0.000112,
+  "usage": "0.014",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "MiniMax-M2.5",
+  "item": "input_token",
+  "net": 0.0005397,
+  "usage": "0.257",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "web_search",
+  "net": 0.008,
+  "usage": "0.002",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 9.63068416,
+  "usage": "240767.104",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 30.913862,
+  "usage": "18568.781",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_offpeak",
+  "net": 3.67559168,
+  "usage": "183779.584",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-11",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.214506,
+  "usage": "7.01",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-audio-3.1-asr-flash-filetrans",
+  "item": "asr_output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型-百聆语音模型"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.5-omni-plus",
+  "item": "omni_no_audio_input_token",
+  "net": 4.670106,
+  "usage": "667.158",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.5-omni-plus",
+  "item": "omni_no_audio_output_token",
+  "net": 3.66928,
+  "usage": "91.732",
+  "unit": "千tokens",
+  "detail": "百炼大模型-千问全模态模型"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_peak",
+  "net": 9.433314,
+  "usage": "7861.095",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 1.91073792,
+  "usage": "47768.448",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen4-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-flash",
+  "item": "input_token",
+  "net": 0.0858376,
+  "usage": "107.297",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.0309408,
+  "usage": "6.446",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 0.00541184,
+  "usage": "135.296",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen4-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-plus",
+  "item": "input_token",
+  "net": 1.68e-05,
+  "usage": "0.021",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.0022644,
+  "usage": "0.074",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "kimi-k3.1-pro",
+  "item": "input_token",
+  "net": 0.002236,
+  "usage": "0.172",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-plus",
+  "item": "output_token",
+  "net": 2e-05,
+  "usage": "0.01",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 1.0930788,
+  "usage": "910.899",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-max",
+  "item": "output_token",
+  "net": 0.7397244,
+  "usage": "24.174",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen4-max",
+  "item": "input_token_cache",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen4-max",
+  "item": "output_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 0.0395064,
+  "usage": "32.922",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen4-max",
+  "item": "input_token",
+  "net": 0.0,
+  "usage": "0",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash",
+  "item": "web_extractor",
+  "net": 0.0,
+  "usage": "0.005",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash",
+  "item": "output_token_peak",
+  "net": 8.079144,
+  "usage": "1683.155",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_peak",
+  "net": 5.0765304,
+  "usage": "4230.442",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-27b",
+  "item": "input_token",
+  "net": 0.000372,
+  "usage": "0.124",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0176154,
+  "usage": "1.727",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 0.7169376,
+  "usage": "149.362",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-27b",
+  "item": "output_token",
+  "net": 0.000552,
+  "usage": "0.046",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "input_token_cache_peak",
+  "net": 3.78059776,
+  "usage": "94514.944",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash",
+  "item": "input_token_cache_peak",
+  "net": 5.84523264,
+  "usage": "146130.816",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-max",
+  "item": "input_token",
+  "net": 5.04e-05,
+  "usage": "0.021",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-max",
+  "item": "input_token",
+  "net": 0.0006324,
+  "usage": "0.062",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "text-embedding-v3",
+  "item": "embedding_token",
+  "net": 0.0493925,
+  "usage": "98.785",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen3.8-flash",
+  "item": "output_token",
+  "net": 0.1087209,
+  "usage": "40.267",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash",
+  "item": "web_search",
+  "net": 0.044,
+  "usage": "0.011",
+  "unit": "千次",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "qwen-max",
+  "item": "output_token",
+  "net": 0.0001632,
+  "usage": "0.017",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "deepseek-v4.1-flash-1017",
+  "item": "output_token_peak",
+  "net": 2.4922128,
+  "usage": "519.211",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "2026-12",
+  "model": "kimi-k3.1-pro",
+  "item": "output_token",
+  "net": 0.00136,
+  "usage": "0.02",
+  "unit": "千tokens",
+  "detail": "百炼大模型推理"
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ },
+ {
+  "cycle": "all",
+  "model": "",
+  "item": "",
+  "net": 0.0,
+  "usage": "",
+  "unit": "",
+  "detail": null
+ }
+]

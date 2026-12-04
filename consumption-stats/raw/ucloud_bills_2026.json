@@ -1,0 +1,3290 @@
+[
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794969262,
+  "StartTime": 1794972274,
+  "EndTime": 1794972274,
+  "OrderNo": "20261118058149880003919",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuc18uykx60",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.164.188"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794969261,
+  "StartTime": 1794972275,
+  "EndTime": 1794972275,
+  "OrderNo": "20261118058449879724814",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuc1adwciy0",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "华东（上海2）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968916,
+  "StartTime": 1794972096,
+  "EndTime": 1794972096,
+  "OrderNo": "20261118058349534891091",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubxfvv0u9s",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "CPU（AMD）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.23.59.35"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "华东（上海2）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968916,
+  "StartTime": 1794972097,
+  "EndTime": 1794972097,
+  "OrderNo": "20261118058449534655502",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubxh4j7dbs",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "BGP EIP",
+    "Value": "1 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968675,
+  "StartTime": 1794968675,
+  "EndTime": 1794972275,
+  "OrderNo": "20261118058249293421176",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuc1adwciy0",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.37",
+  "AmountReal": "0.37",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968673,
+  "StartTime": 1794968674,
+  "EndTime": 1794972274,
+  "OrderNo": "20261118058349291698002",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuc18uykx60",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.164.188"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968597,
+  "StartTime": 1794971803,
+  "EndTime": 1794971803,
+  "OrderNo": "20261118058249215817135",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubr5i6c2bk",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.33.156"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968597,
+  "StartTime": 1794971804,
+  "EndTime": 1794971804,
+  "OrderNo": "20261118058149215509416",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubr79zpvep",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.05",
+  "AmountReal": "0.05",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "华东（上海2）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968497,
+  "StartTime": 1794968497,
+  "EndTime": 1794972097,
+  "OrderNo": "20261118058349115335913",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubxh4j7dbs",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "BGP EIP",
+    "Value": "1 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.20",
+  "AmountReal": "0.20",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "华东（上海2）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968495,
+  "StartTime": 1794968496,
+  "EndTime": 1794972096,
+  "OrderNo": "20261118058149113881364",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubxfvv0u9s",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（AMD）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.23.59.35"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968204,
+  "StartTime": 1794968204,
+  "EndTime": 1794971804,
+  "OrderNo": "20261118058348822374756",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubr79zpvep",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.48",
+  "AmountReal": "0.48",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794968202,
+  "StartTime": 1794968203,
+  "EndTime": 1794971803,
+  "OrderNo": "20261118058248820326746",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubr5i6c2bk",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.33.156"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967870,
+  "StartTime": 1794971277,
+  "EndTime": 1794971277,
+  "OrderNo": "20261118058248488351089",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xubfw6vg375",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967859,
+  "StartTime": 1794971277,
+  "EndTime": 1794971277,
+  "OrderNo": "20261118058348477949646",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubfvunx73a",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.144.158"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967859,
+  "StartTime": 1794971278,
+  "EndTime": 1794971278,
+  "OrderNo": "20261118058148477662815",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubfxusztwm",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "原生EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.50",
+  "AmountReal": "0.50",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967678,
+  "StartTime": 1794967678,
+  "EndTime": 1794971278,
+  "OrderNo": "20261118058248296253977",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xubfxusztwm",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "原生EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967677,
+  "StartTime": 1794967677,
+  "EndTime": 1794971277,
+  "OrderNo": "20261118058248295528975",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xubfw6vg375",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.37",
+  "AmountReal": "0.37",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967675,
+  "StartTime": 1794967677,
+  "EndTime": 1794971277,
+  "OrderNo": "20261118058248293950971",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xubfvunx73a",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.144.158"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967564,
+  "StartTime": 1794970940,
+  "EndTime": 1794970940,
+  "OrderNo": "20261118058248182251703",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xub8nc35pa0",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967553,
+  "StartTime": 1794970940,
+  "EndTime": 1794970940,
+  "OrderNo": "20261118058348171353844",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xub8mvfusy1",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.31.109.21"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967552,
+  "StartTime": 1794970941,
+  "EndTime": 1794970941,
+  "OrderNo": "20261118058248170548688",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xub8pr7mxdl",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967341,
+  "StartTime": 1794967341,
+  "EndTime": 1794970941,
+  "OrderNo": "20261118058447959119144",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xub8pr7mxdl",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967339,
+  "StartTime": 1794967340,
+  "EndTime": 1794970940,
+  "OrderNo": "20261118058147957924032",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xub8nc35pa0",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.37",
+  "AmountReal": "0.37",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "泰国（曼谷）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967337,
+  "StartTime": 1794967340,
+  "EndTime": 1794970940,
+  "OrderNo": "20261118058147955550028",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xub8mvfusy1",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.31.109.21"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967279,
+  "StartTime": 1794970677,
+  "EndTime": 1794970677,
+  "OrderNo": "20261118058347897956299",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xub31pc8qo9",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967270,
+  "StartTime": 1794970677,
+  "EndTime": 1794970677,
+  "OrderNo": "20261118058247888457950",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xub31dypb8x",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "1 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "1024 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.33.45.122"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967270,
+  "StartTime": 1794970678,
+  "EndTime": 1794970678,
+  "OrderNo": "20261118058347888172094",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xub33bbvbmy",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "原生EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.41",
+  "AmountReal": "0.41",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967078,
+  "StartTime": 1794967078,
+  "EndTime": 1794970678,
+  "OrderNo": "20261118058347696134006",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xub33bbvbmy",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "原生EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967077,
+  "StartTime": 1794967077,
+  "EndTime": 1794970677,
+  "OrderNo": "20261118058247695452847",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xub31pc8qo9",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.17",
+  "AmountReal": "0.17",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "韩国（首尔）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794967075,
+  "StartTime": 1794967077,
+  "EndTime": 1794970677,
+  "OrderNo": "20261118058247693906845",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xub31dypb8x",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "1 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "1024 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.33.45.122"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966985,
+  "StartTime": 1794970465,
+  "EndTime": 1794970465,
+  "OrderNo": "20261118058147603247315",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xuayiatcsw1",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966975,
+  "StartTime": 1794970465,
+  "EndTime": 1794970465,
+  "OrderNo": "20261118058447593397085",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuayhz5tikg",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.63.165"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966975,
+  "StartTime": 1794970466,
+  "EndTime": 1794970466,
+  "OrderNo": "20261118058347593101961",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuayk0ottfc",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966866,
+  "StartTime": 1794966866,
+  "EndTime": 1794970466,
+  "OrderNo": "20261118058447484278051",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuayk0ottfc",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966865,
+  "StartTime": 1794966865,
+  "EndTime": 1794970465,
+  "OrderNo": "20261118058147483506273",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xuayiatcsw1",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.37",
+  "AmountReal": "0.37",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966863,
+  "StartTime": 1794966865,
+  "EndTime": 1794970465,
+  "OrderNo": "20261118058347481891902",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuayhz5tikg",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.63.165"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966774,
+  "StartTime": 1794970292,
+  "EndTime": 1794970292,
+  "OrderNo": "20261118058147392207246",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xuauschdn6l",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966764,
+  "StartTime": 1794970292,
+  "EndTime": 1794970292,
+  "OrderNo": "20261118058347382281870",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuaurylxqy2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.72.10"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966763,
+  "StartTime": 1794970293,
+  "EndTime": 1794970293,
+  "OrderNo": "20261118058347381952869",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuauueadmzh",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966692,
+  "StartTime": 1794966693,
+  "EndTime": 1794970293,
+  "OrderNo": "20261118058447310945988",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xuauueadmzh",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.06",
+  "AmountReal": "0.06",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966692,
+  "StartTime": 1794966692,
+  "EndTime": 1794970292,
+  "OrderNo": "20261118058447310073987",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xuauschdn6l",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.59",
+  "AmountReal": "0.59",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794966690,
+  "StartTime": 1794966692,
+  "EndTime": 1794970292,
+  "OrderNo": "20261118058247308073677",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xuaurylxqy2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.72.10"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-0.03",
+  "AmountReal": "-0.03",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895358,
+  "StartTime": 1794895408,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058262376444674",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-0.41",
+  "AmountReal": "-0.41",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895347,
+  "StartTime": 1794895409,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058262365512652",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-0.11",
+  "AmountReal": "-0.11",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895347,
+  "StartTime": 1794895410,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058362365027070",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895207,
+  "StartTime": 1794895200,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058262225043388",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.44",
+  "AmountReal": "0.44",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895205,
+  "StartTime": 1794895200,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058162223435924",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794895203,
+  "StartTime": 1794895200,
+  "EndTime": 1794898800,
+  "OrderNo": "20261117058362221261626",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794891607,
+  "StartTime": 1794891600,
+  "EndTime": 1794895200,
+  "OrderNo": "20261117058258625433228",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.44",
+  "AmountReal": "0.44",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794891606,
+  "StartTime": 1794891600,
+  "EndTime": 1794895200,
+  "OrderNo": "20261117058258624256182",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794891603,
+  "StartTime": 1794891600,
+  "EndTime": 1794895200,
+  "OrderNo": "20261117058158621849348",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794888012,
+  "StartTime": 1794888000,
+  "EndTime": 1794891600,
+  "OrderNo": "20261117058455030663352",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.44",
+  "AmountReal": "0.44",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794888011,
+  "StartTime": 1794888000,
+  "EndTime": 1794891600,
+  "OrderNo": "20261117058255029286270",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794888009,
+  "StartTime": 1794888000,
+  "EndTime": 1794891600,
+  "OrderNo": "20261117058155027623364",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.11",
+  "AmountReal": "0.11",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794884610,
+  "StartTime": 1794884610,
+  "EndTime": 1794888000,
+  "OrderNo": "20261117058351628416314",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.42",
+  "AmountReal": "0.42",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794884609,
+  "StartTime": 1794884609,
+  "EndTime": 1794888000,
+  "OrderNo": "20261117058451627461695",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.03",
+  "AmountReal": "0.03",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794884608,
+  "StartTime": 1794884608,
+  "EndTime": 1794888000,
+  "OrderNo": "20261117058151626475415",
+  "OrderType": "OT_RENEW",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794881009,
+  "StartTime": 1794881010,
+  "EndTime": 1794884610,
+  "OrderNo": "20261117058248027915967",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvwfgcd82u",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794881008,
+  "StartTime": 1794881008,
+  "EndTime": 1794884608,
+  "OrderNo": "20261117058448026436425",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvwc8d3ksp",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.44",
+  "AmountReal": "0.44",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "美国（洛杉矶）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794881005,
+  "StartTime": 1794881009,
+  "EndTime": 1794884609,
+  "OrderNo": "20261117058248023626963",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvwbl21bd2",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.11.169.138"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880809,
+  "StartTime": 1794884193,
+  "EndTime": 1794884193,
+  "OrderNo": "20261117058147827269199",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvnhjrfi92",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880797,
+  "StartTime": 1794884193,
+  "EndTime": 1794884193,
+  "OrderNo": "20261117058447815655068",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvnh8nw80t",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.24.202"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.00",
+  "AmountReal": "0.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880797,
+  "StartTime": 1794884194,
+  "EndTime": 1794884194,
+  "OrderNo": "20261117058447815393067",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvnj8syinc",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.12",
+  "AmountReal": "0.12",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880594,
+  "StartTime": 1794880594,
+  "EndTime": 1794884194,
+  "OrderNo": "20261117058247612361610",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsvnj8syinc",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.04",
+  "AmountReal": "0.04",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880593,
+  "StartTime": 1794880593,
+  "EndTime": 1794884193,
+  "OrderNo": "20261117058447611625983",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsvnhjrfi92",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "0.57",
+  "AmountReal": "0.57",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "日本（东京）",
+  "ChargeType": "Dynamic",
+  "CreateTime": 1794880592,
+  "StartTime": 1794880593,
+  "EndTime": 1794884193,
+  "OrderNo": "20261117058447610018982",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsvnh8nw80t",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.40.24.202"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-29.94",
+  "AmountReal": "-29.94",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794880205,
+  "StartTime": 1794883425,
+  "EndTime": 1797471825,
+  "OrderNo": "20261117058247223504434",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsv71qxgzqo",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-283.41",
+  "AmountReal": "-283.41",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794880195,
+  "StartTime": 1794883426,
+  "EndTime": 1797471826,
+  "OrderNo": "20261117058447213513796",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsv71e5z86e",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.9.24"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "-59.88",
+  "AmountReal": "-59.88",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794880195,
+  "StartTime": 1794883427,
+  "EndTime": 1797471827,
+  "OrderNo": "20261117058347213209618",
+  "OrderType": "OT_REFUND",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsv73i6wqb5",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "60.00",
+  "AmountReal": "60.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794879826,
+  "StartTime": 1794879827,
+  "EndTime": 1797471827,
+  "OrderNo": "20261117058346844653485",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "eip-1xsv73i6wqb5",
+  "ResourceType": "eip",
+  "ResourceTypeCode": 10,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "国际EIP",
+    "Value": "2 Mbps"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "eip_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "30.00",
+  "AmountReal": "30.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794879825,
+  "StartTime": 1794879825,
+  "EndTime": 1797471825,
+  "OrderNo": "20261117058446843808637",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "bsr-1xsv71qxgzqo",
+  "ResourceType": "rssd",
+  "ResourceTypeCode": 243,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "RSSD云硬盘",
+    "Value": "20 GB"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "name",
+    "Value": "data_disk_UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ },
+ {
+  "Amount": "284.00",
+  "AmountReal": "284.00",
+  "AmountFree": "0.00",
+  "AmountCoupon": "0.00",
+  "AzGroupCName": "新加坡",
+  "ChargeType": "Month",
+  "CreateTime": 1794879824,
+  "StartTime": 1794879826,
+  "EndTime": 1797471826,
+  "OrderNo": "20261117058446842188636",
+  "OrderType": "OT_BUY",
+  "ProjectName": "Default",
+  "ProjectId": "66989061",
+  "ResourceId": "uhost-1xsv71e5z86e",
+  "ResourceType": "uhost",
+  "ResourceTypeCode": 1,
+  "BusinessGroup": "",
+  "ItemDetails": [
+   {
+    "ProductName": "CPU（快杰-o2i）",
+    "Value": "2 核"
+   },
+   {
+    "ProductName": "内存（快杰-o2）",
+    "Value": "2048 MB"
+   },
+   {
+    "ProductName": "RSSD云盘系统盘",
+    "Value": "20 GB"
+   },
+   {
+    "ProductName": "网络增强2.0",
+    "Value": "2 档"
+   }
+  ],
+  "ResourceExtendInfo": [
+   {
+    "KeyId": "private_ip",
+    "Value": "10.35.9.24"
+   },
+   {
+    "KeyId": "name",
+    "Value": "UHost"
+   }
+  ],
+  "ResourceLabel": {},
+  "ShowHover": 1,
+  "UserEmail": "it@traceic.com",
+  "UserName": "root",
+  "UserDisplayName": "林益尧",
+  "Admin": 1,
+  "Discount": "-",
+  "OriginPrice": "-",
+  "_cycle": "2026-11"
+ }
+]

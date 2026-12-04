@@ -1,0 +1,14 @@
+{
+ "ucloud": {
+  "balance_cny": 2270.77
+ },
+ "aliyun": {
+  "balance_cny": 4499.31
+ },
+ "deepseek": {
+  "balance_cny": 1541.47,
+  "detail": {
+   "CNY": 1541.47
+  }
+ }
+}
