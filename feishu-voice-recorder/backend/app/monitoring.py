@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from .config import get_settings
 from .db import SessionLocal
 from .feishu.client import FeishuClient
-from .models import Recording
+from .models import DeliveryLog, Recording
 
 log = logging.getLogger(__name__)
 _stop = threading.Event()
@@ -27,9 +27,23 @@ def snapshot() -> dict:
         for (status,) in rows:
             counts[status] = counts.get(status, 0) + 1
         cutoff = datetime.now(UTC).replace(tzinfo=None) - timedelta(hours=24)
+        # 僵尸录音被清理时也会置 failed，不算"新失败"，避免看门狗误报
         failed_24h = (
             db.query(Recording)
-            .filter(Recording.status == "failed", Recording.updated_at >= cutoff)
+            .filter(
+                Recording.status == "failed",
+                Recording.updated_at >= cutoff,
+                ~Recording.error.like("录音未完成%"),
+            )
+            .count()
+        )
+        folder_miss_24h = (
+            db.query(DeliveryLog)
+            .filter(
+                DeliveryLog.channel == "feishu_doc_folder",
+                DeliveryLog.status == "failed",
+                DeliveryLog.created_at >= cutoff,
+            )
             .count()
         )
         oldest = (
@@ -57,6 +71,7 @@ def snapshot() -> dict:
         "recordings": counts,
         "active": sum(counts.get(s, 0) for s in ACTIVE),
         "failed_24h": failed_24h,
+        "folder_miss_24h": folder_miss_24h,
         "oldest_queued_minutes": oldest_minutes,
         "disk_free_gb": round(disk.free / 1024**3, 1) if disk else None,
         "worker_count": settings.worker_count,
@@ -88,6 +103,8 @@ def check_once() -> list[str]:
         problems.append(f"最早排队任务已等待 {s['oldest_queued_minutes']} 分钟")
     if s.get("failed_24h", 0) > 3:
         problems.append(f"24 小时内失败 {s['failed_24h']} 条")
+    if s.get("folder_miss_24h", 0) > 0:
+        problems.append(f"{s['folder_miss_24h']} 条纪要未能放入「AI录音」目录")
     if s.get("disk_free_gb") is not None and s["disk_free_gb"] < 10:
         problems.append(f"磁盘剩余 {s['disk_free_gb']} GB")
     if problems:

@@ -181,6 +181,45 @@ def _run(db: Session, rec: Recording, settings) -> None:  # noqa: ANN001
     db.commit()
 
 
+def _resolve_drive_folder(db: Session, open_id: str, client: FeishuDocClient) -> str:
+    """返回可用的「AI录音」目录 token；缓存失效时用应用身份重建。
+
+    员工可能删除/清空云盘里的「AI录音」目录，缓存的 folder_token 会变成
+    code=1061007/1061003。此处先校验再重建，避免纪要掉到云盘根目录。
+    """
+    folder_token = ""
+
+    # 1) 有用户令牌时按名字重新对齐（可处理改名/移动），无权限时静默跳过
+    try:
+        from .feishu.folder_sync import sync_folder_from_user
+
+        synced = sync_folder_from_user(open_id)
+        if synced:
+            folder_token = synced
+    except Exception:  # noqa: BLE001
+        log.exception("对齐 AI录音 目录失败（继续用缓存 token）")
+
+    row = db.get(DriveFolder, open_id)
+    if not folder_token and row and row.folder_token:
+        folder_token = row.folder_token
+
+    # 2) 校验缓存 token 是否还能访问，失效则重建
+    if folder_token and not client.folder_alive(folder_token):
+        log.warning("「AI录音」目录已不可用，重建: %s", folder_token)
+        folder_token = ""
+
+    if not folder_token:
+        folder_token = client.create_user_folder(open_id)
+
+    if folder_token:
+        if row is None:
+            db.add(DriveFolder(open_id=open_id, folder_token=folder_token))
+        elif row.folder_token != folder_token:
+            row.folder_token = folder_token
+        db.commit()
+    return folder_token
+
+
 def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  # noqa: ANN001
     detail_url = share_url(rec.id)
 
@@ -192,18 +231,7 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
             client = FeishuDocClient()
             folder_token = ""
             try:
-                from .feishu.folder_sync import sync_folder_from_user
-
-                synced = sync_folder_from_user(rec.owner_open_id)
-                if synced:
-                    folder_token = synced
-                row = db.get(DriveFolder, rec.owner_open_id)
-                if row and row.folder_token:
-                    folder_token = row.folder_token
-                else:
-                    folder_token = client.create_user_folder(rec.owner_open_id)
-                    db.add(DriveFolder(open_id=rec.owner_open_id, folder_token=folder_token))
-                    db.commit()
+                folder_token = _resolve_drive_folder(db, rec.owner_open_id, client)
             except Exception:  # noqa: BLE001
                 log.exception("创建 AI录音 目录失败，文档将放在云盘根目录")
                 folder_token = ""
@@ -215,6 +243,16 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
                 doc_hint = "📁 已保存到飞书云盘「AI录音」目录"
             else:
                 doc_hint = "📁 已保存到你的飞书云盘"
+                db.add(
+                    DeliveryLog(
+                        recording_id=rec.id,
+                        channel="feishu_doc_folder",
+                        target=rec.owner_open_id,
+                        status="failed",
+                        detail="纪要文档未能放入「AI录音」目录，已放到云盘根目录",
+                    )
+                )
+                db.commit()
             db.add(Document(recording_id=rec.id, doc_id=info["document_id"], url=doc_url))
             db.commit()
             log.info("已同步飞书文档: %s", doc_url)

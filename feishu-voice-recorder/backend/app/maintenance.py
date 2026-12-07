@@ -41,6 +41,46 @@ def cleanup_expired(days: int | None = None) -> int:
         db.close()
 
 
+def cleanup_stale_sessions(hours: int = 24, abandon_hours: int = 24 * 7) -> tuple[int, int]:
+    """清理僵尸录音。
+
+    1. 超过 N 小时没有任何分段的空录音（点了开始但没上传）→ 直接删除
+    2. 有分段但超过 N 天没动静的「录音中」→ 标记 failed，避免列表里永久显示录音中
+
+    返回 (删除条数, 标记失败条数)。
+    """
+    now = datetime.now(UTC).replace(tzinfo=None)
+    cutoff = now - timedelta(hours=hours)
+    abandon_cutoff = now - timedelta(hours=abandon_hours)
+    db = SessionLocal()
+    removed = abandoned = 0
+    try:
+        rows = (
+            db.query(Recording)
+            .filter(
+                Recording.status.in_(("created", "recording")),
+                Recording.updated_at < cutoff,
+            )
+            .all()
+        )
+        for rec in rows:
+            if rec.segments:
+                if rec.updated_at < abandon_cutoff:
+                    rec.status = "failed"
+                    rec.error = f"录音未完成（超过 {abandon_hours // 24} 天没有新的分段上传）"
+                    abandoned += 1
+                continue
+            shutil.rmtree(storage.recording_dir(rec.id), ignore_errors=True)
+            db.delete(rec)
+            removed += 1
+        db.commit()
+        if removed or abandoned:
+            log.info("清理空录音 %d 条（>%d 小时未上传），中断录音标记失败 %d 条", removed, hours, abandoned)
+        return removed, abandoned
+    finally:
+        db.close()
+
+
 def _loop(interval_seconds: int) -> None:
     while not _stop.wait(interval_seconds):
         try:

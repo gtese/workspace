@@ -86,6 +86,52 @@ class FeishuDocClient:
         )
         return folder
 
+    def folder_children(self, folder_token: str) -> list[dict] | None:
+        """列出目录内容；目录不可用时返回 None（含被删除/回收站）。"""
+        if not folder_token:
+            return None
+        try:
+            r = httpx.get(
+                f"{BASE}/drive/v1/files",
+                headers={"Authorization": f"Bearer {self._token()}"},
+                params={"folder_token": folder_token, "page_size": 200},
+                timeout=15,
+            )
+            data = r.json()
+        except Exception:  # noqa: BLE001
+            log.warning("列出「AI录音」目录失败: %s", folder_token, exc_info=True)
+            return None
+        if data.get("code") != 0:
+            log.warning(
+                "「AI录音」目录不可用: %s -> %s %s",
+                folder_token, data.get("code"), data.get("msg"),
+            )
+            return None
+        return data.get("data", {}).get("files", [])
+
+    def folder_alive(self, folder_token: str) -> bool:
+        """目录 token 是否仍然可用（被删除/移入回收站会返回非 0）。"""
+        return self.folder_children(folder_token) is not None
+
+    def move_doc(self, doc_token: str, folder_token: str) -> bool:
+        """把文档移动到指定目录（应用身份，文档仍归应用或有 edt 权限时可用）。"""
+        if not folder_token:
+            return False
+        r = httpx.post(
+            f"{BASE}/drive/v1/files/{doc_token}/move",
+            headers={"Authorization": f"Bearer {self._token()}", "Content-Type": "application/json"},
+            json={"type": "docx", "folder_token": folder_token},
+            timeout=20,
+        )
+        data = r.json()
+        if data.get("code") != 0:
+            log.warning(
+                "移动文档 %s 到 %s 失败: %s %s",
+                doc_token, folder_token, data.get("code"), data.get("msg"),
+            )
+            return False
+        return True
+
     def create_minutes_doc(
         self,
         title: str,

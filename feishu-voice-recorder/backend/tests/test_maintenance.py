@@ -101,3 +101,42 @@ def test_backup_archive(tmp_path: Path) -> None:
 
     if (data_dir() / "recordings").exists():
         assert any("recordings" in n for n in names)
+
+
+def test_cleanup_stale_sessions_removes_empty_only() -> None:
+    """停在上传前、又超过 24 小时的空录音要清掉；有分段的记录保留。"""
+    from app.maintenance import cleanup_stale_sessions
+
+    old = datetime.now(UTC).replace(tzinfo=None) - timedelta(days=2)
+    db = SessionLocal()
+    try:
+        empty = Recording(owner_open_id="u_stale", title="空录音", scene="meeting")
+        empty.created_at = old
+        empty.updated_at = old
+        db.add(empty)
+        with_seg = Recording(
+            owner_open_id="u_stale", title="有分段", scene="meeting", status="recording"
+        )
+        with_seg.created_at = old
+        with_seg.updated_at = old
+        db.add(with_seg)
+        db.commit()
+        db.refresh(with_seg)
+        audio = with_seg_dir = recording_dir(with_seg.id) / "seg_000.wav"
+        with_seg_dir.parent.mkdir(parents=True, exist_ok=True)
+        audio.write_bytes(b"RIFF....WAVE")
+        db.add(Segment(recording_id=with_seg.id, idx=0, path=str(audio), size=12))
+        db.commit()
+        empty_id, seg_id = empty.id, with_seg.id
+    finally:
+        db.close()
+
+    removed, abandoned = cleanup_stale_sessions(24)
+    assert (removed, abandoned) == (1, 0)
+
+    db = SessionLocal()
+    try:
+        assert db.get(Recording, empty_id) is None
+        assert db.get(Recording, seg_id) is not None
+    finally:
+        db.close()
