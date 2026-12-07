@@ -8,7 +8,8 @@
 |---|---|---|
 | A. 服务器 10808 反向代理 | 132 上 root 容器 gost，127.0.0.1:10808，无鉴权 | **停用/替换**：共享主机匿名出境通道，无审计、出口为个人境外 VPS |
 | B. Mac 登录 + 免密 SSH | AI 助手在 Mac，SSH 到 131-133 / root@150 | **临时可用，必须加固**：免口令 key、明文 root 口令、AI 可读全量凭据 |
-| C. 内网网关 `api.tri.local` | 服务器 → New API → AstraFlow → 模型 | **推荐**：令牌 + 模型/IP 白名单 + 配额 + 审计；Claude Code/DSH 已验收 |
+| C. 内网网关 `api.tri.local` | 服务器 → New API → AstraFlow → 模型 | 备选/国内聚合入口；Claude Code/DSH 已验收 |
+| D. 域名白名单 + 253 加速 | 默认拒绝，仅放行三家厂商域名，经 172.16.10.253 出海 | **用户选定方向**：需 NGFW 支持 FQDN/SNI，或 253 上做正向代理 |
 
 服务器“直连官方 API”不可行（131/133 仅放行国内 AI 域名；132 仅 Anthropic 可达且 403），也不建议为此开洞；但“直接使用三模型”可行——AstraFlow 已实测 GPT-6.2 / Gemini-4 / Claude-5.5。
 
@@ -16,7 +17,11 @@
 
 ```
 docs/2026-12-07-131-133-三模型访问安全性对比与直连可行性.md   主报告（结论/实测/对比/风险/实施方案）
-scripts/check-access.sh                                      只读复核脚本（从 Mac 执行）
+docs/2026-12-07-出口域名白名单与253加速方案.md              方案 D：域名白名单 + 253 加速（用户选定方向）
+scripts/check-access.sh                                      现状体检（出口/10808/firewalld/工具链）
+scripts/check-allowlist.sh                                   白名单验收（允许域可达 + 非白名单被拒）
+deploy/allowlist-domains.txt                                 三家厂商域名清单（源数据）
+deploy/squid-allowlist.conf.example                         路径 B：Squid CONNECT 白名单示例
 deploy/gateway-env.example.sh                                网关客户端环境变量模板（不含令牌）
 deploy/dsh-models.patch.yml.example                          DSH 三模型 provider 配置示例
 ```

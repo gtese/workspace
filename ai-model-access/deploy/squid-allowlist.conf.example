@@ -1,0 +1,54 @@
+# Squid 正向代理配置片段（仅 CONNECT 白名单，不解密 TLS）
+# 用途：路径 B —— 服务器只能访问 253:3128，由 253 做域名白名单与日志。
+# 放置：/etc/squid/squid.conf（合并到现有配置，或作为 include）
+# 注意：
+#   1. 不要开 ssl_bump / TLS 解密，避免破坏 Claude Code / Codex 的长连接与证书校验。
+#   2. 只放行 CONNECT:443；不允许明文 80、不允许其他端口。
+#   3. 日志保留与访问控制按公司要求配置；建议加源 IP 或用户认证。
+#   4. 域名清单与 deploy/allowlist-domains.txt 保持一致。
+
+http_port 3128
+
+acl SSL_ports port 443
+acl CONNECT method CONNECT
+
+# 最小集（required + recommended）
+acl allowed_domains dstdomain \
+    api.anthropic.com \
+    statsig.anthropic.com \
+    api.openai.com \
+    chatgpt.com \
+    auth.openai.com \
+    ab.chatgpt.com \
+    generativelanguage.googleapis.com \
+    cloudcode-pa.googleapis.com \
+    daily-cloudcode-pa.googleapis.com \
+    oauth2.googleapis.com \
+    accounts.google.com
+
+# 可选：按需放开
+# acl optional_domains dstdomain sentry.io claude.ai console.anthropic.com \
+#     cdn.oaistatic.com challenges.cloudflare.com www.googleapis.com gstatic.com \
+#     aicode.googleapis.com
+# acl allowed_domains dstdomain optional_domains
+
+# 默认拒绝一切
+http_access deny CONNECT !SSL_ports
+http_access allow CONNECT allowed_domains
+http_access deny all
+
+# 不做缓存、不转发客户端信息
+cache deny all
+via off
+forwarded_for delete
+request_header_access X-Forwarded-For deny all
+
+# 日志（示例；按需调整路径与轮转）
+access_log /var/log/squid/access.log squid
+cache_log /var/log/squid/cache.log
+
+# 可选：Basic 认证（需要 htpasswd 文件，0600）
+# auth_param basic program /usr/lib64/squid/basic_ncsa_auth /etc/squid/passwd
+# auth_param basic realm "AI gateway"
+# acl authenticated proxy_auth REQUIRED
+# http_access allow authenticated CONNECT allowed_domains

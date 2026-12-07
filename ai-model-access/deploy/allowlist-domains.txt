@@ -1,0 +1,31 @@
+# 出口域名白名单（源数据）
+# 格式：vendor domain level note
+#   level: required（必需）/ recommended（建议）/ optional（可选）
+# 端口一律 TCP 443；不允许 80、UDP 443、非 443。
+# 来源：
+#   Anthropic: claude-code .devcontainer/init-firewall.sh + 官方 sandbox 文档
+#   OpenAI:    https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps
+#   Google:    gemini-cli / Code Assist 端点（cloudcode-pa、daily-cloudcode-pa、oauth2、generativelanguage）
+
+anthropic api.anthropic.com                    required     Claude API / Claude Code
+anthropic statsig.anthropic.com                required     Claude Code 特性开关
+anthropic sentry.io                            optional     错误上报（可关 telemetry）
+anthropic claude.ai                            optional     订阅账号 OAuth 登录
+anthropic console.anthropic.com                optional     控制台/登录
+
+openai    api.openai.com                       required     OpenAI API
+openai    chatgpt.com                          required     Codex 登录/采样/流式（含 wss）
+openai    auth.openai.com                      required     OAuth 登录
+openai    ab.chatgpt.com                       recommended  Codex 灰度/遥测
+openai    cdn.oaistatic.com                    optional     静态资源
+openai    files.oaiusercontent.com             optional     文件上传/下载
+openai    challenges.cloudflare.com            optional     登录人机校验
+
+google    generativelanguage.googleapis.com    required     Gemini API（API Key 模式）
+google    cloudcode-pa.googleapis.com          required     Gemini CLI / Code Assist（OAuth）
+google    daily-cloudcode-pa.googleapis.com    required     个人 Google 账号 Code Assist
+google    oauth2.googleapis.com                required     OAuth token
+google    accounts.google.com                  required     Google 登录
+google    www.googleapis.com                   optional     API discovery
+google    gstatic.com                          optional     静态资源
+google    aicode.googleapis.com                optional     Antigravity / Google AI IDE
