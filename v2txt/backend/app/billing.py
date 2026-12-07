@@ -129,9 +129,12 @@ def charge_task(
     asr_cost_cny: float = 0.0,
     llm_cost_cny: float = 0.0,
 ) -> UsageRecord:
-    """任务完成时结算：扣额度 + 记成本。"""
+    """任务完成时结算：扣额度 + 记成本。
+
+    quota_unlimited 打开时不扣额度，但 UsageRecord 仍照常写（成本与用量统计不受影响）。
+    """
     minutes = billable_minutes(audio_seconds)
-    if org_id:
+    if org_id and not get_settings().quota_unlimited:
         debit(db, org_id, minutes, note="转写计费", recording_id=recording_id)
     usage = UsageRecord(
         recording_id=recording_id,
@@ -147,6 +150,9 @@ def charge_task(
 
 
 def can_start_task(db: Session, org_id: str) -> bool:
+    """能否开始新任务。quota_unlimited 打开时一律放行。"""
+    if get_settings().quota_unlimited:
+        return True
     return balance(db, org_id) > 0
 
 
@@ -159,10 +165,12 @@ def org_summary(db: Session, org_id: str) -> dict:
         .order_by(Subscription.created_at.desc())
     ).first()
     plan = db.get(Plan, sub.plan_code) if sub else None
+    unlimited = settings.quota_unlimited
     return {
         "org_id": org_id,
         "minutes": round(wallet.minutes, 2),
-        "low_balance": wallet.minutes < settings.low_balance_warn_minutes,
+        "unlimited": unlimited,
+        "low_balance": False if unlimited else wallet.minutes < settings.low_balance_warn_minutes,
         "price_per_minute": settings.price_per_minute_usd,
         "currency": settings.billing_currency,
         "plan": None
@@ -178,6 +186,8 @@ def org_summary(db: Session, org_id: str) -> dict:
 
 
 def grant_signup_bonus(db: Session, org: Org, minutes: float) -> None:
+    if get_settings().quota_unlimited:
+        return
     if minutes <= 0:
         return
     credit(db, org.id, minutes, kind="grant", note="注册赠送")

@@ -288,6 +288,7 @@ def me(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dic
     payload["orgs"] = orgs
     payload["current_org_id"] = user.default_org_id
     payload["balance"] = balance(db, user.default_org_id) if user.default_org_id else 0
+    payload["unlimited"] = get_settings().quota_unlimited
     return payload
 
 

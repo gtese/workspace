@@ -6,7 +6,7 @@
 <title>V2TXT · 控制台</title>
 <link rel="preconnect" href="https://open.feishu.cn" crossorigin>
 <link rel="dns-prefetch" href="https://open.feishu.cn">
-<link rel="stylesheet" href="/static/assets/style.css?v=20261127a">
+<link rel="stylesheet" href="/static/assets/style.css?v=20261207a">
 <style>
   body { padding-bottom: 40px; }
   header.top { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
@@ -233,7 +233,7 @@ try { if (localStorage.getItem('vt_token')) { document.getElementById('gate').cl
 </div>
 
 <script src="https://lf1-cdn-tos.bytegoofy.com/goofy/lark/op/h5-js-sdk-1.5.40.js"></script>
-<script src="/static/assets/api.js?v=20261127a"></script>
+<script src="/static/assets/api.js?v=20261207a"></script>
 <script>
 const { Api, toast, needAuth, fmtDate, fmtMin } = UI;
 const zh = Api.lang === 'zh';
@@ -428,7 +428,9 @@ window.addEventListener('hashchange', () => setTab((location.hash || '#record').
 async function loadMe() {
   ME = await Api.req('/api/v1/me');
   Api.setOrg(ME.current_org_id || '');
-  $('balanceChip').textContent = fmtMin(ME.balance) + ' ' + T.minutes;
+  $('balanceChip').textContent = ME.unlimited
+    ? (zh ? '无限制' : 'Unlimited')
+    : fmtMin(ME.balance) + ' ' + T.minutes;
   const sel = $('orgSelect');
   sel.innerHTML = (ME.orgs || []).map(o => `<option value="${o.id}" ${o.id === ME.current_org_id ? 'selected' : ''}>${o.name}</option>`).join('');
   sel.onchange = async () => {
@@ -442,7 +444,10 @@ async function loadMe() {
 
 async function refreshSummary() {
   SUMMARY = await Api.req('/api/v1/billing/summary');
-  $('balanceChip').textContent = fmtMin(SUMMARY.minutes) + ' ' + T.minutes;
+  $('balanceChip').textContent = SUMMARY.unlimited
+    ? (zh ? '无限制' : 'Unlimited')
+    : fmtMin(SUMMARY.minutes) + ' ' + T.minutes;
+  $('balanceChip').title = SUMMARY.unlimited ? (zh ? '当前不限额度' : 'No quota limit') : '';
 }
 
 /* ------------------------------------------------ 录音 */
@@ -988,10 +993,16 @@ async function loadBilling() {
       Api.req('/api/v1/billing/payment-info'),
     ]);
     SUMMARY = sum;
-    $('kpiMinutes').textContent = fmtMin(sum.minutes);
+    $('kpiMinutes').textContent = sum.unlimited ? (zh ? '无限制' : 'Unlimited') : fmtMin(sum.minutes);
     $('kpiPlan').textContent = sum.plan ? sum.plan.name : 'Free';
     $('kpiPeriod').textContent = sum.period_end ? (zh ? '有效期至 ' : 'until ') + fmtDate(sum.period_end) : '';
-    $('kpiPrice').textContent = '$' + sum.price_per_minute;
+    $('kpiPrice').textContent = sum.unlimited ? '—' : '$' + sum.price_per_minute;
+    const buyBox = $('topupBtn') ? $('topupBtn').closest('.card') : null;
+    if (buyBox) buyBox.classList.toggle('hide', !!sum.unlimited);
+    if (sum.unlimited) {
+      $('kpiMinutes').parentElement.querySelector('.tiny.muted').textContent =
+        zh ? '当前不限额度' : 'no limit';
+    }
 
     $('plansList').innerHTML = plans.items.map(p => `
       <div class="item">

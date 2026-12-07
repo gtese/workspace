@@ -12,6 +12,8 @@ os.environ["FM_SYNC_PIPELINE"] = "true"
 os.environ["FM_WORKER_ENABLED"] = "false"
 os.environ["FM_SECRET_KEY"] = "test-secret"
 os.environ["FM_SIGNUP_BONUS_MINUTES"] = "100000"
+# 测试默认验证额度规则；不限额度模式在 test_quota_unlimited.py 里单独覆盖
+os.environ["FM_QUOTA_UNLIMITED"] = "false"
 
 import pytest  # noqa: E402
 

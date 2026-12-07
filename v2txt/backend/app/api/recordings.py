@@ -56,6 +56,8 @@ def _owned(db: Session, recording_id: str, org_id: str) -> Recording:
 def _require_balance(org: Org, db: Session) -> None:
     from ..billing import balance
 
+    if get_settings().quota_unlimited:
+        return
     if balance(db, org.id) <= 0:
         raise HTTPException(status_code=402, detail="额度不足，请先充值后再开始")
 

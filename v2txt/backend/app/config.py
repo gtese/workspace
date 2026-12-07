@@ -92,6 +92,8 @@ class Settings(BaseSettings):
     min_billed_minutes: float = 0.5
     billing_round_minutes: float = 0.1
     low_balance_warn_minutes: float = 10.0
+    # 不限额度：内部/自用阶段关闭一切额度拦截（用量与成本仍照常记账）
+    quota_unlimited: bool = True
 
     # 收款信息（对公转账；留空则前端提示联系客服）
     pay_bank_name: str = ""
