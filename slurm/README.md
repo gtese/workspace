@@ -97,3 +97,5 @@ scontrol reconfigure
 | [Slurm 管理节点高可用方案](docs/Slurm控制器高可用方案-20261204.md) | slurmctld 主备、共享状态、VIP、slurmdbd/DB HA 设计 |
 
 | [Slurm 管理节点 HA 改造计划](docs/Slurm管理节点HA改造计划-20261204.md) | 工期、维护窗口、实施步骤与验收标准 |
+
+| [151–155 七天资源与作业分析](reports/2026-12/151-155-7天资源与作业分析-20261207.md) | 7 天 CPU/内存/网络/作业/失败分析 |
