@@ -1,25 +1,61 @@
 {
-  "_comment": "DeepSeek 官方价格，单位：USD / 1M tokens。来源 https://api-docs.deepseek.com/quick_start/pricing （2026-12 抓取）。峰谷规则：UTC 周一至周五 01:00-04:00、06:00-10:00 为峰时，其余为谷时（未扣除中国法定节假日）。",
+  "_comment": "真实单价取自 DeepSeek 平台用量导出（2026-12-01~12-07，含峰谷两档），已按 1 USD=7.2 CNY 折算；峰谷规则 UTC 周一至周五 01-04、06-10。",
   "fx_cny": 7.2,
-  "peak_utc_hours": [[1, 4], [6, 10]],
+  "peak_utc_hours": [
+    [
+      1,
+      4
+    ],
+    [
+      6,
+      10
+    ]
+  ],
   "models": {
     "deepseek-flash": {
       "display": "DeepSeek-V4.1-Flash-1017",
-      "cache_hit": [0.003, 0.006],
-      "cache_miss": [0.15, 0.3],
-      "output": [0.6, 1.2]
+      "cache_hit": [
+        0.002778,
+        0.005556
+      ],
+      "cache_miss": [
+        0.138889,
+        0.277778
+      ],
+      "output": [
+        0.555556,
+        1.111111
+      ]
     },
     "deepseek-v4.1-flash": {
       "display": "DeepSeek-V4.1-Flash-1017",
-      "cache_hit": [0.003, 0.006],
-      "cache_miss": [0.15, 0.3],
-      "output": [0.6, 1.2]
+      "cache_hit": [
+        0.002778,
+        0.005556
+      ],
+      "cache_miss": [
+        0.138889,
+        0.277778
+      ],
+      "output": [
+        0.555556,
+        1.111111
+      ]
     },
     "deepseek-v4-pro-0813": {
       "display": "DeepSeek-V4-Pro-0813",
-      "cache_hit": [0.022, 0.044],
-      "cache_miss": [0.66, 1.32],
-      "output": [1.98, 3.96]
+      "cache_hit": [
+        0.00625,
+        0.0125
+      ],
+      "cache_miss": [
+        0.625,
+        1.25
+      ],
+      "output": [
+        1.875,
+        3.75
+      ]
     }
   },
   "_fallback": "未在 models 中登记的模型按 deepseek-flash 计价（保守口径）。"

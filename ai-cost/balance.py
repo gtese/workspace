@@ -147,9 +147,14 @@ def cmd_reconcile(args):
     until = datetime.date.fromisoformat(args.until)
     snaps = [r for r in read_snaps()
              if since <= datetime.datetime.fromtimestamp(r["ts"]).date() <= until]
-    est, n = estimate_cost(since, until)
+    # 有首尾快照时，估算区间收紧到快照覆盖的日期，避免拿两段不同区间对比
+    est_since, est_until = since, until
+    if len(snaps) >= 2:
+        est_since = datetime.datetime.fromtimestamp(snaps[0]["ts"]).date()
+        est_until = datetime.datetime.fromtimestamp(snaps[-1]["ts"]).date()
+    est, n = estimate_cost(est_since, est_until)
     fx = json.load(open(os.path.join(BASE, "pricing.json"), encoding="utf-8")).get("fx_cny", 7.2)
-    print(f"区间 {since} ~ {until}｜本地计费步骤 {n:,}")
+    print(f"余额区间 {est_since} ~ {est_until}｜本地计费步骤 {n:,}")
     print(f"  本地 token 估算：${est:,.2f}（≈¥{est * fx:,.2f}）")
     if len(snaps) < 2:
         print(f"  余额口径：区间内快照 {len(snaps)} 个，不足以计算差值（至少需要首尾各一个）")

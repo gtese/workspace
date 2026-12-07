@@ -1,0 +1,9 @@
+﻿user_id,start_time_iso,end_time_iso,model,name,wallet_type,cost,currency
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-01T00:00:00+08:00,2026-12-02T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,83.9022519600000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-02T00:00:00+08:00,2026-12-03T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,116.6272490000000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-03T00:00:00+08:00,2026-12-04T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,149.6087544400000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-04T00:00:00+08:00,2026-12-05T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,45.0016427200000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-04T00:00:00+08:00,2026-12-05T00:00:00+08:00,deepseek-v4-pro,deepseek-v4-pro,Paid,0.0046395000000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-05T00:00:00+08:00,2026-12-06T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,21.3220547600000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-06T00:00:00+08:00,2026-12-07T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,12.0140842400000000,CNY
+a6fa152f-a4a3-4ce3-b8d3-526beb52fe64,2026-12-07T00:00:00+08:00,2026-12-08T00:00:00+08:00,deepseek-flash,deepseek-flash,Paid,18.9756540800000000,CNY
