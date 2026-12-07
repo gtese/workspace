@@ -28,6 +28,7 @@
 | 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` 组 6 个国内模型；`svip` 组 16 个（含 10 个海外） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
 | 登录后跳转 | ✅ 已登录访问 `/` 自动 302 到 `/dashboard/overview`；未登录仍显示首页 |
+| 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
