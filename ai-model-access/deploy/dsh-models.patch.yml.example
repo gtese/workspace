@@ -1,0 +1,32 @@
+# DSH 三模型 provider 配置示例（指向内网网关）
+#
+# 放置：~/.dsh/profiles/web/cordis.patch.yml
+# 说明：
+#   1. 若文件里已有 `- id: llm-pi-ai` 条目，请在该条目的 providers: 下
+#      追加 tri-gateway 分支，不要再新增一个同 id 条目。
+#   2. 令牌通过环境变量 TRI_GATEWAY_TOKEN 注入（值从 ~/.mm/gateway-token 读取），
+#      不要把令牌写进本文件。
+#   3. 改完执行 `dsh --profile web --dump-config` 验证 YAML 可解析。
+
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      tri-gateway:
+        displayName: 内网网关
+        apiKeyEnv: TRI_GATEWAY_TOKEN
+        api: openai-completions
+        baseURL: https://api.tri.local/v1
+        models:
+          - id: gpt-6.2-sol
+            name: GPT-6.2
+          - id: claude-sonnet-5-5
+            name: Claude 5.5
+          - id: gemini-4-neon
+            name: Gemini 4
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: tri-gateway
+    model: gemini-4-neon
