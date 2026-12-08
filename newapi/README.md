@@ -15,6 +15,7 @@
 | 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max）｜UCloud AstraFlow（GPT-6.2 / Claude 5.5 / Gemini 4 等 10 个最新一代模型） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
+| 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
 
 ## 当前状态（2026-12-03）
 
