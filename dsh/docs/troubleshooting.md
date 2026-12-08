@@ -213,3 +213,27 @@ bash scripts/check-owui-models.sh   # 在仓库目录执行；或 scp 到任意�
   sudo cp -a /eda/apps/deepseek/etc/models.patch.yml.bak-20261208-flash-only /eda/apps/deepseek/etc/models.patch.yml
   # 下次 dsh 启动自动识别 chat.tri.local 并启用 shim
   ```
+
+## 17. dsh 已启动但桌面没有出现窗口
+
+**现象**：终端里执行 `dsh` 后等待很久没有浏览器窗口；但进程实际已启动：
+
+```bash
+ps -ef | grep 'bin.js.*--profile web'
+ss -ltnp | grep node        # 可看到 127.0.0.1:<随机端口> LISTEN
+```
+
+终端通常已打印 `dsh web: http://127.0.0.1:<port>/?token=...`。
+
+**原因**：dsh Web 服务已就绪，只是“自动打开默认浏览器”没有成功或很慢。常见于新 VM / XRDP 会话中 Firefox 首次启动需要初始化 profile，`xdg-open` 可能卡住或静默失败。
+
+**处理**：
+
+1. 复制终端里打印的完整 URL（含 `?token=`）到 Firefox 地址栏打开；
+2. 或先 `dsh --no-open`，再手动打开打印出的 URL；
+3. 确认图形会话环境变量存在（在桌面终端里执行）：
+   ```bash
+   echo "$DISPLAY / $XAUTHORITY / $DBUS_SESSION_BUS_ADDRESS"
+   ```
+4. 首次可先手动启动一次 Firefox，确认 `xdg-open https://example.com` 能开窗；初始化完成后再启动 dsh；
+5. 避免重复执行 `dsh`：先确认没有残留进程和端口，必要时结束旧进程再启动。
