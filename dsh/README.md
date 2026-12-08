@@ -4,7 +4,7 @@
 
 > 当前服务器版本：**dsh 0.2.2-rc.1**（2026-11-11 从 0.2.0-rc.2 升级，`verify.sh --tool --web` 全部通过）。
 >
-> 状态：已在 `opsnas.tri.local`（172.16.50.107，安装/可写节点）和 `trivm131/132/133.tri.local`（172.16.50.131-133，桌面节点）验证通过（2026-11-06），验证记录见 [`data/verification-2026-11-06.txt`](data/verification-2026-11-06.txt)。
+> 状态：已在 `opsnas.tri.local`（172.16.50.107，安装/可写节点）和 `trivm131/132/133/134.tri.local`（172.16.50.131-134，桌面节点）验证通过（2026-11-06），验证记录见 [`data/verification-2026-11-06.txt`](data/verification-2026-11-06.txt)。
 >
 > **2026-12-08 起**：共享配置从 Open WebUI（`chat.tri.local`）切换到 **New API 网关**（`https://api.tri.local`），dsh 直连网关的 Anthropic `/v1/messages`，不再需要 shim；默认模型 `deepseek-v4-pro`，同时保留 `deepseek-flash`。验证记录见 [`data/verification-2026-12-08.txt`](data/verification-2026-12-08.txt)。
 

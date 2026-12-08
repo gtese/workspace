@@ -8,6 +8,7 @@
 | trivm131.tri.local | 172.16.50.131 | 桌面节点（已验证） | Rocky Linux 8.10 x86_64 | NFS ro |
 | trivm132.tri.local | 172.16.50.132 | 桌面节点（已验证） | Rocky Linux 8.10 x86_64 | NFS ro |
 | trivm133.tri.local | 172.16.50.133 | 桌面节点（已验证） | Rocky Linux 8.10 x86_64 | NFS ro |
+| trivm134.tri.local | 172.16.50.134 | 桌面节点（2026-12-08 建立 dsh 软链，已验证） | Rocky Linux 8.10 x86_64 | NFS ro |
 
 ## 软件版本
 

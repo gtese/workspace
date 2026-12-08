@@ -32,3 +32,11 @@
 ## 说明
 - 网关令牌为共享令牌（dsh.env 644，所有用户可见），与旧 OWUI Key 方案相同的取舍；
 - Claude/GPT 等模型可在 Cline / Claude Code 等客户端直连网关上使用，不加入 dsh 模型目录。
+
+## 多主机确认（2026-12-08）
+- trivm131/132/133：/usr/local/bin/dsh -> 共享启动器，读 api.tri.local 配置，headless 正常
+- trivm134：原缺 /usr/local/bin/dsh，已建立软链并验证 host134-gw-ok
+- trivm131 曾残留用户级 ~/.config/dsh/env（旧 OWUI key），已备份为 env.bak-20261208-owui 并移除
+- 注意：132 上 wangxinyao、liusen 仍使用 ~/.local/bin/dsh 个人安装（版本/凭据独立），
+  不会自动走共享 api.tri.local；需改为包装 `exec /usr/local/bin/dsh "$@"` 后才走网关。
+  panhongyang 已是共享包装。
