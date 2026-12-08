@@ -193,7 +193,7 @@ bash scripts/check-owui-models.sh   # 在仓库目录执行；或 scp 到任意�
 
 ## 16. 2026-12-08 切换到 New API 网关后的排错
 
-**当前架构**：共享配置指向 `https://api.tri.local`，dsh 直连网关的 Anthropic `/v1/messages`，默认模型 `deepseek-v4-pro`，不再启动 OWUI shim。
+**当前架构**：共享配置指向 `https://api.tri.local`，dsh 直连网关的 Anthropic `/v1/messages`，默认模型 `deepseek-flash`（`deepseek-v4-pro` 过渡保留至 2026-12-13），不再启动 OWUI shim。
 
 **常见问题**：
 

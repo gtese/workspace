@@ -40,3 +40,9 @@
 - 注意：132 上 wangxinyao、liusen 仍使用 ~/.local/bin/dsh 个人安装（版本/凭据独立），
   不会自动走共享 api.tri.local；需改为包装 `exec /usr/local/bin/dsh "$@"` 后才走网关。
   panhongyang 已是共享包装。
+
+## 2026-12-08 补充：默认模型调整
+- 按需求将默认模型从 deepseek-v4-pro 改为 deepseek-flash（速度优先）。
+- deepseek-v4-pro 作为旧模型过渡并存，保留到本周结束；2026-12-14 起失效/移除。
+- 配置备份：models.patch.yml.bak-20261208-v4pro-default。
+- 验证：dump-config 默认模型为 deepseek-flash，headless 返回 flash-default-ok。

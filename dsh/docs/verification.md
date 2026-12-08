@@ -71,7 +71,7 @@
 | 项 | 命令 | 结果 |
 |---|---|---|
 | dsh 版本 | `dsh --version` | 0.2.2-rc.1 |
-| 默认模型 | `dsh --profile web --dump-config` | `deepseek-flash` / `deepseek-v4-pro`，默认 v4-pro |
+| 默认模型 | `dsh --profile web --dump-config` | `deepseek-flash`（默认）/ `deepseek-v4-pro`（过渡保留至 2026-12-13） |
 | 对话 | `dsh --profile headless "只回复：ok"` | ✅ 返回 `ok` |
 | 工具 | `dsh --profile headless "运行 whoami..."` | ✅ 返回 `linyiyao` |
 | Web | 裸 `dsh` | ✅ 打印 token URL，无 token 401 |
