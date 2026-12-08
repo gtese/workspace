@@ -1,10 +1,12 @@
 # DeepSeek Harness 内网桌面部署（dsh）
 
-在 Rocky Linux 8 桌面环境中，用户输入 `dsh` 即可打开 DeepSeek Harness Web UI 并通过公司内网 Open WebUI 调用 DeepSeek 模型。真实的 DeepSeek API Key 只保存在 Open WebUI 后台，用户只能接触到一个内网受限的 Open WebUI Key。
+在 Rocky Linux 8 桌面环境中，用户输入 `dsh` 即可打开 DeepSeek Harness Web UI，并通过公司内网 **New API 网关**（`https://api.tri.local`）调用 DeepSeek 模型。真实上游模型 Key 只保存在网关后台，用户只能接触到一个内网受限的网关共享令牌。
 
 > 当前服务器版本：**dsh 0.2.2-rc.1**（2026-11-11 从 0.2.0-rc.2 升级，`verify.sh --tool --web` 全部通过）。
 >
 > 状态：已在 `opsnas.tri.local`（172.16.50.107，安装/可写节点）和 `trivm131/132/133.tri.local`（172.16.50.131-133，桌面节点）验证通过（2026-11-06），验证记录见 [`data/verification-2026-11-06.txt`](data/verification-2026-11-06.txt)。
+>
+> **2026-12-08 起**：共享配置从 Open WebUI（`chat.tri.local`）切换到 **New API 网关**（`https://api.tri.local`），dsh 直连网关的 Anthropic `/v1/messages`，不再需要 shim；默认模型 `deepseek-v4-pro`，同时保留 `deepseek-flash`。验证记录见 [`data/verification-2026-12-08.txt`](data/verification-2026-12-08.txt)。
 
 ## 用户怎么用
 
@@ -21,16 +23,15 @@ dsh --version
 ```
 桌面 VM 里的 dsh
   /usr/local/bin/dsh -> /eda/apps/deepseek/bin/dsh-desktop   (启动器)
-        │ 读取 /eda/apps/deepseek/etc/dsh.env（BASE_URL + 共享 key）
-        │ 启动本地兼容代理（127.0.0.1:随机端口）
+        │ 读取 /eda/apps/deepseek/etc/dsh.env（BASE_URL + 共享网关令牌）
         ▼
-  dsh (Node) ── Anthropic Messages 流式请求 ──► dsh-owui-shim.mjs
-        ▲                                            │ 非流式 /api/v1/messages
-        │ Anthropic SSE（shim 合成）                  ▼
-        └──────────────────────────────────  Open WebUI (chat.tri.local:443)
-                                                     │ 管理员配置的真实 DeepSeek Key
+  dsh (Node) ── Anthropic Messages 流式请求 ──► New API 网关 (api.tri.local:443)
+        ▲                                            │ 校验令牌/模型/IP 白名单
+        │ 原生 Anthropic SSE                          ▼
+        └──────────────────────────────────  上游模型（DeepSeek V4 等）
+                                                     │ 真实上游 Key（只存网关）
                                                      ▼
-                                              DeepSeek API
+                                              DeepSeek / 百炼 / UCloud AstraFlow
 ```
 
 详见 [`docs/architecture.md`](docs/architecture.md)。
@@ -40,9 +41,10 @@ dsh --version
 | 路径 | 作用 | 权限 |
 |---|---|---|
 | `/eda/apps/deepseek` | 共享安装目录（NFS），Node 24 + dsh + pnpm | 755 root |
-| `/eda/apps/deepseek/bin/dsh-desktop` | 桌面启动器（默认 `web --port 0`、自动开浏览器、管理 shim） | 755 root |
-| `/eda/apps/deepseek/bin/dsh-owui-shim.mjs` | Open WebUI 流式兼容代理 | 755 root |
-| `/eda/apps/deepseek/etc/dsh.env` | 共享配置：模型网关 + 共享 OWUI Key | 644 root |
+| `/eda/apps/deepseek/bin/dsh-desktop` | 桌面启动器（默认 `web --port 0`、自动开浏览器；旧 OWUI 回退时才启动 shim） | 755 root |
+| `/eda/apps/deepseek/bin/dsh-owui-shim.mjs` | Open WebUI 流式兼容代理（**仅回退链路使用**，当前默认不启动） | 755 root |
+| `/eda/apps/deepseek/etc/dsh.env` | 共享配置：New API 网关地址 + 共享网关令牌 | 644 root |
+| `/eda/apps/deepseek/etc/models.patch.yml` | 统一模型目录（`deepseek-flash` / `deepseek-v4-pro`，默认 v4-pro） | 644 root |
 | `/eda/apps/deepseek/certs/tri-enterprise-root.pem` | 公司内部根证书（供 Node 访问 `*.tri.local`） | 644 root |
 | `/usr/local/bin/dsh` | 软链到启动器（每台 VM 各自建立） | root |
 | `~/.dsh` | 每用户运行数据（会话、配置、凭据） | 用户 |
@@ -56,7 +58,7 @@ dsh --version
 # 首次安装 Node + dsh（需要临时放行 nodejs.org / registry.npmjs.org）
 sudo ./scripts/install-online.sh
 
-# 部署/更新启动器、shim、共享配置、CA，并建立本机软链
+# 部署/更新启动器、共享配置、CA（shim 仅保留用于旧 OWUI 回退），并建立本机软链
 sudo DSH_API_KEY='sk-...' ./scripts/deploy-desktop.sh
 ```
 
@@ -74,12 +76,12 @@ sudo ./scripts/add-host-link.sh
 
 ## 文档
 
-- [`docs/architecture.md`](docs/architecture.md)：组件、数据流、为什么需要 shim、隔离与权限模型
+- [`docs/architecture.md`](docs/architecture.md)：组件、数据流、New API 网关接入、回退链路、隔离与权限模型
 - [`docs/deployment.md`](docs/deployment.md)：安装、升级、回滚、新增 VM 的完整步骤
 - [`docs/verification.md`](docs/verification.md)：验证项与结果
 - [`docs/inventory.md`](docs/inventory.md)：主机/版本/路径/哈希/证书清单
 - [`docs/troubleshooting.md`](docs/troubleshooting.md)：常见故障排查
-- [`docs/security.md`](docs/security.md)：共享 Key 的安全模型、轮换与后续演进
+- [`docs/security.md`](docs/security.md)：共享令牌的安全模型、轮换与后续演进
 - [`docs/faq.md`](docs/faq.md)：会话历史持久化、root 权限、Key 可见性等常见问题
 
 > 模型可用性巡检：`scripts/check-owui-models.sh`（逐模型探测 OWUI Messages API，输出 OK/WARN/FAIL）。
@@ -91,4 +93,5 @@ sudo ./scripts/add-host-link.sh
 
 - 真实 DeepSeek Key **不在**本仓库、也不在用户机器上；仓库里只有 `config/dsh.env.example` 模板。
 - `config/dsh.env` 属于部署密钥，已在 `.gitignore` 中忽略；线上实际文件在 `/eda/apps/deepseek/etc/dsh.env`。
-- Open WebUI 当前版本（0.12.4）的 Anthropic 流式接口存在返回空内容的问题，因此需要本地 shim；OWUI 升级修复后可评估移除。
+- 2026-12-08 起默认走 New API 网关（`https://api.tri.local`），**不再需要 shim**；`dsh-owui-shim.mjs` 与 OWUI 配置仅作为回退保留。
+- 共享网关令牌在 `/eda/apps/deepseek/etc/dsh.env`（644）中，所有用户可见（与旧 OWUI Key 方案相同的取舍）；轮换时更新该文件即可。

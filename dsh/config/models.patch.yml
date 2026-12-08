@@ -1,13 +1,18 @@
 # 统一模型目录（由管理员维护，随 dsh 启动自动 --patch）
-# 只列出 Open WebUI 上确认可用的模型 id；OWUI 下架/新增模型后同步更新本文件，
-# 可用 scripts/check-owui-models.sh 探测各模型是否真的可调用。
+# 2026-12-08 起走 New API 网关（https://api.tri.local）。
+# 经 dsh 实测，网关里只有 DeepSeek 系列与 dsh 的 tools + reasoning_effort
+# 组合兼容；Claude/GPT 模型在 dsh 下会报 400/上游错误，故这里只暴露 DeepSeek。
+# 其它模型（Claude 5.5 / GPT-6.2 / Gemini 4 等）可用 Cline、Claude Code 直连网关。
 - id: llm-deepseek
   config:
     models:
       - id: deepseek-flash
         name: DeepSeek-V4.1-Flash
         contextWindow: 1048576
+      - id: deepseek-v4-pro
+        name: DeepSeek-V4-Pro
+        contextWindow: 1048576
 - id: agent-default-model
   config:
     provider: deepseek-official
-    model: deepseek-flash
+    model: deepseek-v4-pro

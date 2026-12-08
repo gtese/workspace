@@ -190,3 +190,26 @@ bash scripts/check-owui-models.sh   # 在仓库目录执行；或 scp 到任意�
   3. 改完用 `scripts/check-owui-models.sh` + `scripts/verify.sh --tool --web` 验证。
 
 > 2026-11-25 已按此方案处理：`deepseek-v4-pro` 从共享模型目录移除，当前统一只暴露 `deepseek-flash`；以后 OWUI 恢复该模型时，把它加回 `models.patch.yml` 即可。
+
+## 16. 2026-12-08 切换到 New API 网关后的排错
+
+**当前架构**：共享配置指向 `https://api.tri.local`，dsh 直连网关的 Anthropic `/v1/messages`，默认模型 `deepseek-v4-pro`，不再启动 OWUI shim。
+
+**常见问题**：
+
+- `401` / `403 IP address is not on this token's allowlist`：网关令牌无效或来源 IP 不在白名单。检查 `~/.mm/newapi-dsh`（管理员本机）与网关控制台；令牌 IP 白名单当前为 `172.16.0.0/12`。
+- 给 dsh 模型目录加了 Claude/GPT 后报 400：
+  - `Function tools with reasoning_effort are not supported for gpt-6.2-sol...`
+  - 或 `operation error ... Runtime: InvokeModelWithResponseStream ...`
+  - dsh 会发 tools + `reasoning_effort`，网关里只有 DeepSeek 系列兼容；不要把这些模型加进 `/eda/apps/deepseek/etc/models.patch.yml`。
+- 想用 Claude 5.5 / GPT-6.2 / Gemini 4：用 Cline、Claude Code 等客户端直连 `https://api.tri.local`（参考 apigateway 项目 `docs/04-接入指南.md`），不要经 dsh。
+- 模型目录验证：
+  ```bash
+  dsh --profile web --dump-config 2>/dev/null | sed -n '/- id: llm-deepseek$/,/- id: llm-deepseek-account/p'
+  ```
+- 回退到 OWUI + shim：
+  ```bash
+  sudo cp -a /eda/apps/deepseek/etc/dsh.env.bak-20261208-owui /eda/apps/deepseek/etc/dsh.env
+  sudo cp -a /eda/apps/deepseek/etc/models.patch.yml.bak-20261208-flash-only /eda/apps/deepseek/etc/models.patch.yml
+  # 下次 dsh 启动自动识别 chat.tri.local 并启用 shim
+  ```

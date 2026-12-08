@@ -1,0 +1,34 @@
+# 2026-12-08 dsh 切换到 New API 网关验证记录
+
+## 变更
+- 共享配置 `/eda/apps/deepseek/etc/dsh.env`：DEEPSEEK_BASE_URL 从 https://chat.tri.local/api
+  改为 https://api.tri.local；使用网关令牌 `For Server DSH`（IP 白名单 172.16.0.0/12）
+- 模型目录 `/eda/apps/deepseek/etc/models.patch.yml`：deepseek-flash + deepseek-v4-pro，默认 v4-pro
+- 备份：
+  - dsh.env.bak-20261208-owui
+  - models.patch.yml.bak-20261208-flash-only
+- 启动器无需改动：base URL 不是 chat.tri.local，不会启动 shim，直接走网关
+
+## 验证（trivm132，用户 linyiyao，dsh 0.2.2-rc.1）
+- `dsh --version` => 0.2.2-rc.1
+- `dsh --profile headless "只回复：shared-gw-ok"` => shared-gw-ok
+- `dsh --profile headless "运行 whoami..."` => linyiyao
+- 裸 `dsh` => 正常打印 token URL，无 token 返回 401
+- dump-config：llm-deepseek 下仅 deepseek-flash / deepseek-v4-pro，默认 v4-pro
+
+## 网关直连测试（api.tri.local）
+- 16 个模型可用：deepseek-flash/v4-pro、qwen 系列、claude 5.5 系列、gpt-6.2、gemini-4
+- `/v1/messages`（Anthropic 协议）非流式/流式均正常，流式 content_block 完整
+- 经 dsh 验证兼容：deepseek-flash、deepseek-v4-pro（tools + reasoning_effort）
+- 经 dsh 不兼容：claude-sonnet-5-5（上游 Runtime 错误）、gpt-6.2-sol（不支持 tools+reasoning_effort）
+
+## 延迟对比（dsh headless 短请求，含启动开销，3 次）
+| 配置 | 平均耗时 |
+|---|---|
+| 旧 OWUI + shim / deepseek-flash | ~5.75s |
+| 新网关 / deepseek-flash | ~5.0s |
+| 新网关 / deepseek-v4-pro | ~5.0s |
+
+## 说明
+- 网关令牌为共享令牌（dsh.env 644，所有用户可见），与旧 OWUI Key 方案相同的取舍；
+- Claude/GPT 等模型可在 Cline / Claude Code 等客户端直连网关上使用，不加入 dsh 模型目录。

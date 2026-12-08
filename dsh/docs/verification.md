@@ -65,3 +65,14 @@
 ```
 
 - 原生模块检查：`require("koffi")`、`require("node-pty")` 正常，`node-pty` 的 `pty.spawn("/bin/echo")` 正常（npm allow-scripts 跳过 install 脚本不影响）。
+
+## 2026-12-08 网关切换复验（New API）
+
+| 项 | 命令 | 结果 |
+|---|---|---|
+| dsh 版本 | `dsh --version` | 0.2.2-rc.1 |
+| 默认模型 | `dsh --profile web --dump-config` | `deepseek-flash` / `deepseek-v4-pro`，默认 v4-pro |
+| 对话 | `dsh --profile headless "只回复：ok"` | ✅ 返回 `ok` |
+| 工具 | `dsh --profile headless "运行 whoami..."` | ✅ 返回 `linyiyao` |
+| Web | 裸 `dsh` | ✅ 打印 token URL，无 token 401 |
+| 网关流式 | `POST https://api.tri.local/v1/messages`（stream） | ✅ 原生 Anthropic SSE，content_block 完整 |

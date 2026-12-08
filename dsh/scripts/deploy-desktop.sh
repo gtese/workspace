@@ -8,7 +8,7 @@ set -euo pipefail
 
 PREFIX="${DSH_PREFIX:-/eda/apps/deepseek}"
 SRC="$(cd "$(dirname "$0")" && pwd)"
-BASE_URL="${DEEPSEEK_BASE_URL:-https://chat.tri.local/api}"
+BASE_URL="${DEEPSEEK_BASE_URL:-https://api.tri.local}"
 KEY="${DSH_API_KEY:-}"
 
 [ "$(id -u)" = 0 ] || { echo "请用 root 执行（sudo）" >&2; exit 1; }

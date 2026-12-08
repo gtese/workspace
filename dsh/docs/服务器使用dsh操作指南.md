@@ -21,7 +21,7 @@ dsh 是运行在服务器桌面环境中的 AI Agent（智能体）工具。用�
 | 对象 | 说明 |
 |---|---|
 | 用户 | 有 Rocky 8 桌面 VM 账号，能打开终端即可 |
-| 网络 | 能访问内网 `chat.tri.local`（通常默认放行） |
+| 网络 | 能访问内网 `api.tri.local`（通常默认放行） |
 | 终端 | 图形桌面里的终端（Terminal）或 SSH 登录（见附录 A） |
 | 权限 | 普通用户即可，**不需要 root** |
 
@@ -142,8 +142,8 @@ dsh web --port 18080
 | `dsh: command not found` | 本机入口未建立，联系管理员执行 `sudo ln -sfn /eda/apps/deepseek/bin/dsh-desktop /usr/local/bin/dsh` |
 | `/usr/local/bin/dsh: 权限不够` | 启动器/软链权限问题，联系管理员跑 `scripts/add-host-link.sh` |
 | 浏览器没有自动打开 | 复制终端里的带 token URL 手动打开；或确认在图形桌面终端运行 |
-| 对话报模型/网络错误 | 先看终端输出；管理员检查 `chat.tri.local` 与 `/eda/apps/deepseek/etc/dsh.env` |
-| `EMPTY_RESPONSE` / 模型无响应 | 通常与 Open WebUI 或兼容 shim 有关，联系管理员排查 |
+| 对话报模型/网络错误 | 先看终端输出；管理员检查 `api.tri.local` 与 `/eda/apps/deepseek/etc/dsh.env` |
+| `EMPTY_RESPONSE` / 模型无响应 | 当前走 New API 网关；若刚回退到 OWUI，可能与 shim 有关，联系管理员排查 |
 | `fetch failed` / 证书错误 | 内部 CA 或 `NODE_EXTRA_CA_CERTS` 问题，联系管理员 |
 | 历史对话“不见了” | 确认是否换了 VM、换了工作目录、或在界面中删除了会话 |
 | 端口被占用 | 默认端口由系统分配一般不会冲突；固定端口时换一个 |

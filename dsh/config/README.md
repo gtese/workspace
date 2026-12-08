@@ -9,8 +9,10 @@
 真实配置结构：
 
 ```sh
-export DEEPSEEK_BASE_URL=https://chat.tri.local/api
-export DEEPSEEK_API_KEY=sk-<共享的 Open WebUI API Key>
+export DEEPSEEK_BASE_URL=https://api.tri.local
+export DEEPSEEK_API_KEY=sk-<共享的 New API 网关令牌>
 ```
 
-用户可在 `~/.config/dsh/env` 用同样格式覆盖（600 权限），例如换用自己的 OWUI key。
+用户可在 `~/.config/dsh/env` 用同样格式覆盖（600 权限）。
+
+> 2026-12-08 起默认走 New API 网关；回退到 OWUI 时把 `DEEPSEEK_BASE_URL` 改回 `https://chat.tri.local/api`，启动器会自动启用 shim。

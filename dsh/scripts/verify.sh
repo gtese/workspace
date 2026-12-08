@@ -30,7 +30,7 @@ OUT="$(timeout 180 dsh --profile headless '你好，请只回复：verify-ok' 2>
 echo "   输出: $OUT"
 case "$OUT" in
   *verify-ok*) ok "模型对话正常" ;;
-  *) bad "模型对话失败（检查 /etc/dsh.env、Open WebUI、shim）" ;;
+  *) bad "模型对话失败（检查 /etc/dsh.env、New API 网关 api.tri.local）" ;;
 esac
 
 if [ "$DO_TOOL" = 1 ]; then
