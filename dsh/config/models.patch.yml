@@ -1,6 +1,6 @@
 # 统一模型目录（由管理员维护，随 dsh 启动自动 --patch）
-# 2026-12-08：默认模型改为 deepseek-flash（速度优先）。
-# 旧模型 deepseek-v4-pro 过渡期并存，保留到本周结束；2026-12-14 起失效/移除。
+# 2026-12-08：默认模型为 deepseek-flash；DeepSeek 与 Qwen 模型并存，用户可在
+# 模型选择器中自由切换。Qwen 模型需设置 maxTokens（否则 dsh 默认 256k 会超限）。
 - id: llm-deepseek
   config:
     models:
@@ -8,8 +8,24 @@
         name: DeepSeek-V4.1-Flash
         contextWindow: 1048576
       - id: deepseek-v4-pro
-        name: DeepSeek-V4-Pro（过渡保留，本周后失效）
+        name: DeepSeek-V4-Pro
         contextWindow: 1048576
+      - id: qwen-max
+        name: Qwen-Max
+        contextWindow: 131072
+        maxTokens: 8192
+      - id: qwen-plus
+        name: Qwen-Plus
+        contextWindow: 131072
+        maxTokens: 8192
+      - id: qwen3.8-flash
+        name: Qwen3.8-Flash
+        contextWindow: 131072
+        maxTokens: 8192
+      - id: qwen3.8-max
+        name: Qwen3.8-Max
+        contextWindow: 131072
+        maxTokens: 8192
 - id: agent-default-model
   config:
     provider: deepseek-official

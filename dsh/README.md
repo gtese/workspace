@@ -6,7 +6,7 @@
 >
 > 状态：已在 `opsnas.tri.local`（172.16.50.107，安装/可写节点）和 `trivm131/132/133/134.tri.local`（172.16.50.131-134，桌面节点）验证通过（2026-11-06），验证记录见 [`data/verification-2026-11-06.txt`](data/verification-2026-11-06.txt)。
 >
-> **2026-12-08 起**：共享配置从 Open WebUI（`chat.tri.local`）切换到 **New API 网关**（`https://api.tri.local`），dsh 直连网关的 Anthropic `/v1/messages`，不再需要 shim；默认模型为 `deepseek-flash`；旧模型 `deepseek-v4-pro` 过渡期并存，**2026-12-14 起失效/移除**。验证记录见 [`data/verification-2026-12-08.txt`](data/verification-2026-12-08.txt)。
+> **2026-12-08 起**：共享配置从 Open WebUI（`chat.tri.local`）切换到 **New API 网关**（`https://api.tri.local`），dsh 直连网关的 Anthropic `/v1/messages`，不再需要 shim；默认模型为 `deepseek-flash`；`deepseek-v4-pro` 保留，另支持 Qwen 系列（`qwen-max` / `qwen-plus` / `qwen3.8-flash` / `qwen3.8-max`），用户可在模型选择器中切换。验证记录见 [`data/verification-2026-12-08.txt`](data/verification-2026-12-08.txt)。
 
 ## 用户怎么用
 
@@ -44,7 +44,7 @@ dsh --version
 | `/eda/apps/deepseek/bin/dsh-desktop` | 桌面启动器（默认 `web --port 0`、自动开浏览器；旧 OWUI 回退时才启动 shim） | 755 root |
 | `/eda/apps/deepseek/bin/dsh-owui-shim.mjs` | Open WebUI 流式兼容代理（**仅回退链路使用**，当前默认不启动） | 755 root |
 | `/eda/apps/deepseek/etc/dsh.env` | 共享配置：New API 网关地址 + 共享网关令牌 | 644 root |
-| `/eda/apps/deepseek/etc/models.patch.yml` | 统一模型目录（默认 `deepseek-flash`；`deepseek-v4-pro` 过渡保留至 2026-12-13） | 644 root |
+| `/eda/apps/deepseek/etc/models.patch.yml` | 统一模型目录（默认 `deepseek-flash`；含 `deepseek-v4-pro` 与 Qwen 系列） | 644 root |
 | `/eda/apps/deepseek/certs/tri-enterprise-root.pem` | 公司内部根证书（供 Node 访问 `*.tri.local`） | 644 root |
 | `/usr/local/bin/dsh` | 软链到启动器（每台 VM 各自建立） | root |
 | `~/.dsh` | 每用户运行数据（会话、配置、凭据） | 用户 |

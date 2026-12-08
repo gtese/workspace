@@ -46,7 +46,7 @@ sudo DSH_API_KEY='sk-...' ./scripts/deploy-desktop.sh
 - 安装 `bin/dsh-desktop`、`bin/dsh-owui-shim.mjs`（755）；
 - 安装 `certs/tri-enterprise-root.pem`（644）；
 - 写 `etc/dsh.env`（644）：`DEEPSEEK_BASE_URL=https://api.tri.local` + 共享网关令牌；
-- 写 `etc/models.patch.yml`（644）：默认 `deepseek-flash`；`deepseek-v4-pro` 过渡保留至 2026-12-13，之后移除；
+- 写 `etc/models.patch.yml`（644）：默认 `deepseek-flash`；含 `deepseek-v4-pro` 与 Qwen 系列（Qwen 需 `maxTokens: 8192`）；
 - 建立 `/usr/local/bin/dsh -> /eda/apps/deepseek/bin/dsh-desktop`；
 - `chmod -R a+rX`、`restorecon`、验证 `dsh --version`。
 

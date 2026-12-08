@@ -43,7 +43,7 @@ Open WebUI 0.12.4 的 Anthropic Messages 端点在流式模式下只返回 `mess
 
 - dsh 的可用模型列表由 profile 配置树里的 `llm-deepseek.models` 决定；
 - 管理员通过 `/eda/apps/deepseek/etc/models.patch.yml` 下发统一模型目录，启动器在每次 boot 时自动加 `--patch`，优先级最高，用户无法绕过；
-- 当前网关共 16 个模型，但 dsh 的 DeepSeek 适配器会发送 tools + `reasoning_effort`，实测只有 `deepseek-flash`、`deepseek-v4-pro` 兼容；Claude/GPT 模型会报 400/上游错误，因此 dsh 只暴露这两个 DeepSeek 模型，默认 `deepseek-flash`；`deepseek-v4-pro` 作为旧模型过渡保留，2026-12-14 起移除。
+- 当前网关共 16 个模型，但 dsh 的 DeepSeek 适配器会发送 tools + `reasoning_effort`，实测只有 `deepseek-flash`、`deepseek-v4-pro` 兼容；Claude/GPT 模型会报 400/上游错误，因此 dsh 暴露 `deepseek-flash`、`deepseek-v4-pro` 与 `qwen-max` / `qwen-plus` / `qwen3.8-flash` / `qwen3.8-max`，默认 `deepseek-flash`；Qwen 模型需在模型配置里设置 `maxTokens`（当前 8192），否则 dsh 默认 256k 会超限。
 - 其它模型可在 Cline、Claude Code 等客户端里直连 `https://api.tri.local` 使用；
 - 模型可用性可用 `scripts/check-owui-models.sh`（旧 OWUI 巡检）或直接 `GET /v1/models` 核对。
 

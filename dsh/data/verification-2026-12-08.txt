@@ -46,3 +46,10 @@
 - deepseek-v4-pro 作为旧模型过渡并存，保留到本周结束；2026-12-14 起失效/移除。
 - 配置备份：models.patch.yml.bak-20261208-v4pro-default。
 - 验证：dump-config 默认模型为 deepseek-flash，headless 返回 flash-default-ok。
+
+## 2026-12-08 更正：保留 v4-pro，增加 Qwen，默认 flash
+- 撤销“v4-pro 本周后失效”的安排；v4-pro 保留。
+- 模型目录：deepseek-flash（默认）、deepseek-v4-pro、qwen-max、qwen-plus、qwen3.8-flash、qwen3.8-max。
+- Qwen 模型需设置 maxTokens: 8192，否则 dsh 默认 256k 会报 max_tokens 超限 400。
+- 验证：6 个模型均出现在 dump-config；默认 flash 正常；qwen-max 路由正常。
+- 备份：models.patch.yml.bak-20261208-flash-default。
