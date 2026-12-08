@@ -36,7 +36,7 @@
 | UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 16 个模型 |
 | 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、UCloud AstraFlow（10），16 个模型均已归属 |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
-| dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`（`deepseek-v4-pro` 过渡保留至 2026-12-13）；headless/工具/Web 验证通过 |
+| dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
 ## 目录
