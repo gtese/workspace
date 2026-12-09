@@ -1,0 +1,13 @@
+# Codex CLI 共享配置模板（由 codex-ds 启动器首次运行时写入 ~/.codex-newapi/config.toml）
+# Key 通过 NEWAPI_API_KEY 环境变量注入，不落盘。
+model = "deepseek-flash"
+model_provider = "newapi"
+forced_login_method = "api"
+model_reasoning_effort = "medium"
+suppress_unstable_features_warning = true
+
+[model_providers.newapi]
+name = "newapi"
+base_url = "https://api.tri.local/v1"
+wire_api = "responses"
+env_key = "NEWAPI_API_KEY"
