@@ -63,3 +63,32 @@ sudo ln -sfn /eda/apps/codex/bin/codex-ds /usr/local/bin/codex
 - 管理员不向用户发放网关 Key；每个用户用自己的令牌，网关侧可按人审计/吊销；
 - 用户 Key 只保存在自己的 home（600）；不要提交到 git、不要贴群聊；
 - 用户自己装有 `~/.local/bin/codex` 时优先于系统入口，需改用 `/usr/local/bin/codex` 或检查 PATH。
+
+## 使用 ChatGPT 订阅账号登录（可选，不动 API Key 模式）
+
+Codex CLI 支持用 ChatGPT 订阅账号（Plus / Pro / Team 等）登录，不消耗 API Key。服务器通过企业代理可访问 OpenAI 认证端点，已实测能进入设备码登录流程。
+
+```bash
+# 无浏览器/远程服务器：设备码登录
+codex-openai login --device-auth
+```
+
+终端会显示：
+
+- 浏览器打开 `https://auth.openai.com/codex/device`；
+- 输入终端显示的一次性 code；
+- 用你的 ChatGPT 账号登录完成授权。
+
+登录成功后直接用：
+
+```bash
+codex-openai                 # 交互式
+codex-openai exec "..."      # 非交互
+```
+
+说明：
+
+- `codex-openai` 使用独立的 `~/.codex-openai`，**不影响** `codex`/`codex-ds` 的 API Key 模式；
+- 订阅模式走企业代理直连 OpenAI，不经过 `api.tri.local`，用的是订阅额度；
+- 登录凭据保存在 `~/.codex-openai/auth.json`（600），不要复制/外传；
+- 需要用户自己有可用的 ChatGPT 订阅账号；具体额度/合规以订阅条款为准。

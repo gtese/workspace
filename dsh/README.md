@@ -86,7 +86,7 @@ sudo ./scripts/add-host-link.sh
 
 > 模型可用性巡检：`scripts/check-owui-models.sh`（逐模型探测 OWUI Messages API，输出 OK/WARN/FAIL）。
 
-> Codex CLI：已共享部署在 `/eda/apps/codex`，入口 `codex` / `codex-ds`；模型 API Key 由用户自己到 `https://api.tri.local` 生成（管理员不代配），见 [`docs/codex-使用说明.md`](docs/codex-使用说明.md)。
+> Codex CLI：已共享部署在 `/eda/apps/codex`，入口 `codex` / `codex-ds`（用户自备 New API 令牌）和 `codex-openai`（ChatGPT 订阅登录，设备码流程），见 [`docs/codex-使用说明.md`](docs/codex-使用说明.md)。
 - [`docs/用户手册.md`](docs/用户手册.md)：给普通用户的使用说明（启动、历史、注意事项）
 - [`docs/服务器使用dsh操作指南.md`](docs/服务器使用dsh操作指南.md)：服务器上使用 dsh 的完整操作指南（用户使用 + 管理员运维 + 排错）
 - [`docs/用户指南-VSCode-Cline-OWUI.md`](docs/用户指南-VSCode-Cline-OWUI.md)：获取 OWUI API Key，在 VSCode + Cline 中使用 DeepSeek-V4.1-Flash
