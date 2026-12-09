@@ -1,0 +1,18 @@
+node,username,usage,note
+150,v_rongqing,Innovus ~24% CPU / 20G RSS,本地交互进程，非 Slurm
+150,jiaxutong,Formality ~43% CPU / 5G RSS,job 16587 短作业
+151,dingyu,Innovus ~781% / 138G RSS,job 16002，匹配
+151,jiaxutong,DC ~255% / 49G RSS,job 16573，32C 低效
+151,v_chengming,pt_shell ~39% / 46G RSS,本地交互，非 Slurm
+151,v_yirui,pt_shell ~22% / 12G RSS,本地交互，非 Slurm
+152,v_yirui,Innovus ~382% / 67G RSS,job 16311，16C 约 8C
+152,v_chengming,Calibre ~121% / 6G RSS,job 16586，16C 约 1C
+153,v_liuwen,~64G RSS,本地 EDA，非 Slurm
+153,v_junxi,~42G RSS,本地 EDA，非 Slurm
+153,v_chengming,~41G + 21G RSS,本地 EDA，非 Slurm
+154,v_tl003,simv ~5523% / 55C,job 16561，匹配
+154,jiaxutong,DC ~64% / 51G RSS,job 16128，D 状态
+154,zhangyong,多个 DC 子进程 D 状态 / ~37G each,job 16174，疑似阻塞
+155,v_yirui,Innovus ~490% / 57G RSS,job 16492
+155,v_chengming,Innovus ~848% + 336% / 53G + 50G,job 16528/16553
+155,v_liuwen,Innovus ~100% / 20G RSS,job 16353，32C 约 1C

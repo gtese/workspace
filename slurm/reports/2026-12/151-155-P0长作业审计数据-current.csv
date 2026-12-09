@@ -1,0 +1,9 @@
+JobID,username,node,software,elapsed_h,alloc_cpus,actual_cpus_approx,req_mem_gb,state,observation
+16227,v_rongqing,151,OOD Desktop,13.8,64,0.0,128,RUNNING,桌面型 job，64 核几乎无计算；应迁 131-133
+16128,jiaxutong,154,Design Compiler,21.8,32,0.6,300,RUNNING,DC 进程 D 状态、34 线程；workdir 当前不可访问；I/O/阻塞待查
+16174,zhangyong,154,Design Compiler,16.1,24,0.6,320,RUNNING,多个 DC 子进程 D 状态；command.log 从 03:25 后无更新；疑似阻塞
+16353,v_liuwen,155,Innovus,12.7,32,1.2,200,RUNNING,日志显示 CCOpt single-thread 阶段；32 核明显过高
+16261,v_rongqing,150,OOD Desktop,19.4,4,0.2,32,RUNNING,桌面型 job；应迁 131-133
+16311,v_yirui,152,Innovus,15.9,16,8.0,100,RUNNING,约 50% 利用，可降到 8 核观察
+16002,dingyu,151,Innovus,26.8,16,16.0,200,RUNNING,匹配良好，保留
+16561,v_tl003,154,VCS regression,1.9,56,55.0,600,RUNNING,匹配良好，保留
