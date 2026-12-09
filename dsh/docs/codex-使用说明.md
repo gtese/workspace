@@ -1,6 +1,6 @@
-# Codex CLI 共享部署（走 New API 网关 / DeepSeek 模型）
+# Codex CLI 共享部署（用户自备 New API 令牌）
 
-2026-12-09 新增，与 dsh 共用同一个内网 New API 网关和共享令牌。
+2026-12-09 新增。Codex CLI 只做共享安装；**模型 API Key 由用户自己到 `https://api.tri.local` 生成**，管理员不代配。
 
 ## 已部署内容
 
@@ -11,30 +11,45 @@
 | 启动器 | `/eda/apps/codex/bin/codex-ds`（755 root） |
 | 主机入口 | `/usr/local/bin/codex`、`/usr/local/bin/codex-ds`（131-134 已建立） |
 | 网关 | `https://api.tri.local/v1`（`/v1/responses`） |
-| 令牌 | 复用 `/eda/apps/deepseek/etc/dsh.env` 中的 `DEEPSEEK_API_KEY`（共享网关令牌） |
+| 用户令牌 | 用户到网关控制台自助生成，不共享、不由管理员下发 |
 | 用户配置 | `~/.codex-newapi/config.toml`（首次运行自动生成，600） |
+| 用户 Key | `~/.codex-newapi/api-key`（600）或环境变量 `NEWAPI_API_KEY` |
+
+## 用户首次使用
+
+1. 浏览器打开 `https://api.tri.local`，用统一身份登录；
+2. 左侧「令牌」→「添加令牌」：
+   - 名称：`codex-<用户名>`；
+   - 模型：勾选 `deepseek-flash`、`deepseek-v4-pro`；
+   - IP 白名单：`172.16.0.0/12`（每行一条）；
+   - 额度：无限；
+3. 保存后复制 `sk-...`（只显示一次）；
+4. 执行 `codex`，首次会提示输入 Key（输入不显示，自动保存到 `~/.codex-newapi/api-key`，600）。
+
+也可以手动写入：
+
+```bash
+mkdir -p ~/.codex-newapi
+printf '%s\n' 'sk-你的Key' > ~/.codex-newapi/api-key
+chmod 600 ~/.codex-newapi/api-key
+
+# 或临时用环境变量
+export NEWAPI_API_KEY='sk-你的Key'
+```
 
 ## 使用
 
 ```bash
-# 版本
 codex --version
-
-# 非交互
 codex exec --skip-git-repo-check "只回复：ok"
-
-# 指定模型（默认 deepseek-flash）
 codex exec --skip-git-repo-check -m deepseek-v4-pro "..."
-
-# 交互式（TUI）
-codex
+codex                 # 交互式 TUI
 ```
 
-- dsh 用户不需要另配 Key：`codex` 启动器会读取共享的 `dsh.env`，通过 `NEWAPI_API_KEY` 环境变量传给 Codex；
-- 用户首次运行后生成 `~/.codex-newapi/config.toml`，之后可自行改默认模型（`model = "deepseek-v4-pro"`）或推理强度；
 - 在非 git 目录运行需加 `--skip-git-repo-check`；
-- 需要执行命令时按 Codex 的沙箱策略：`--sandbox workspace-write`，测试可用 `--dangerously-bypass-approvals-and-sandbox`（仅限受控环境）；
-- 目前会出现 `Model metadata for deepseek-* not found` 警告，属于 Codex 未内置 DeepSeek 模型元数据，不影响使用。
+- 执行命令时按 Codex 沙箱参数：`--sandbox workspace-write`；测试可用 `--dangerously-bypass-approvals-and-sandbox`（仅限受控环境）；
+- 默认模型 `deepseek-flash`，可在 `~/.codex-newapi/config.toml` 改 `model`，或命令行 `-m` 指定；
+- 会出现 `Model metadata for deepseek-* not found` 警告，属于 Codex 未内置 DeepSeek 元数据，不影响使用。
 
 ## 新增主机
 
@@ -45,7 +60,6 @@ sudo ln -sfn /eda/apps/codex/bin/codex-ds /usr/local/bin/codex
 
 ## 注意
 
-- 共享网关令牌与 dsh 相同，所有用户可见（`/eda/apps/deepseek/etc/dsh.env` 644）；
-- 如用户自己装了 Codex（`~/.local/bin/codex`），会优先于系统入口，不会自动使用本启动器；
-- Codex 走 `responses` 协议，网关侧已实测 `/v1/responses` 流式/工具调用正常；
-- 不要提交 `/eda/apps/deepseek/etc/dsh.env` 到 git。
+- 管理员不向用户发放网关 Key；每个用户用自己的令牌，网关侧可按人审计/吊销；
+- 用户 Key 只保存在自己的 home（600）；不要提交到 git、不要贴群聊；
+- 用户自己装有 `~/.local/bin/codex` 时优先于系统入口，需改用 `/usr/local/bin/codex` 或检查 PATH。
