@@ -36,6 +36,9 @@ Codex（API 模式）和 Claude Code 都需要先申请自己的 Key。
    - 额度：选「无限额度」；
 4. 保存后复制 `sk-...`（只显示一次，丢了就重新建一个）。
 
+> 注意：能不能选 `deepseek-v4-pro` 取决于你的网关账号分组。`default` 组通常只有
+> `deepseek-flash` / `qwen-max`；需要 V4-Pro 等模型请联系管理员升级分组（vip/svip）。
+
 安全要求：
 
 - Key 只保存在自己的 home（600），不要发群、不要提交 git；
