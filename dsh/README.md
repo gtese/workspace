@@ -91,6 +91,8 @@ sudo ./scripts/add-host-link.sh
 > Google Antigravity：IDE 已共享部署，入口 `antigravity`（图形桌面）；CLI `1.5.27` 入口 `agy`/`antigravity-cli`（Google 账号登录），见 [`docs/antigravity-使用说明.md`](docs/antigravity-使用说明.md)。
 
 > Claude Code：已共享部署在 `/eda/apps/claude-code`，入口 `claude-ds`；模型 API Key 由用户自己到 `https://api.tri.local` 生成（管理员不代配），见 [`docs/claude-code-使用说明.md`](docs/claude-code-使用说明.md)。
+
+> 用户快速上手：见 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)（dsh / Codex / Claude Code / Antigravity，订阅账号与 API Key 两种方式）。
 - [`docs/用户手册.md`](docs/用户手册.md)：给普通用户的使用说明（启动、历史、注意事项）
 - [`docs/服务器使用dsh操作指南.md`](docs/服务器使用dsh操作指南.md)：服务器上使用 dsh 的完整操作指南（用户使用 + 管理员运维 + 排错）
 - [`docs/用户指南-VSCode-Cline-OWUI.md`](docs/用户指南-VSCode-Cline-OWUI.md)：获取 OWUI API Key，在 VSCode + Cline 中使用 DeepSeek-V4.1-Flash
