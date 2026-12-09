@@ -38,3 +38,29 @@ antigravity
 ```bash
 sudo ln -sfn /eda/apps/antigravity/bin/antigravity /usr/local/bin/antigravity
 ```
+
+## Antigravity CLI（命令行版）
+
+| 项 | 值 |
+|---|---|
+| 版本 | `1.5.27`（官方 linux-x64） |
+| 共享路径 | `/eda/apps/antigravity/cli/antigravity` |
+| 启动命令 | `agy`（131-134 已建 `/usr/local/bin/agy`，同时提供 `antigravity-cli`） |
+| 登录 | 首次运行 `agy`，选择 `1. Google OAuth`，按提示用 Google 账号登录（使用 Gemini 订阅额度） |
+| 用户数据 | CLI 自己的配置目录（每用户独立，如 `~/.antigravity`/`~/.config`） |
+
+### 使用
+
+```bash
+agy                         # 交互式 TUI（首次在此登录）
+agy -p "只回复：ok"          # 非交互单轮
+agy models                  # 查看可用模型
+agy usage                   # 查看账号额度
+agy --help                  # 全部参数
+```
+
+- 首次登录必须能访问 Google 登录/API（经企业代理）；终端会显示 `Select login method`，选 Google OAuth 后按提示完成；
+- 登录后即可用 `agy -p ...` 在脚本/命令行里非交互调用；
+- 常用参数：`--model`、`--effort`、`--sandbox`、`--dangerously-skip-permissions`、`--add-dir`；
+- CLI 会自动检查更新，但共享安装目录为 root 只读（NFS ro），更新会失败；需要升级时由管理员替换 `/eda/apps/antigravity/cli/antigravity`；
+- CLI 与 IDE 使用各自的登录状态与用户数据，互不影响。
