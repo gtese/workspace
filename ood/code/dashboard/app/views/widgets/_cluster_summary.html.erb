@@ -140,13 +140,23 @@
 <div class="row mb-3">
   <div class="col-md-12 mb-2">
     <div class="card h-100">
-      <div class="card-header py-2">Cluster Load</div>
+      <div class="card-header py-2 d-flex justify-content-between align-items-center">
+        <span>Cluster Load</span>
+        <span class="text-muted small">last 24h · Slurm allocated</span>
+      </div>
       <div class="card-body py-2">
-        <div class="d-flex justify-content-between mb-1"><span class="text-muted small">CPU Used</span><strong><%= format('%.1f', summary[:cpu_used_percent]) %>%</strong></div>
-        <div class="progress mb-2" style="height: 6px;"><div class="progress-bar" role="progressbar" style="width: <%= [summary[:cpu_used_percent], 100].min %>%;"></div></div>
-        <div class="d-flex justify-content-between mb-1"><span class="text-muted small">Slurm Memory Allocated</span><strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></div>
-        <div class="progress mb-2" style="height: 6px;"><div class="progress-bar bg-info" role="progressbar" style="width: <%= [summary[:memory_used_percent], 100].min %>%;"></div></div>
-        <div class="d-flex justify-content-between small"><span class="text-muted">Average Load</span><strong><%= format('%.2f', summary[:average_load]) %></strong></div>
+        <% load_series = summary[:load_series] || [] -%>
+        <% if load_series.empty? -%>
+          <div class="text-muted small py-3">No load history available.</div>
+        <% else -%>
+          <%= raw cluster_load_chart_svg(load_series) %>
+          <div class="d-flex flex-wrap justify-content-between small mt-1">
+            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#2563eb;"></span>CPU allocated <strong><%= format('%.1f', summary[:cpu_used_percent]) %>%</strong></span>
+            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#f59e0b;"></span>Memory allocated <strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></span>
+            <span class="text-muted">Average Load <strong><%= format('%.2f', summary[:average_load]) %></strong></span>
+          </div>
+          <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable.</div>
+        <% end -%>
       </div>
     </div>
   </div>

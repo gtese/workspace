@@ -28,7 +28,7 @@ module ClusterSummaryHelper
 
   # Parse squeue %m values such as 100G / 300G / N/A into MB.
   def slurm_memory_mb(value)
-    text = value.to_s.strip
+    text = value.to_s.strip.sub(/[nc]\z/i, '')
     return 0 if text.empty? || text =~ /\A(?:N\/A|0)\z/i
 
     if text =~ /\A([\d.]+)\s*([KMGT])\z/i
@@ -137,6 +137,7 @@ module ClusterSummaryHelper
     total_mem = nodes.sum { |n| n[:memory_mb] }
     avail_cpus = nodes.sum { |n| n[:available_cpus] }
     avail_mem = nodes.sum { |n| n[:available_memory_mb] }
+    load_series = cluster_load_series(nodes, total_cpus, total_mem)
     # Top users by current queued jobs (running + pending).
     top_users = jobs.group_by { |j| j[:user] }.map do |user, user_jobs|
       {
@@ -169,6 +170,7 @@ module ClusterSummaryHelper
       month_jobs: history[:month],
       top_users: top_users,
       current_jobs: current_jobs,
+      load_series: load_series,
       generated_at: Time.now
     }
   rescue StandardError => e
@@ -178,7 +180,7 @@ module ClusterSummaryHelper
       available_memory_mb: 0, cpu_used_percent: 0.0, memory_used_percent: 0.0,
       average_load: 0.0, users: 0, job_count: 0, running_jobs: 0, pending_jobs: 0,
       idle_nodes: 0, allocated_nodes: 0, historical_job_count: 0,
-      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [], current_jobs: [],
+      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [], current_jobs: [], load_series: [],
       generated_at: Time.now, error: e.message
     }
   end
@@ -209,6 +211,46 @@ module ClusterSummaryHelper
     'text-success'
   end
 
+
+  # Inline SVG line chart for the last-24h Slurm allocated load.
+  def cluster_load_chart_svg(series)
+    return ''.html_safe if series.empty?
+
+    width = 1000
+    height = 190
+    left = 62
+    right = 22
+    top = 20
+    bottom = 34
+    plot_w = width - left - right
+    plot_h = height - top - bottom
+    n = series.length
+    x = ->(i) { left + (n <= 1 ? 0 : plot_w * i.to_f / (n - 1)) }
+    y = ->(pct) { top + plot_h * (1.0 - [[pct.to_f, 0.0].max, 100.0].min / 100.0) }
+    cpu_points = series.each_with_index.map { |p, i| "#{x.call(i).round(1)},#{y.call(p[:cpu_pct]).round(1)}" }.join(' ')
+    mem_points = series.each_with_index.map { |p, i| "#{x.call(i).round(1)},#{y.call(p[:mem_pct]).round(1)}" }.join(' ')
+    grid = ''
+    [0, 25, 50, 75, 100].each do |pct|
+      yy = y.call(pct)
+      grid << %(<line x1="#{left}" y1="#{yy.round(1)}" x2="#{width - right}" y2="#{yy.round(1)}" stroke="#e5e7eb" stroke-width="1"/>)
+      grid << %(<text x="#{left - 8}" y="#{(yy + 4).round(1)}" text-anchor="end" fill="#6b7280" font-size="11">#{pct}%</text>)
+    end
+    labels = ''
+    series.each_with_index do |p, i|
+      next unless (i % 6).zero? || i == n - 1
+
+      xx = x.call(i)
+      labels << %(<text x="#{xx.round(1)}" y="#{height - 10}" text-anchor="middle" fill="#6b7280" font-size="10">#{ERB::Util.html_escape(p[:label])}</text>)
+    end
+    <<~SVG.html_safe
+      <svg viewBox="0 0 #{width} #{height}" width="100%" height="#{height}" role="img" aria-label="Slurm allocated CPU and memory over the last 24 hours">
+        #{grid}
+        <polyline points="#{cpu_points}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline points="#{mem_points}" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        #{labels}
+      </svg>
+    SVG
+  end
 
   def cluster_memory_text(memory_mb)
     return '0G' if memory_mb.to_i <= 0
@@ -276,6 +318,54 @@ module ClusterSummaryHelper
   end
 
   private
+
+  def cluster_load_series(nodes, total_cpus, total_mem)
+    Rails.cache.fetch('ood_cluster_load_series_v2', expires_in: 5.minutes) do
+      now = Time.now
+      start = now - 24 * 3600
+      node_names = nodes.map { |n| n[:name] }
+      jobs = []
+      out, status = Open3.capture2(
+        'sacct', '-a', '-X', '-S', start.strftime('%Y-%m-%dT%H:%M:%S'),
+        '-E', now.strftime('%Y-%m-%dT%H:%M:%S'), '-P', '-o', 'Start,End,AllocCPUS,ReqMem,NodeList'
+      )
+      if status.success?
+        out.each_line do |line|
+          start_s, end_s, cpus, req_mem, node_list = line.strip.split('|')
+          begin
+            job_start = Time.parse(start_s)
+            job_end = end_s.to_s =~ /Unknown/i ? now : Time.parse(end_s)
+          rescue ArgumentError, TypeError
+            next
+          end
+          job_nodes = expand_node_list(node_list)
+          next if (job_nodes & node_names).empty?
+
+          jobs << {
+            start: job_start,
+            end: job_end,
+            cpus: cpus.to_i,
+            memory_mb: slurm_memory_mb(req_mem)
+          }
+        end
+      end
+
+      (0..24).map do |i|
+        t = start + i * 3600
+        active = jobs.select { |j| j[:start] <= t && j[:end] >= t }
+        cpu_sum = active.sum { |j| j[:cpus] }
+        mem_sum = active.sum { |j| j[:memory_mb] }
+        cpu_pct = total_cpus.positive? ? [[cpu_sum.to_f / total_cpus * 100.0, 0.0].max, 100.0].min : 0.0
+        mem_pct = total_mem.positive? ? [[mem_sum.to_f / total_mem * 100.0, 0.0].max, 100.0].min : 0.0
+        {
+          time: t,
+          label: t.strftime('%H:%M'),
+          cpu_pct: cpu_pct.round(1),
+          mem_pct: mem_pct.round(1)
+        }
+      end
+    end
+  end
 
   def historical_stats
     Rails.cache.fetch('ood_cluster_history_stats_v2', expires_in: 5.minutes) do
