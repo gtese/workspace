@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max）｜UCloud AstraFlow（GPT-6.2 / Claude 5.5 / Gemini 4 等 10 个最新一代模型） |
+| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
@@ -26,16 +26,15 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
-| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` 组 6 个国内模型；`svip` 组 16 个（含 10 个海外） |
+| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` / `svip` 组 6 个国内模型（`svip` 保留兼容，当前与 `vip` 相同） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
 | 登录后跳转 | ✅ 已登录访问 `/` 自动 302 到 `/dashboard/overview`；未登录仍显示首页 |
 | 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
-| UCloud AstraFlow 渠道 | ✅ 渠道测试 1.86s；只保留最新一代 10 个模型（GPT-6.2/Claude 5.5/Fable 5.2/Gemini 4），网关内共 16 个模型 |
-| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、UCloud AstraFlow（10），16 个模型均已归属 |
-| 海外模型（Claude/ChatGPT/Gemini） | ✅ 经 UCloud AstraFlow 国内统一入口（`api.modelverse.cn`）可用，无需自建代理 |
+| 供应商管理 | ✅ 2 家：DeepSeek（2 模型）、阿里云百炼（4），6 个模型均已归属 |
+| 海外模型（Claude/ChatGPT/Gemini） | ❌ 已下线（2026-12-10 移除 UCloud 供应；直连出口仍不通） |
 | dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
@@ -86,7 +85,7 @@ systemctl restart tri-newapi       # 重启
 ## 后续计划（非阻塞）
 
 - 三期：Open WebUI 切换到网关（建 `openwebui-prod` 令牌 → 改连接 → 移除内置 Key）
-- 直连 OpenAI/Anthropic 仍不通，但已无需自建出口：海外模型统一走 AstraFlow
+- 海外模型已随 UCloud 供应移除下线；如后续需要，需重新评估供应商与出口方式
 
 > OIDC client `newapi` 由 Keycloak Admin REST 创建于 2026-12-03（未走 101 的 `configure.py`）。
 > 若后续有人执行 `deploy.sh provision`，该 client 不受影响；建议把它补进 `configure.py` 的 specs 以保持幂等。
