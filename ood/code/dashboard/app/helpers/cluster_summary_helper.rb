@@ -26,6 +26,24 @@ module ClusterSummaryHelper
     {}
   end
 
+  # Parse squeue %m values such as 100G / 300G / N/A into MB.
+  def slurm_memory_mb(value)
+    text = value.to_s.strip
+    return 0 if text.empty? || text =~ /\A(?:N\/A|0)\z/i
+
+    if text =~ /\A([\d.]+)\s*([KMGT])\z/i
+      amount = Regexp.last_match(1).to_f
+      case Regexp.last_match(2).upcase
+      when 'K' then (amount / 1024.0).round
+      when 'M' then amount.round
+      when 'G' then (amount * 1024).round
+      when 'T' then (amount * 1024 * 1024).round
+      end
+    else
+      text.to_i
+    end
+  end
+
   def cluster_summary
     return @cluster_summary if defined?(@cluster_summary) && @cluster_summary
 
@@ -72,17 +90,28 @@ module ClusterSummaryHelper
     end
     nodes = nodes.uniq { |n| n[:name] }
 
-    # Current queue state (all users).
+    # Current queue state (all users), including pending jobs.
     jobs = []
-    jout, jstatus = Open3.capture2('squeue', '-a', '-h', '-P', '-o', '%T|%u|%N')
+    jout, jstatus = Open3.capture2('squeue', '-a', '-h', '-P', '-o', '%i|%u|%T|%C|%m|%N|%j')
     if jstatus.success?
       jout.each_line do |line|
-        state, user, node_list = line.strip.split('|')
+        job_id, user, state, cpus, memory, node_list, name = line.strip.split('|', 7)
         next if user.blank?
 
-        jobs << { state: state.to_s, user: user.to_s, nodes: expand_node_list(node_list) }
+        jobs << {
+          job_id: job_id.to_s,
+          user: user.to_s,
+          state: state.to_s,
+          cpus: cpus.to_i,
+          memory_mb: slurm_memory_mb(memory),
+          nodes: expand_node_list(node_list),
+          name: name.to_s.strip
+        }
       end
     end
+    # squeue -a can duplicate a job when it spans multiple partitions; keep one row per JobID.
+    jobs = jobs.uniq { |j| j[:job_id] }
+    current_jobs = jobs.sort_by { |j| [j[:state] == 'PENDING' ? 0 : 1, j[:job_id].to_i] }
 
     # Current users/jobs per node (running jobs only).
     by_node = nodes.each_with_object({}) { |n, h| h[n[:name]] = n }
@@ -108,11 +137,15 @@ module ClusterSummaryHelper
     total_mem = nodes.sum { |n| n[:memory_mb] }
     avail_cpus = nodes.sum { |n| n[:available_cpus] }
     avail_mem = nodes.sum { |n| n[:available_memory_mb] }
-    running_by_user = jobs.select { |j| j[:state] == 'RUNNING' }.group_by { |j| j[:user] }.transform_values(&:size)
-
-    top_users = history[:user_counts].sort_by { |_u, c| -c }.first(3).map do |user, count|
-      { user: user, historical: count, running: running_by_user.fetch(user, 0) }
-    end
+    # Top users by current queued jobs (running + pending).
+    top_users = jobs.group_by { |j| j[:user] }.map do |user, user_jobs|
+      {
+        user: user,
+        jobs: user_jobs.size,
+        cpus: user_jobs.sum { |j| j[:cpus].to_i },
+        memory_mb: user_jobs.sum { |j| j[:memory_mb].to_i }
+      }
+    end.sort_by { |u| [-u[:jobs], -u[:cpus], u[:user]] }.first(5)
 
     @cluster_summary = {
       nodes: nodes,
@@ -135,6 +168,7 @@ module ClusterSummaryHelper
       week_jobs: history[:week],
       month_jobs: history[:month],
       top_users: top_users,
+      current_jobs: current_jobs,
       generated_at: Time.now
     }
   rescue StandardError => e
@@ -144,7 +178,7 @@ module ClusterSummaryHelper
       available_memory_mb: 0, cpu_used_percent: 0.0, memory_used_percent: 0.0,
       average_load: 0.0, users: 0, job_count: 0, running_jobs: 0, pending_jobs: 0,
       idle_nodes: 0, allocated_nodes: 0, historical_job_count: 0,
-      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [],
+      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [], current_jobs: [],
       generated_at: Time.now, error: e.message
     }
   end
