@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Read-only node load collector for the OOD dashboard.
+
+Runs on the Slurm controller, reads `scontrol show node -o`, and appends
+per-node load average samples to a JSONL history file. It never calls
+slurmctld control operations and never touches compute nodes.
+"""
+import datetime
+import fcntl
+import json
+import os
+import subprocess
+import tempfile
+
+PATH = '/var/www/ood/apps/sys/dashboard/tmp/ood-node-load/history.jsonl'
+LOCK = '/var/www/ood/apps/sys/dashboard/tmp/ood-node-load/.lock'
+KEEP_HOURS = 48
+now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+cutoff = now - datetime.timedelta(hours=KEEP_HOURS)
+
+os.makedirs(os.path.dirname(PATH), mode=0o755, exist_ok=True)
+with open(LOCK, 'w') as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    rows = []
+    if os.path.exists(PATH):
+        with open(PATH, 'r') as f:
+            for line in f:
+                try:
+                    row = json.loads(line)
+                    t = datetime.datetime.strptime(row['time'][:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=now.tzinfo)
+                    if t >= cutoff:
+                        rows.append(row)
+                except Exception:
+                    continue
+    out = subprocess.check_output(['scontrol', 'show', 'node', '-o'], universal_newlines=True, stderr=subprocess.DEVNULL)
+    for line in out.splitlines():
+        fields = {}
+        for token in line.split():
+            if '=' in token:
+                k, v = token.split('=', 1)
+                fields[k] = v
+        node = fields.get('NodeName')
+        if not node or node not in {r.get('node') for r in rows} | {f'172.16.50.{n}' for n in range(150, 156)}:
+            continue
+        try:
+            load = float(fields.get('CPULoad', '0'))
+        except ValueError:
+            load = 0.0
+        rows.append({
+            'time': now.isoformat(),
+            'node': node,
+            'load1': load,
+            'cpu_alloc': int(fields.get('CPUAlloc', 0)),
+            'cpu_total': int(fields.get('CPUTot', 0)),
+        })
+    # De-duplicate identical node/time samples (defensive).
+    seen = set()
+    cleaned = []
+    for row in sorted(rows, key=lambda x: (x['time'], x['node'])):
+        key = (row['node'], row['time'])
+        if key in seen:
+            continue
+        seen.add(key)
+        cleaned.append(row)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(PATH), prefix='.history-')
+    try:
+        with os.fdopen(fd, 'w') as f:
+            for row in cleaned:
+                f.write(json.dumps(row, separators=(',', ':')) + '\n')
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, PATH)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)

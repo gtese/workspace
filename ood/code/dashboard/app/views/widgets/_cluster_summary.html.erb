@@ -1,6 +1,6 @@
 <% summary = cluster_summary -%>
 <div class="row mb-3">
-  <div class="col-12 mb-2">
+  <div class="col-lg-6 mb-2">
     <div class="card h-100">
       <div class="card-header py-2 d-flex justify-content-between align-items-center">
         <span>Cluster Load</span>
@@ -18,6 +18,28 @@
             <span class="text-muted">Average Load <strong><%= format('%.2f', summary[:average_load]) %></strong></span>
           </div>
           <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable. Times are CST (UTC+8).</div>
+        <% end -%>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 mb-2">
+    <div class="card h-100">
+      <div class="card-header py-2 d-flex justify-content-between align-items-center">
+        <span>Node Load</span>
+        <span class="text-muted small">last 24h · load avg · CST</span>
+      </div>
+      <div class="card-body py-2">
+        <% node_series = summary[:node_load_series] || [] -%>
+        <% if node_series.empty? -%>
+          <div class="text-muted small py-3">No node load history available.</div>
+        <% else -%>
+          <%= raw node_load_chart_svg(node_series) %>
+          <div class="d-flex flex-wrap small mt-1">
+            <% node_series.each do |node_load| -%>
+              <span class="mr-3 mb-1"><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:<%= node_load[:color] %>;"></span><%= node_load[:short_name] %> <strong><%= format('%.2f', node_load[:current_load]) %></strong></span>
+            <% end -%>
+          </div>
+          <div class="text-muted small mt-1">Per-node load average from Slurm CPULoad/sar; times are CST (UTC+8).</div>
         <% end -%>
       </div>
     </div>

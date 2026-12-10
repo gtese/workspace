@@ -1,0 +1,10 @@
+[Unit]
+Description=Collect OOD node load history
+After=slurmctld.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/ood-node-load-collector
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

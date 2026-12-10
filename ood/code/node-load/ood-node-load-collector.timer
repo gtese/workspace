@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect OOD node load history every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Unit=ood-node-load-collector.service
+
+[Install]
+WantedBy=timers.target

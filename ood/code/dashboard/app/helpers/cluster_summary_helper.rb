@@ -2,6 +2,7 @@
 # Read-only Slurm CLI queries; no cluster state is changed.
 require 'open3'
 require 'time'
+require 'json'
 
 module ClusterSummaryHelper
   # Slurm allocation view: RealMemory/AllocMem, not Linux MemFree/MemAvailable.
@@ -138,6 +139,7 @@ module ClusterSummaryHelper
     avail_cpus = nodes.sum { |n| n[:available_cpus] }
     avail_mem = nodes.sum { |n| n[:available_memory_mb] }
     load_series = cluster_load_series(nodes, total_cpus, total_mem)
+    node_load_series = cluster_node_load_series(nodes)
     # Top users by current queued jobs (running + pending).
     top_users = jobs.group_by { |j| j[:user] }.map do |user, user_jobs|
       {
@@ -171,6 +173,7 @@ module ClusterSummaryHelper
       top_users: top_users,
       current_jobs: current_jobs,
       load_series: load_series,
+      node_load_series: node_load_series,
       generated_at: Time.now
     }
   rescue StandardError => e
@@ -180,7 +183,7 @@ module ClusterSummaryHelper
       available_memory_mb: 0, cpu_used_percent: 0.0, memory_used_percent: 0.0,
       average_load: 0.0, users: 0, job_count: 0, running_jobs: 0, pending_jobs: 0,
       idle_nodes: 0, allocated_nodes: 0, historical_job_count: 0,
-      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [], current_jobs: [], load_series: [],
+      today_jobs: 0, week_jobs: 0, month_jobs: 0, top_users: [], current_jobs: [], load_series: [], node_load_series: [],
       generated_at: Time.now, error: e.message
     }
   end
@@ -247,6 +250,62 @@ module ClusterSummaryHelper
         #{grid}
         <polyline points="#{cpu_points}" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
         <polyline points="#{mem_points}" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        #{labels}
+      </svg>
+    SVG
+  end
+
+  # Inline SVG chart for per-node load average (last 24h).
+  def node_load_chart_svg(series)
+    return ''.html_safe if series.empty?
+
+    width = 1000
+    height = 200
+    left = 58
+    right = 20
+    top = 18
+    bottom = 34
+    plot_w = width - left - right
+    plot_h = height - top - bottom
+    all_points = series.flat_map { |s| s[:points] }
+    return ''.html_safe if all_points.empty?
+
+    times = all_points.map { |p| p[:time] }
+    t_min = times.min
+    t_max = times.max
+    max_load = [all_points.map { |p| p[:load].to_f }.max || 0.0, 10.0].max
+    y_max = (max_load * 1.10 / 10.0).ceil * 10.0
+    x = ->(t) { t_max == t_min ? left + plot_w / 2.0 : left + plot_w * (t - t_min).to_f / (t_max - t_min).to_f }
+    y = ->(v) { top + plot_h * (1.0 - [[v.to_f, 0.0].max, y_max].min / y_max) }
+    grid = ''
+    [0, 25, 50, 75, 100].each do |pct|
+      val = y_max * pct / 100.0
+      yy = y.call(val)
+      grid << %(<line x1="#{left}" y1="#{yy.round(1)}" x2="#{width - right}" y2="#{yy.round(1)}" stroke="#e5e7eb" stroke-width="1"/>)
+      grid << %(<text x="#{left - 8}" y="#{(yy + 4).round(1)}" text-anchor="end" fill="#6b7280" font-size="11">#{val.round(0).to_i}</text>)
+    end
+    labels = ''
+    (0..4).each do |i|
+      t = t_min + (t_max - t_min) * i / 4.0
+      xx = x.call(t)
+      label = t.getlocal('+08:00').strftime('%H:%M')
+      labels << %(<text x="#{xx.round(1)}" y="#{height - 10}" text-anchor="middle" fill="#6b7280" font-size="10">#{label}</text>)
+    end
+    lines = ''
+    series.each do |s|
+      pts = s[:points]
+      if pts.length >= 2
+        path = pts.map { |p| "#{x.call(p[:time]).round(1)},#{y.call(p[:load]).round(1)}" }.join(' ')
+        lines << %(<polyline points="#{path}" fill="none" stroke="#{s[:color]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>)
+      elsif pts.length == 1
+        p = pts.first
+        lines << %(<circle cx="#{x.call(p[:time]).round(1)}" cy="#{y.call(p[:load]).round(1)}" r="3" fill="#{s[:color]}"/>)
+      end
+    end
+    <<~SVG.html_safe
+      <svg viewBox="0 0 #{width} #{height}" width="100%" height="#{height}" role="img" aria-label="Per-node load average over the last 24 hours">
+        #{grid}
+        #{lines}
         #{labels}
       </svg>
     SVG
@@ -365,6 +424,45 @@ module ClusterSummaryHelper
         }
       end
     end
+  end
+
+  def cluster_node_load_series(nodes)
+    path = '/var/www/ood/apps/sys/dashboard/tmp/ood-node-load/history.jsonl'
+    return [] unless File.readable?(path)
+
+    now = Time.now
+    cutoff = now - 24 * 3600
+    buckets = Hash.new { |h, k| h[k] = Hash.new { |hh, kk| hh[kk] = [] } }
+    File.foreach(path) do |line|
+      row = JSON.parse(line) rescue next
+      begin
+        t = Time.parse(row['time'])
+      rescue ArgumentError, TypeError
+        next
+      end
+      next if t < cutoff || t > now + 300
+      node = row['node'].to_s
+      load = row['load1'].to_f
+      bucket = (t.to_i / 1800) * 1800
+      buckets[node][bucket] << load
+    end
+    colors = %w[#2563eb #f59e0b #10b981 #8b5cf6 #ef4444 #14b8a6]
+    nodes.each_with_index.map do |node, idx|
+      points = buckets[node[:name]].sort.map do |ts, values|
+        t = Time.at(ts).getlocal('+08:00')
+        { time: t, label: t.strftime('%H:%M'), load: (values.sum / values.size).round(2) }
+      end
+      {
+        name: node[:name],
+        short_name: node[:name].sub('172.16.50.', ''),
+        current_load: node[:load].to_f,
+        color: colors[idx % colors.length],
+        points: points
+      }
+    end
+  rescue StandardError => e
+    Rails.logger.warn("cluster_node_load_series failed: #{e.class}: #{e.message}")
+    []
   end
 
   def historical_stats
