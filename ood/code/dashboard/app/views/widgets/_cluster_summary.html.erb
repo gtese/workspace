@@ -4,7 +4,7 @@
     <div class="card h-100">
       <div class="card-header py-2 d-flex justify-content-between align-items-center">
         <span>Cluster Load</span>
-        <span class="text-muted small">last 24h · Slurm allocated</span>
+        <span class="text-muted small">last 24h · Slurm allocated · CST</span>
       </div>
       <div class="card-body py-2">
         <% load_series = summary[:load_series] || [] -%>
@@ -17,7 +17,7 @@
             <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#f59e0b;"></span>Memory allocated <strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></span>
             <span class="text-muted">Average Load <strong><%= format('%.2f', summary[:average_load]) %></strong></span>
           </div>
-          <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable.</div>
+          <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable. Times are CST (UTC+8).</div>
         <% end -%>
       </div>
     </div>

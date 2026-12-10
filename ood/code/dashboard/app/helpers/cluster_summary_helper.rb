@@ -320,7 +320,7 @@ module ClusterSummaryHelper
   private
 
   def cluster_load_series(nodes, total_cpus, total_mem)
-    Rails.cache.fetch('ood_cluster_load_series_v2', expires_in: 5.minutes) do
+    Rails.cache.fetch('ood_cluster_load_series_v3', expires_in: 5.minutes) do
       now = Time.now
       start = now - 24 * 3600
       node_names = nodes.map { |n| n[:name] }
@@ -359,7 +359,7 @@ module ClusterSummaryHelper
         mem_pct = total_mem.positive? ? [[mem_sum.to_f / total_mem * 100.0, 0.0].max, 100.0].min : 0.0
         {
           time: t,
-          label: t.strftime('%H:%M'),
+          label: t.getlocal('+08:00').strftime('%H:%M'),
           cpu_pct: cpu_pct.round(1),
           mem_pct: mem_pct.round(1)
         }
