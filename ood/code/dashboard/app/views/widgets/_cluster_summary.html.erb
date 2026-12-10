@@ -83,7 +83,7 @@
 </div>
 
 <div class="row mb-3">
-  <div class="col-md-6 mb-2">
+  <div class="col-lg-4 mb-2">
     <div class="card h-100">
       <div class="card-header py-2">Top Users (by current jobs)</div>
       <div class="table-responsive">
@@ -114,7 +114,7 @@
       </div>
     </div>
   </div>
-  <div class="col-md-6 mb-2">
+  <div class="col-lg-8 mb-2">
     <div class="card h-100">
       <div class="card-header py-2">Current Jobs (including pending)</div>
       <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
@@ -124,19 +124,21 @@
               <th>Job</th>
               <th>State</th>
               <th>User</th>
+              <th>Node</th>
               <th class="text-right">CPUs</th>
               <th class="text-right">Memory</th>
             </tr>
           </thead>
           <tbody>
             <% if summary[:current_jobs].empty? -%>
-              <tr><td colspan="5" class="text-muted">No current jobs.</td></tr>
+              <tr><td colspan="6" class="text-muted">No current jobs.</td></tr>
             <% else -%>
               <% summary[:current_jobs].each do |job| -%>
                 <tr>
-                  <td title="<%= job[:name] %>"><code>#<%= job[:job_id] %></code> <%= truncate(job[:name], length: 46) %></td>
+                  <td title="<%= job[:name] %>"><code>#<%= job[:job_id] %></code> <%= truncate(job[:name], length: 64) %></td>
                   <td><span class="badge <%= job[:state] == 'PENDING' ? 'badge-warning' : 'badge-success' %>"><%= job[:state] %></span></td>
                   <td><%= job[:user] %></td>
+                  <td title="<%= job[:nodes].join(', ') %>"><%= job[:nodes].any? ? job[:nodes].join(', ') : '-' %></td>
                   <td class="text-right"><%= number_with_delimiter(job[:cpus]) %></td>
                   <td class="text-right"><%= cluster_memory_text(job[:memory_mb]) %></td>
                 </tr>
