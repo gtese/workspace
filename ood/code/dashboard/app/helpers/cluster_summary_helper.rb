@@ -217,7 +217,7 @@ module ClusterSummaryHelper
     return ''.html_safe if series.empty?
 
     width = 1000
-    height = 190
+    height = 250
     left = 62
     right = 22
     top = 20

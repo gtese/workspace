@@ -1,6 +1,31 @@
 <% summary = cluster_summary -%>
 <div class="row mb-3">
-  <div class="col-lg-8 mb-2">
+  <div class="col-12 mb-2">
+    <div class="card h-100">
+      <div class="card-header py-2 d-flex justify-content-between align-items-center">
+        <span>Cluster Load</span>
+        <span class="text-muted small">last 24h · Slurm allocated</span>
+      </div>
+      <div class="card-body py-2">
+        <% load_series = summary[:load_series] || [] -%>
+        <% if load_series.empty? -%>
+          <div class="text-muted small py-3">No load history available.</div>
+        <% else -%>
+          <%= raw cluster_load_chart_svg(load_series) %>
+          <div class="d-flex flex-wrap justify-content-between small mt-1">
+            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#2563eb;"></span>CPU allocated <strong><%= format('%.1f', summary[:cpu_used_percent]) %>%</strong></span>
+            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#f59e0b;"></span>Memory allocated <strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></span>
+            <span class="text-muted">Average Load <strong><%= format('%.2f', summary[:average_load]) %></strong></span>
+          </div>
+          <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable.</div>
+        <% end -%>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-3">
+  <div class="col-12 mb-2">
 <div class="card h-100">
   <div class="card-header d-flex justify-content-between align-items-center py-2">
     <span>Cluster Nodes</span>
@@ -54,28 +79,6 @@
     <span class="text-muted small">Memory columns use Slurm allocation (RealMemory/AllocMem), not Linux MemAvailable; page cache/local non-Slurm processes are not counted. State colors: green = idle/available; blue = mix/partially allocated; red = alloc/down/drain/unavailable; yellow = restricted partition.</span>
   </div>
 </div>
-  </div>
-  <div class="col-lg-4 mb-2">
-    <div class="card h-100">
-      <div class="card-header py-2 d-flex justify-content-between align-items-center">
-        <span>Cluster Load</span>
-        <span class="text-muted small">last 24h · Slurm allocated</span>
-      </div>
-      <div class="card-body py-2">
-        <% load_series = summary[:load_series] || [] -%>
-        <% if load_series.empty? -%>
-          <div class="text-muted small py-3">No load history available.</div>
-        <% else -%>
-          <%= raw cluster_load_chart_svg(load_series) %>
-          <div class="d-flex flex-wrap justify-content-between small mt-1">
-            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#2563eb;"></span>CPU allocated <strong><%= format('%.1f', summary[:cpu_used_percent]) %>%</strong></span>
-            <span><span class="d-inline-block rounded-circle mr-1" style="width:9px;height:9px;background:#f59e0b;"></span>Memory allocated <strong><%= format('%.1f', summary[:memory_used_percent]) %>%</strong></span>
-            <span class="text-muted">Average Load <strong><%= format('%.2f', summary[:average_load]) %></strong></span>
-          </div>
-          <div class="text-muted small mt-1">Curve is based on Slurm allocation, not node actual CPU load or MemAvailable.</div>
-        <% end -%>
-      </div>
-    </div>
   </div>
 </div>
 
