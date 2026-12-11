@@ -26,9 +26,28 @@
     if (btn) btn.style.display = 'none';
   }
 
+
+  /* 仪表盘：隐藏“剩余额度”标签与其数值（内部不限额，显示出来只是噪音）
+   * 只作用于 /dashboard*，避免影响管理员编辑用户/令牌表单里的额度字段。 */
+  var quotaLabel = /^(剩余额度|Credit remaining|Remaining Quota)(\s*[(（].*)?$/;
+
+  function hideRemainingQuota() {
+    if (path.indexOf('/dashboard') !== 0) return;
+    document.querySelectorAll('span').forEach(function (s) {
+      if (!quotaLabel.test((s.textContent || '').trim())) return;
+      var row = s.closest('div');
+      if (row) row.style.display = 'none';
+      var next = row && row.nextElementSibling;
+      if (next && String(next.className || '').indexOf('font-mono') !== -1) {
+        next.style.display = 'none';
+      }
+    });
+  }
+
   function run() {
     hideSignup();
     hidePasswordForm();
+    hideRemainingQuota();
   }
 
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
