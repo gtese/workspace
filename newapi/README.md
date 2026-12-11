@@ -16,6 +16,7 @@
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
+| 门户入口 | 已加入 `portal.tri.local`「AI 助手」分类，卡片名「AI 网关（API Key 管理）」 |
 
 ## 当前状态（2026-12-03）
 
@@ -28,7 +29,7 @@
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
 | 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` / `svip` 组 6 个国内模型（`svip` 保留兼容，当前与 `vip` 相同） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
-| 登录后跳转 | ✅ 已登录访问 `/` 自动 302 到 `/dashboard/overview`；未登录仍显示首页 |
+| 首页跳转 | ✅ `/` 不再展示营销页：未登录 302 → `/sign-in`，已登录 302 → `/dashboard/overview` |
 | 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
