@@ -44,10 +44,33 @@
     });
   }
 
+
+  /* 令牌创建：内部不限额，隐藏用户看不懂也用不上的选项
+   * 额度（默认无限）、有效期（默认不过期）、高级设置（模型限制/IP/分组，默认跟随用户分组）
+   * 只作用于 /keys 页面的创建/编辑抽屉，表单默认值本身就是正确值。 */
+  function hideTokenExtras() {
+    if (path.indexOf('/keys') !== 0) return;
+    var form = document.getElementById('api-key-form');
+    if (!form) return;
+    form.querySelectorAll('section').forEach(function (sec) {
+      var h = sec.querySelector('h3');
+      var title = h ? (h.textContent || '').trim() : '';
+      if (/^(额度设置|Quota Settings|高级设置|Advanced Settings)$/.test(title)) {
+        sec.style.display = 'none';
+      }
+    });
+    form.querySelectorAll('[data-slot="form-item"]').forEach(function (item) {
+      var label = item.querySelector('[data-slot="form-label"]') || item.querySelector('label');
+      var text = label ? (label.textContent || '').trim() : '';
+      if (/^(有效期|过期时间|Expiration Time)/.test(text)) item.style.display = 'none';
+    });
+  }
+
   function run() {
     hideSignup();
     hidePasswordForm();
     hideRemainingQuota();
+    hideTokenExtras();
   }
 
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true });
