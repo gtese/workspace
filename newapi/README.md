@@ -28,15 +28,15 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
-| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` 组 6 个国内模型；`svip` 组 6 个国内 + 12 个 Codex 模型 |
+| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` / `svip` 组 6 个国内 + 12 个 Codex 模型（共 18） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
 | 首页跳转 | ✅ `/` 不再展示营销页：未登录 302 → `/sign-in`，已登录 302 → `/dashboard/overview` |
 | 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
 | 内部不限额 | ✅ `QuotaForNewUser` 与现有用户额度=9×10¹²（≈$1800 万），用量照常记账 |
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
-| 供应商管理 | ✅ 2 家：DeepSeek（2 模型）、阿里云百炼（4），6 个模型均已归属 |
-| Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，仅 `svip` |
+| 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、ChatGPT（12 个 Codex 模型），共 18 个模型 |
+| Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，`vip` / `svip` 可用 |
 | 海外模型（Claude/ChatGPT/Gemini） | ❌ 已下线（2026-12-10 移除 UCloud 供应；直连出口仍不通） |
 | dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
 | Open WebUI 切换网关 | ⏳ 三期 |
