@@ -17,6 +17,7 @@
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
 | 门户入口 | 已加入 `portal.tri.local`「AI 助手」分类，卡片名「AI 网关（API Key 管理）」 |
+| 客户端证书 | 三端脚本 `deploy/scripts/install-ca-{macos,linux,windows}*`；CA 下载 `https://api.tri.local/tri-ca.crt` |
 
 ## 当前状态（2026-12-03）
 
