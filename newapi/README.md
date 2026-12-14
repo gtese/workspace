@@ -36,7 +36,7 @@
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
 | 供应商管理 | ✅ 3 家：DeepSeek（2 模型）、阿里云百炼（4）、ChatGPT（12 个 Codex 模型），共 18 个模型 |
-| Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，`vip` / `svip` 可用 |
+| Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，`vip` / `svip` 可用，已开启请求体透传 |
 | 海外模型（Claude/ChatGPT/Gemini） | ❌ 已下线（2026-12-10 移除 UCloud 供应；直连出口仍不通） |
 | dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
 | Open WebUI 切换网关 | ⏳ 三期 |
