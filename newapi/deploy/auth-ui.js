@@ -48,10 +48,19 @@
   /* 令牌创建：内部不限额，隐藏用户看不懂也用不上的选项
    * 额度（默认无限）、有效期（默认不过期）、高级设置（模型限制/IP/分组，默认跟随用户分组）
    * 只作用于 /keys 页面的创建/编辑抽屉，表单默认值本身就是正确值。 */
+
+  /* 编辑已存在的令牌时开放全部选项（模型限制/有效期/额度等）；
+   * 创建时仍保持精简，用户只填名称即可。编辑/创建靠抽屉标题区分。 */
+  function isTokenEditMode() {
+    var text = document.body ? (document.body.textContent || '') : '';
+    return /更新\s*API\s*密钥|Update\s+API\s+Key/i.test(text);
+  }
+
   function hideTokenExtras() {
     if (path.indexOf('/keys') !== 0) return;
     var form = document.getElementById('api-key-form');
     if (!form) return;
+    if (isTokenEditMode()) return;
     form.querySelectorAll('section').forEach(function (sec) {
       var h = sec.querySelector('h3');
       var title = h ? (h.textContent || '').trim() : '';
