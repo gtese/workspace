@@ -15,6 +15,10 @@ services:
     environment:
       FM_DATA_DIR: /app/data
       HOME: /app
+      # 不继承宿主机的 HTTP(S)_PROXY：避免容器内出站/反代请求被代理拦截
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: "*"
     volumes:
       - ./data:/app/data:Z
       # :z（共享标签）而不是 :Z：:Z 会把 ~/.mm 标成只有"上一次创建的那个容器"
@@ -49,6 +53,9 @@ services:
     environment:
       HOME: /app
       FM_DATA_DIR: /app/data
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: "*"
     volumes:
       # :z（共享标签）而不是 :Z：:Z 会把 ~/.mm 标成只有"上一次创建的那个容器"
       # 能读的 MCS 类别，容器重建后新容器会被 SELinux 拒绝读取，凭据全变空。
@@ -70,6 +77,9 @@ services:
     environment:
       DOMAIN: ${DOMAIN}
       PORT: ${PORT:-5266}
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: "*"
     ports:
       - "${PORT:-5266}:${PORT:-5266}"
     volumes:
