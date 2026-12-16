@@ -140,3 +140,123 @@ def test_cleanup_stale_sessions_removes_empty_only() -> None:
         assert db.get(Recording, seg_id) is not None
     finally:
         db.close()
+
+
+def test_restore_drill_checks_db_audio_and_docs(tmp_path: Path) -> None:
+    from app.db import SessionLocal
+    from app.maintenance import backup, verify_backup
+    from app.models import Document
+    from app.storage import recording_dir
+
+    db = SessionLocal()
+    try:
+        rec = Recording(owner_open_id="u_drill", title="恢复演练", scene="meeting", status="done")
+        db.add(rec)
+        db.commit()
+        db.refresh(rec)
+        audio = recording_dir(rec.id) / "seg_000.wav"
+        audio.parent.mkdir(parents=True, exist_ok=True)
+        audio.write_bytes(b"RIFF....WAVE")
+        db.add(Segment(recording_id=rec.id, idx=0, path=str(audio), size=12))
+        db.add(Document(recording_id=rec.id, doc_id="doc_x", url="https://example.com/x"))
+        db.commit()
+        rid = rec.id
+    finally:
+        db.close()
+
+    archive = backup(tmp_path / "bak", keep=2)
+    report = verify_backup(archive)
+    assert report["ok"] is True, report
+    assert report["db_integrity"] == "ok"
+    assert report["recordings"] >= 1
+    assert report["segments"] >= 1
+    assert report["documents"] >= 1
+    assert not report["missing_audio"]
+    assert not report["orphan_docs"]
+
+    # 损坏的备份必须判失败
+    bad = tmp_path / "bad.tar.gz"
+    bad.write_bytes(b"not a tar")
+    assert verify_backup(bad)["ok"] is False
+
+    db = SessionLocal()
+    try:
+        db.delete(db.get(Recording, rid))
+        db.commit()
+    finally:
+        db.close()
+
+
+def test_verify_backup_detects_missing_audio(tmp_path: Path) -> None:
+    import sqlite3
+    import tarfile
+
+    from app.maintenance import verify_backup
+
+    root = tmp_path / "src"
+    root.mkdir()
+    conn = sqlite3.connect(root / "app.db")
+    try:
+        conn.executescript(
+            """
+            CREATE TABLE recordings (id TEXT PRIMARY KEY);
+            CREATE TABLE segments (recording_id TEXT, path TEXT);
+            CREATE TABLE documents (recording_id TEXT, doc_id TEXT);
+            CREATE TABLE drive_folders (open_id TEXT);
+            INSERT INTO recordings VALUES ('rec_1');
+            INSERT INTO segments VALUES ('rec_1', '/app/data/recordings/rec_1/seg_000.wav');
+            INSERT INTO documents VALUES ('rec_1', 'doc_1');
+            """
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    archive = tmp_path / "fm-backup-bad.tar.gz"
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(root / "app.db", arcname="app.db")
+    report = verify_backup(archive)
+    assert report["ok"] is False
+    assert report["missing_audio"] == ["rec_1/seg_000.wav"]
+
+
+def test_scheduled_backup_writes_state_and_interval(monkeypatch, tmp_path: Path) -> None:
+    from app import maintenance
+    from app.config import get_settings
+
+    settings = get_settings().model_copy(
+        update={
+            "backup_dir": str(tmp_path / "bak"),
+            "backup_enabled": True,
+            "backup_keep": 1,
+            "backup_interval_seconds": 3600,
+        }
+    )
+    monkeypatch.setattr(maintenance, "get_settings", lambda: settings)
+    archive = maintenance.scheduled_backup()
+    assert archive.exists()
+    state = maintenance.backup_state(settings)
+    assert state["ok"] is True
+    assert state["archive"] == archive.name
+    assert maintenance.maybe_scheduled_backup() is False  # 未到间隔
+    # 把状态改成 2 小时前，应该再次触发
+    from datetime import UTC, datetime, timedelta
+
+    maintenance._write_backup_state(
+        tmp_path / "bak",
+        {"ok": True, "at": (datetime.now(UTC) - timedelta(hours=2)).isoformat()},
+    )
+    assert maintenance.maybe_scheduled_backup() is True
+
+
+def test_monitoring_exposes_business_metrics() -> None:
+    from app.monitoring import snapshot
+
+    s = snapshot()
+    for key in (
+        "stuck_jobs", "failed_rate_24h", "dead_letter_24h", "retry_rate_24h",
+        "folder_miss_24h", "doc_conflict_24h", "creds_ok", "backup_age_hours",
+        "asr_p50_seconds", "asr_p95_seconds", "summary_p50_seconds",
+        "summary_p95_seconds", "completion_rate_30d", "version",
+    ):
+        assert key in s, key
+    assert "feishu_app_secret" not in s and "aliyun_api_key" not in s

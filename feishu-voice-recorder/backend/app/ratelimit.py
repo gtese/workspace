@@ -19,6 +19,8 @@ LIMITS: dict[str, tuple[int, int]] = {
     "delete": (30, 5),
     "share": (30, 5),
     "rename": (60, 10),
+    "summary": (30, 5),
+    "glossary": (30, 5),
 }
 
 _lock = Lock()

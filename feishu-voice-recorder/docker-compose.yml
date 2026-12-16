@@ -9,6 +9,7 @@ services:
       args:
         APT_MIRROR: ${APT_MIRROR:-mirrors.aliyun.com}
         PIP_INDEX_URL: ${PIP_INDEX_URL:-https://mirrors.aliyun.com/pypi/simple}
+        BUILD_SHA: ${BUILD_SHA:-unknown}
     image: trace-voice:${IMAGE_TAG:-latest}
     env_file: .env
     environment:

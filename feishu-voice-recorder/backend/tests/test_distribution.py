@@ -70,7 +70,8 @@ def test_website_callback_signed(monkeypatch, tmp_path: Path) -> None:
     assert payload["event"] == "minutes.ready"
     assert payload["recording"]["id"] == rid
     assert payload["summary"]["summary"]
-    assert "/s/" in payload["detail_url"] and "sig=" in payload["detail_url"]
+    # 卡片/邮件/回调里的详情链接是站内登录页，不再默认给 30 天匿名签名链接
+    assert "/d/" in payload["detail_url"] and "sig=" not in payload["detail_url"]
 
     db = SessionLocal()
     try:

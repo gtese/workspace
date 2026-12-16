@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+APP_VERSION = "1.1.0"
 
 
 class Settings(BaseSettings):
@@ -19,7 +20,7 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-change-me"
     public_base_url: str = "http://127.0.0.1:8000"
     media_url_ttl_seconds: int = 3600
-    share_ttl_days: int = 30
+    share_ttl_days: int = 7
     sync_pipeline: bool = False
     worker_enabled: bool = True
     worker_count: int = 2
@@ -27,8 +28,35 @@ class Settings(BaseSettings):
     watchdog_seconds: int = 300
     ops_token: str = ""
     alert_open_ids: str = ""
+    admin_open_ids: str = ""
     retention_days: int = 30
     retention_check_seconds: int = 6 * 3600
+    build_sha: str = ""
+
+    # 会话
+    session_ttl_seconds: int = 7 * 24 * 3600
+
+    # 任务可靠性与租约
+    worker_lease_seconds: int = 30 * 60
+    worker_max_attempts: int = 3
+    retry_backoff_seconds: int = 30
+    heartbeat_stale_seconds: int = 10 * 60
+
+    # 备份与恢复
+    backup_enabled: bool = True
+    backup_interval_seconds: int = 24 * 3600
+    backup_keep: int = 7
+    backup_dir: str = ""
+    backup_max_age_hours: int = 36
+
+    # 分享治理
+    share_default_mode: str = "org"  # org | external
+    share_max_ttl_days: int = 30
+    share_external_allowed: bool = True
+
+    # 成本与配额（0 表示不限制；不使用配置价臆算真实账单）
+    monthly_minutes_per_user: float = 0.0
+    monthly_budget_yuan: float = 0.0
 
     # ASR
     asr_provider: str = "mock"  # mock | tencent
@@ -55,6 +83,8 @@ class Settings(BaseSettings):
     # 飞书
     feishu_mode: str = "mock"  # mock | real
     feishu_doc_enabled: bool = True  # 纪要同步为飞书云文档
+    feishu_doc_owner_mode: str = "personal"  # personal | org（org 需配置 feishu_org_folder_token）
+    feishu_org_folder_token: str = ""
     feishu_app_id: str = ""
     feishu_app_secret: str = ""
 

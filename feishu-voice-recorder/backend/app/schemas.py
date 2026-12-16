@@ -3,6 +3,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field
 
 Scene = Literal["meeting", "client", "memo"]
+SummarySection = Literal["summary", "key_points", "decisions", "todos", "risks"]
 
 
 class RecordingCreate(BaseModel):
@@ -20,12 +21,24 @@ class RecordingOut(BaseModel):
     segment_count: int = 0
     next_segment_index: int = 0
     error: str = ""
+    attempt_count: int = 0
+    max_attempts: int = 3
+    next_retry_at: str | None = None
+    cancel_requested: bool = False
+    updated_at: str | None = None
+    sensitivity: str = "normal"
+    share_mode: str = "private"
+    summary_version: int = 0
+    summary_edited: bool = False
     # 详情接口才带出
     transcript: list[dict[str, Any]] | None = None
     summary: dict[str, Any] | None = None
     audio_url: str | None = None
     doc_url: str | None = None
     feishu_status: str | None = None
+    doc_conflict: bool = False
+    segment_indexes: list[int] = Field(default_factory=list)
+    gaps: list[int] = Field(default_factory=list)
 
 
 class SegmentOut(BaseModel):
@@ -38,14 +51,12 @@ class FinishOut(BaseModel):
     id: str
     status: str
     segment_count: int
+    gaps: list[int] = Field(default_factory=list)
 
 
 class HealthOut(BaseModel):
     status: str = "ok"
-    asr_provider: str
-    llm_provider: str
-    feishu_mode: str
-    version: str = "1.0.0"
+    version: str = "1.1.0"
     db_ok: bool = True
 
 
@@ -73,5 +84,33 @@ class FeishuLoginIn(BaseModel):
 class FeishuLoginOut(BaseModel):
     open_id: str
     name: str = ""
-    token: str
     mock: bool = False
+
+
+class SummaryEditIn(BaseModel):
+    summary: dict[str, Any] = Field(default_factory=dict)
+
+
+class SummaryRegenerateIn(BaseModel):
+    section: SummarySection
+    instruction: str = Field(default="", max_length=500)
+
+
+class GlossaryIn(BaseModel):
+    term: str = Field(min_length=1, max_length=100)
+    note: str = Field(default="", max_length=200)
+
+
+ShareMode = Literal["org", "external"]
+Sensitivity = Literal["normal", "sensitive", "confidential"]
+
+
+class ShareCreateIn(BaseModel):
+    mode: ShareMode = "org"
+    days: int = Field(default=7)
+    allow_download: bool = True
+    allow_copy: bool = True
+
+
+class PolicyIn(BaseModel):
+    sensitivity: Sensitivity = "normal"

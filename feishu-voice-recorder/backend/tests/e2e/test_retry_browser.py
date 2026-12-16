@@ -40,7 +40,7 @@ def main() -> int:
         page.goto(BASE, wait_until="domcontentloaded")
         page.fill("#title", "弱网重试")
         page.click("#btnStart")
-        page.wait_for_timeout(3000)
+        page.wait_for_timeout(4200)  # 超过 3 秒，避免触发"录音不到 3 秒"确认框
         level = page.eval_on_selector("#levelBar", "el => el.style.width")
         page.click("#btnStop")
         page.wait_for_selector("#retryBox", state="visible", timeout=45000)
@@ -58,7 +58,7 @@ def main() -> int:
         rec = recs[0] if recs else None
         print("server:", rec and (rec["status"], rec["segment_count"]))
 
-    ok = rec is not None and rec["status"] == "done" and rec["segment_count"] == 1 and "查看完整纪要" in text
+    ok = rec is not None and rec["status"] == "done" and rec["segment_count"] == 1 and "打开纪要页" in text
     print("RETRY E2E:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

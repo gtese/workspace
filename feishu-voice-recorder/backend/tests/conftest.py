@@ -10,6 +10,7 @@ os.environ["FM_FEISHU_MODE"] = "mock"
 os.environ["FM_SYNC_PIPELINE"] = "true"
 os.environ["FM_WORKER_ENABLED"] = "false"
 os.environ["FM_SECRET_KEY"] = "test-secret"
+os.environ["FM_BACKUP_ENABLED"] = "false"
 
 import pytest  # noqa: E402
 

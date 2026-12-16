@@ -24,7 +24,7 @@ def feishu() -> bool:
     try:
         r = httpx.post(
             FEISHU,
-            json={"app_id": "cli_dummy0000000000", "app_secret": "dummy"},
+            json={"app_id": "cli_dummy", "app_secret": "dummy"},
             timeout=15,
         )
         data = r.json()

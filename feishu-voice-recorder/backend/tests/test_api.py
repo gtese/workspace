@@ -90,7 +90,9 @@ def test_finish_requires_segments(client: TestClient) -> None:
 def test_health(client: TestClient) -> None:
     r = client.get("/health")
     assert r.status_code == 200
-    assert r.json()["asr_provider"] == "mock"
+    body = r.json()
+    assert body["status"] == "ok" and body["db_ok"] is True
+    assert "asr_provider" not in body and "feishu_mode" not in body
 
 
 def test_next_segment_index(client: TestClient, tmp_path: Path) -> None:
@@ -171,7 +173,10 @@ def test_delete_recording(client: TestClient, tmp_path: Path) -> None:
     rec_dir = data_dir() / "recordings" / rid
     assert rec_dir.exists()
     r = client.delete(f"/api/v1/recordings/{rid}", headers=HEADERS)
-    assert r.status_code == 204, r.text
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["deleted"] is True
+    assert "downstream" in body
     assert client.get(f"/api/v1/recordings/{rid}", headers=HEADERS).status_code == 404
     assert not rec_dir.exists()
 
@@ -218,3 +223,40 @@ def test_folder_sync_without_token() -> None:
     from app.feishu.folder_sync import sync_folder_from_user
 
     assert sync_folder_from_user("ou_no_token") is None
+
+
+def test_gaps_reported_in_finish_and_detail(client: TestClient, tmp_path: Path) -> None:
+    rid = client.post(
+        "/api/v1/recordings", json={"title": "缺口", "scene": "meeting"}, headers=HEADERS
+    ).json()["id"]
+    _upload(client, rid, 0, make_wav(tmp_path / "g0.wav", 1.0))
+    _upload(client, rid, 2, make_wav(tmp_path / "g2.wav", 1.0))
+    r = client.post(f"/api/v1/recordings/{rid}/finish", headers=HEADERS)
+    assert r.status_code == 200, r.text
+    assert r.json()["gaps"] == [1]
+    body = client.get(f"/api/v1/recordings/{rid}", headers=HEADERS).json()
+    assert body["segment_indexes"] == [0, 2]
+    assert body["gaps"] == [1]
+
+
+def test_non_wav_upload_fallback_available(client: TestClient, tmp_path: Path) -> None:
+    """确认后端录音上传兜底仍可用（非 WAV 经 ffmpeg 转 16k 单声道 WAV）。"""
+    import pytest
+    from app import audio
+
+    if not audio.ffmpeg_path():
+        pytest.skip("环境无 ffmpeg，非 WAV 兜底需在部署环境验证")
+    wav = make_wav(tmp_path / "src.wav", 1.0)
+    m4a = tmp_path / "src.m4a"
+    audio.convert_to_m4a(wav, m4a)
+    rid = client.post(
+        "/api/v1/recordings", json={"title": "兜底", "scene": "memo"}, headers=HEADERS
+    ).json()["id"]
+    with m4a.open("rb") as fh:
+        r = client.post(
+            f"/api/v1/recordings/{rid}/segments?idx=0",
+            files={"file": ("src.m4a", fh, "audio/mp4")},
+            headers=HEADERS,
+        )
+    assert r.status_code == 200, r.text
+    assert r.json()["segment_count"] == 1

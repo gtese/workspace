@@ -1,4 +1,5 @@
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -8,7 +9,7 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.main import app  # noqa: E402
-from app.security import share_signature, share_url, verify_share  # noqa: E402
+from app.security import share_signature, share_url, share_url_until, verify_share  # noqa: E402
 
 from tests.test_audio import make_wav  # noqa: E402
 
@@ -34,6 +35,13 @@ def _done_recording(client: TestClient, tmp_path: Path) -> str:
     return rid
 
 
+def _external_link(client: TestClient, rid: str, **kwargs) -> dict:
+    body = {"mode": "external", "days": 7, **kwargs}
+    r = client.post(f"/api/v1/recordings/{rid}/share", json=body, headers=HEADERS)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
 def test_share_url_roundtrip() -> None:
     url = share_url("rec_abc")
     q = parse_qs(urlparse(url).query)
@@ -47,24 +55,98 @@ def test_share_tampered_and_expired() -> None:
     assert verify_share("rec_abc", exp, share_signature("rec_abc", exp)) is False  # 已过期
 
 
-def test_shared_endpoint_and_page(client: TestClient, tmp_path: Path) -> None:
+def test_default_share_is_org_login_only(client: TestClient, tmp_path: Path) -> None:
     rid = _done_recording(client, tmp_path)
-    url = share_url(rid)
-    q = parse_qs(urlparse(url).query)
+    body = client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS).json()
+    assert body["mode"] == "org"
+    assert f"/d/{rid}" in body["url"] and "sig=" not in body["url"]
+    # 旧的匿名签名链接不再默认可用
+    q = parse_qs(urlparse(share_url(rid)).query)
+    r = client.get(f"/api/v1/shared/{rid}?exp={q['exp'][0]}&sig={q['sig'][0]}")
+    assert r.status_code == 403
+    # 组织内其他登录用户只读可见
+    r = client.get(f"/api/v1/org/recordings/{rid}", headers={"X-Employee-Open-Id": "other"})
+    assert r.status_code == 200, r.text
+    assert r.json()["title"] == "分享测试"
+    # 访问审计记录 org 查看
+    rows = client.get(f"/api/v1/recordings/{rid}/share/accesses", headers=HEADERS).json()
+    assert rows and rows[0]["mode"] == "org" and rows[0]["open_id"] == "other"
+
+
+def test_shared_external_link_and_policy(client: TestClient, tmp_path: Path) -> None:
+    rid = _done_recording(client, tmp_path)
+    body = _external_link(client, rid, days=7, allow_download=False)
+    assert body["mode"] == "external" and body["expires_at"]
+    q = parse_qs(urlparse(body["url"]).query)
     r = client.get(f"/api/v1/shared/{rid}?exp={q['exp'][0]}&sig={q['sig'][0]}")
     assert r.status_code == 200, r.text
-    body = r.json()
-    assert body["title"] == "分享测试"
-    assert body["summary"] and body["summary"]["summary"]
-    assert body["audio_url"]
-
-    # 页面本身可打开（数据由前端带签名参数拉取）
-    assert client.get(f"/s/{rid}").status_code == 200
+    data = r.json()
+    assert data["title"] == "分享测试"
+    assert data["summary"] and data["summary"]["summary"]
+    # allow_download=false 时不返回音频直链
+    assert data["audio_url"] is None
+    assert data["share_policy"]["allow_download"] is False
 
     # 篡改签名 / 过期
     assert client.get(f"/api/v1/shared/{rid}?exp={q['exp'][0]}&sig=deadbeef").status_code == 403
     assert client.get(f"/api/v1/shared/{rid}?exp=1&sig=deadbeef").status_code == 403
-    assert client.get("/api/v1/shared/rec_not_exist?exp=9999999999&sig=" + share_signature("rec_not_exist", 9999999999)).status_code == 404
+    exp_far = 9999999999
+    assert client.get(
+        f"/api/v1/shared/rec_not_exist?exp={exp_far}&sig=" + share_signature("rec_not_exist", exp_far)
+    ).status_code == 404
+
+
+def test_external_days_validation_and_confidential(client: TestClient, tmp_path: Path) -> None:
+    rid = _done_recording(client, tmp_path)
+    r = client.post(
+        f"/api/v1/recordings/{rid}/share",
+        json={"mode": "external", "days": 31},
+        headers=HEADERS,
+    )
+    assert r.status_code == 400
+    r = client.put(
+        f"/api/v1/recordings/{rid}/policy",
+        json={"sensitivity": "confidential"},
+        headers=HEADERS,
+    )
+    assert r.status_code == 200 and r.json()["share_mode"] == "private"
+    r = client.post(
+        f"/api/v1/recordings/{rid}/share",
+        json={"mode": "external", "days": 1},
+        headers=HEADERS,
+    )
+    assert r.status_code == 400
+    body = client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS).json()
+    assert body["url"] == ""
+
+
+def test_share_link_expired_rejected(client: TestClient, tmp_path: Path) -> None:
+    rid = _done_recording(client, tmp_path)
+    body = _external_link(client, rid, days=1)
+    from app.db import SessionLocal
+    from app.models import Recording
+
+    db = SessionLocal()
+    try:
+        rec = db.get(Recording, rid)
+        rec.share_expires_at = datetime.now(UTC).replace(tzinfo=None) - timedelta(minutes=1)
+        db.commit()
+    finally:
+        db.close()
+    q = parse_qs(urlparse(body["url"]).query)
+    r = client.get(f"/api/v1/shared/{rid}?exp={q['exp'][0]}&sig={q['sig'][0]}")
+    assert r.status_code == 403
+
+
+def test_org_endpoint_requires_login_in_real_mode(client: TestClient, tmp_path: Path, monkeypatch) -> None:
+    rid = _done_recording(client, tmp_path)
+    client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS)
+    from app.api import deps
+    from app.config import get_settings
+
+    real = get_settings().model_copy(update={"feishu_mode": "real"})
+    monkeypatch.setattr(deps, "get_settings", lambda: real)
+    assert client.get(f"/api/v1/org/recordings/{rid}").status_code == 401
 
 
 def test_send_endpoint_mock(client: TestClient, tmp_path: Path) -> None:
@@ -86,8 +168,7 @@ def test_get_share_link_owner_only(client: TestClient, tmp_path: Path) -> None:
     rid = _done_recording(client, tmp_path)
     r = client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS)
     assert r.status_code == 200
-    url = r.json()["url"]
-    assert f"/s/{rid}" in url and "sig=" in url
+    assert f"/d/{rid}" in r.json()["url"]
 
     r = client.get(f"/api/v1/recordings/{rid}/share", headers={"X-Employee-Open-Id": "other"})
     assert r.status_code == 404
@@ -98,7 +179,8 @@ def test_share_revoke_and_audit(client: TestClient, tmp_path: Path) -> None:
     from app.models import ShareAccess
 
     rid = _done_recording(client, tmp_path)
-    q = parse_qs(urlparse(share_url(rid)).query)
+    body = _external_link(client, rid)
+    q = parse_qs(urlparse(body["url"]).query)
     url = f"/api/v1/shared/{rid}?exp={q['exp'][0]}&sig={q['sig'][0]}"
     assert client.get(url).status_code == 200
 
@@ -114,15 +196,21 @@ def test_share_revoke_and_audit(client: TestClient, tmp_path: Path) -> None:
 
     db = SessionLocal()
     try:
-        assert db.query(ShareAccess).filter(ShareAccess.recording_id == rid).count() >= 2
+        rows = db.query(ShareAccess).filter(ShareAccess.recording_id == rid).all()
+        assert len(rows) >= 2
+        assert all(x.mode == "external" for x in rows)
     finally:
         db.close()
 
 
 def test_share_get_reports_revoked(client: TestClient, tmp_path: Path) -> None:
     rid = _done_recording(client, tmp_path)
+    _external_link(client, rid)
     body = client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS).json()
     assert body["revoked"] is False
     client.post(f"/api/v1/recordings/{rid}/share/revoke", headers=HEADERS)
     body = client.get(f"/api/v1/recordings/{rid}/share", headers=HEADERS).json()
     assert body["revoked"] is True
+    # 旧外部链接签发后仍可用于测试签名逻辑
+    exp = int(datetime.now(UTC).timestamp()) + 3600
+    assert f"/s/{rid}" in share_url_until(rid, exp)

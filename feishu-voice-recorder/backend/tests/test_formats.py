@@ -78,4 +78,6 @@ def test_stats(client: TestClient) -> None:
     body = r.json()
     assert body["recordings"] >= 1
     assert body["minutes"] >= 0
-    assert "estimated_cost_yuan" in body
+    assert "cost_yuan" in body and "cost_note" in body
+    # 没有真实账单/计费字段时不得用配置单价臆算成本
+    assert body["cost_yuan"] is None or isinstance(body["cost_yuan"], (int, float))

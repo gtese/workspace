@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import shutil
 import sqlite3
 import subprocess
 import tarfile
+import tempfile
 import threading
 import time
 from datetime import UTC, datetime, timedelta
@@ -82,11 +84,15 @@ def cleanup_stale_sessions(hours: int = 24, abandon_hours: int = 24 * 7) -> tupl
 
 
 def _loop(interval_seconds: int) -> None:
-    while not _stop.wait(interval_seconds):
+    while not _stop.is_set():
         try:
+            maybe_scheduled_backup()
             cleanup_expired()
+            cleanup_stale_sessions(24)
         except Exception:  # noqa: BLE001
-            log.exception("音频清理失败")
+            log.exception("后台维护失败")
+        if _stop.wait(interval_seconds):
+            break
 
 
 def start_maintenance() -> None:
@@ -123,10 +129,44 @@ def cleanup_orphan_files(older_than_days: int = 1) -> int:
     return count
 
 
+def backups_dir(settings=None) -> Path:  # noqa: ANN001
+    s = settings or get_settings()
+    if s.backup_dir:
+        return Path(s.backup_dir)
+    return s.data_dir / "backups"
+
+
+def _write_backup_state(out_dir: Path, state: dict) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = out_dir / ".last-backup.json.tmp"
+    tmp.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(out_dir / ".last-backup.json")
+
+
+def backup_state(settings=None) -> dict:  # noqa: ANN001
+    """读取最近一次备份的状态（存在 data/backups/.last-backup.json）。"""
+    path = backups_dir(settings) / ".last-backup.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return {}
+        at = data.get("at")
+        if at:
+            try:
+                data["at_dt"] = datetime.fromisoformat(at).replace(tzinfo=None)
+            except ValueError:
+                data["at_dt"] = None
+        return data
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def backup(out_dir: Path | None = None, keep: int = 7) -> Path:
     """打包数据库 + 音频到 tar.gz，保留最近 keep 份。"""
     s = get_settings()
-    out_dir = out_dir or (s.data_dir.parent / "backups")
+    out_dir = out_dir or backups_dir(s)
     out_dir.mkdir(parents=True, exist_ok=True)
     ts = time.strftime("%Y%m%d-%H%M%S")
     tmp = out_dir / f".tmp-{ts}"
@@ -161,3 +201,138 @@ def backup(out_dir: Path | None = None, keep: int = 7) -> Path:
         old.unlink(missing_ok=True)
     log.info("备份完成: %s (%.1f MB)", archive, archive.stat().st_size / 1048576)
     return archive
+
+
+def scheduled_backup() -> Path:
+    """执行一次备份并写入状态文件（供定时任务与看门狗观测）。失败也会留痕后抛出。"""
+    s = get_settings()
+    out_dir = backups_dir(s)
+    try:
+        archive = backup(out_dir, s.backup_keep)
+    except Exception as exc:  # noqa: BLE001
+        _write_backup_state(
+            out_dir, {"ok": False, "at": datetime.now(UTC).isoformat(), "error": str(exc)[:300]}
+        )
+        raise
+    _write_backup_state(
+        out_dir,
+        {
+            "ok": True,
+            "at": datetime.now(UTC).isoformat(),
+            "archive": archive.name,
+            "size": archive.stat().st_size,
+        },
+    )
+    return archive
+
+
+def maybe_scheduled_backup() -> bool:
+    """定时备份：距离上次成功备份超过 backup_interval_seconds（或从未备份）时执行。"""
+    s = get_settings()
+    if not s.backup_enabled:
+        return False
+    state = backup_state(s)
+    last = state.get("at_dt")
+    if state.get("ok") and last is not None:
+        if (datetime.now(UTC).replace(tzinfo=None) - last).total_seconds() < s.backup_interval_seconds:
+            return False
+    try:
+        scheduled_backup()
+        return True
+    except Exception:  # noqa: BLE001
+        log.exception("定时备份失败")
+        return False
+
+
+def verify_backup(archive: Path) -> dict:
+    """恢复演练/校验：解压到临时目录，校验 DB 完整性、音频文件与文档映射一致。"""
+    archive = Path(archive)
+    report: dict = {
+        "ok": False,
+        "archive": str(archive),
+        "db_integrity": "",
+        "recordings": 0,
+        "segments": 0,
+        "documents": 0,
+        "drive_folders": 0,
+        "missing_audio": [],
+        "orphan_docs": [],
+        "error": "",
+    }
+    if not archive.exists():
+        report["error"] = "备份文件不存在"
+        return report
+    with tempfile.TemporaryDirectory(prefix="tv-restore-") as tmp:
+        root = Path(tmp)
+        try:
+            with tarfile.open(archive, "r:gz") as tar:
+                try:
+                    tar.extractall(root, filter="data")
+                except TypeError:  # 旧 Python 无 filter 参数
+                    tar.extractall(root)
+        except Exception as exc:  # noqa: BLE001
+            report["error"] = f"解压失败: {exc}"
+            return report
+        db_file = root / "app.db"
+        if not db_file.exists():
+            report["error"] = "备份中缺少 app.db"
+            return report
+        try:
+            conn = sqlite3.connect(f"file:{db_file}?mode=ro", uri=True)
+            try:
+                integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+                report["db_integrity"] = str(integrity)
+                if str(integrity).lower() != "ok":
+                    report["error"] = f"数据库完整性校验失败: {integrity}"
+                    return report
+                rec_ids = {r[0] for r in conn.execute("SELECT id FROM recordings")}
+                report["recordings"] = len(rec_ids)
+                seg_rows = list(conn.execute("SELECT recording_id, path FROM segments"))
+                report["segments"] = len(seg_rows)
+                for rec_id, seg_path in seg_rows:
+                    normalized = (seg_path or "").replace("\\", "/")
+                    marker = f"/recordings/{rec_id}/"
+                    idx = normalized.find(marker)
+                    if idx < 0:
+                        # 非 data/recordings 下的历史路径不参与一致性判断
+                        continue
+                    name = normalized[idx + len(marker):]
+                    rec_dir = root / "recordings" / rec_id
+                    if (
+                        not name
+                        or not (rec_dir / name).exists()
+                        and not (rec_dir / "merged.m4a").exists()
+                        and not (rec_dir / "merged.wav").exists()
+                    ):
+                        report["missing_audio"].append(f"{rec_id}/{name}")
+                docs = list(conn.execute("SELECT recording_id, doc_id FROM documents"))
+                report["documents"] = len(docs)
+                for rec_id, doc_id in docs:
+                    if rec_id not in rec_ids:
+                        report["orphan_docs"].append(f"{rec_id}/{doc_id}")
+                report["drive_folders"] = conn.execute(
+                    "SELECT COUNT(*) FROM drive_folders"
+                ).fetchone()[0]
+            finally:
+                conn.close()
+        except Exception as exc:  # noqa: BLE001
+            report["error"] = f"数据库校验失败: {exc}"
+            return report
+    report["ok"] = not report["missing_audio"] and not report["orphan_docs"] and not report["error"]
+    return report
+
+
+def restore_archive(archive: Path, target: Path) -> dict:
+    """校验通过后把备份解压到 target（用于恢复演练或实际恢复目录）。"""
+    report = verify_backup(archive)
+    if not report.get("ok"):
+        return report
+    target = Path(target)
+    target.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(Path(archive), "r:gz") as tar:
+        try:
+            tar.extractall(target, filter="data")
+        except TypeError:
+            tar.extractall(target)
+    report["restored_to"] = str(target)
+    return report

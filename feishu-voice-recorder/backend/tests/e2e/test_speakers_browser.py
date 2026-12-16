@@ -43,16 +43,18 @@ def main() -> int:
 
         page.goto(BASE + f"/d/{rid}", wait_until="domcontentloaded")
         page.wait_for_selector(".speaker.editable", timeout=15000)
-        page.on("dialog", lambda d: d.accept("王五"))
         page.click(".speaker.editable")
+        page.wait_for_selector("#renameModal", state="visible", timeout=5000)
+        page.fill("#renameInput", "王五")
+        page.click("#renameOk")
         page.wait_for_timeout(2500)
         text = page.inner_text("body")
         renamed = "王五" in text
 
-        page.goto(BASE + "/mine", wait_until="domcontentloaded")
-        page.fill("#q", "进展")
-        page.wait_for_selector(".item .snippet", timeout=15000)
-        hits_text = page.inner_text("#list")
+        page.goto(BASE + "/#records", wait_until="domcontentloaded")
+        page.fill("#recSearch", "进展")
+        page.wait_for_selector(".rec-snippet", timeout=15000)
+        hits_text = page.inner_text("#recList")
         searched = "改名与搜索" in hits_text
 
         browser.close()

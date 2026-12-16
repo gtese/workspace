@@ -53,7 +53,7 @@ def main() -> int:
             print("browser errors:", errors[:5])
         browser.close()
 
-        ok = "查看完整纪要" in result and "已上传" in status_log
+        ok = "打开纪要页" in result and "已上传" in status_log
         print("E2E:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
 

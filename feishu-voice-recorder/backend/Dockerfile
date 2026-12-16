@@ -2,6 +2,7 @@ FROM python:3.12-slim
 
 ARG APT_MIRROR=deb.debian.org
 ARG PIP_INDEX_URL=https://pypi.org/simple
+ARG BUILD_SHA=unknown
 
 RUN if [ "$APT_MIRROR" != "deb.debian.org" ]; then \
       sed -i "s|deb.debian.org|$APT_MIRROR|g" /etc/apt/sources.list.d/debian.sources 2>/dev/null || \
@@ -23,7 +24,12 @@ RUN chmod +x /app/deploy/entrypoint.sh
 ENV PYTHONPATH=/app/backend \
     PYTHONUNBUFFERED=1 \
     HOME=/app \
-    FM_DATA_DIR=/app/data
+    FM_DATA_DIR=/app/data \
+    FM_BUILD_SHA=${BUILD_SHA}
+
+LABEL org.opencontainers.image.title="trace-voice" \
+      org.opencontainers.image.version="1.1.0" \
+      org.opencontainers.image.revision="${BUILD_SHA}"
 
 WORKDIR /app/backend
 EXPOSE 8000
