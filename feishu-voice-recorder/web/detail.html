@@ -283,7 +283,10 @@ function openSummaryEditor() {
   document.getElementById('editTodos').value = (s.todos || []).map(t => [t.owner || '', t.item || '', t.due || ''].join(' | ')).join('\n');
   document.getElementById('summaryModal').style.display = 'grid';
   document.getElementById('summaryCancel').onclick = () => { document.getElementById('summaryModal').style.display = 'none'; };
-  document.getElementById('summarySave').onclick = async () => {
+  const saveBtn = document.getElementById('summarySave');
+  saveBtn.onclick = async () => {
+    if (saveBtn.disabled) return;
+    saveBtn.disabled = true;
     const lines = (el) => document.getElementById(el).value.split('\n').map(x => x.trim()).filter(Boolean);
     const todos = (document.getElementById('editTodos').value.split('\n').map(x => x.trim()).filter(Boolean)).map(line => {
       const parts = line.split('|').map(x => x.trim());
@@ -297,14 +300,18 @@ function openSummaryEditor() {
         todos, risks: lines('editRisks'),
       },
     };
-    const r = await fetch('/api/v1/recordings/' + id + '/summary', {
-      method: 'PUT', headers: { ...authHeaders, 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!r.ok) { toast('保存失败：' + (await r.text())); return; }
-    document.getElementById('summaryModal').style.display = 'none';
-    toast('已保存为新版本');
-    load();
+    try {
+      const r = await fetch('/api/v1/recordings/' + id + '/summary', {
+        method: 'PUT', headers: { ...authHeaders, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!r.ok) { toast('保存失败：' + (await r.text())); return; }
+      document.getElementById('summaryModal').style.display = 'none';
+      toast('已保存为新版本');
+      load();
+    } finally {
+      saveBtn.disabled = false;
+    }
   };
 }
 
