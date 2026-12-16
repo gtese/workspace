@@ -33,8 +33,8 @@
 </main>
 <script>
 const uid = localStorage.getItem('fm_uid') || 'demo';
-const token = localStorage.getItem('fm_token') || '';
-const headers = { 'X-Employee-Open-Id': uid, ...(token ? { Authorization: 'Bearer ' + token } : {}) };
+localStorage.removeItem('fm_token');  // 会话改为 HttpOnly Cookie
+const headers = { 'X-Employee-Open-Id': uid };
 const LABEL = {
   created: ['草稿', ''], recording: ['录音中', 'busy'], queued: ['排队中', 'busy'],
   transcribing: ['转写中', 'busy'], transcribed: ['转写完成', 'busy'], summarizing: ['生成纪要', 'busy'],
@@ -59,7 +59,7 @@ async function load() {
   document.getElementById('stats').innerHTML = `
     <div class="stat"><b>${stats.recordings ?? 0}</b><span>录音数</span></div>
     <div class="stat"><b>${stats.minutes ?? 0}</b><span>总分钟</span></div>
-    <div class="stat"><b>¥${stats.estimated_cost_yuan ?? 0}</b><span>预估转写成本</span></div>`;
+    <div class="stat"><b>${stats.cost_yuan == null ? '—' : '¥' + stats.cost_yuan}</b><span>真实成本（未接入账单时不显示估算）</span></div>`;
   if (!list.length) {
     document.getElementById('list').innerHTML = '<div class="empty">还没有录音，去录一段吧</div>';
     return;

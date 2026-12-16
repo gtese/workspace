@@ -34,7 +34,7 @@
   <div class="card" id="recCard">
     <div class="rec"><span id="dot" class="dot" style="display:none"></span><span id="timer" class="timer">00:00</span></div>
     <div class="level"><i id="levelBar"></i></div>
-    <div class="meta" id="hint">手机放桌面中央，录音时请勿锁屏；每 5 分钟自动保存一段（最长丢 5 分钟）。</div>
+    <div class="meta" id="hint">手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒，锁屏或切后台可能暂停录音）。</div>
     <div class="row">
       <button id="btnStart">开始录音</button>
       <button id="btnStop" class="danger" disabled title="结束并生成纪要">结束生成纪要</button>
@@ -104,7 +104,7 @@
 
 <script>
 const API = '/api/v1';
-const SEG_MS = 5 * 60 * 1000;
+const SEG_MS = 30 * 1000;
 
 const $ = (s) => document.querySelector(s);
 const uid = () => (($('#uid') && $('#uid').value.trim()) || localStorage.getItem('fm_uid') || 'demo');
@@ -113,10 +113,10 @@ if (savedUid && $('#uid') && !$('#uid').value) $('#uid').value = savedUid;
 
 const state = {
   rid: null, idx: 0, rec: null, running: false, startedAt: 0,
-  tick: null, rotate: null, token: '', openId: '', userName: '',
+  tick: null, rotate: null, openId: '', userName: '',
   mode: 'mock', pending: [], pumping: false, finishing: false, reloginTriedAt: 0,
 };
-state.token = localStorage.getItem('fm_token') || '';
+localStorage.removeItem('fm_token');  // 会话改为 HttpOnly Cookie，不再把 token 放在 localStorage
 
 /* ---------- 基础 ---------- */
 function escHtml(s) {
@@ -190,12 +190,10 @@ async function attemptFeishuLogin(appId) {
   return data;
 }
 function applyLogin(data) {
-  state.token = data.token;
   state.openId = data.open_id;
   state.userName = data.name || '';
   if ($('#uid')) $('#uid').value = data.open_id;
   localStorage.setItem('fm_uid', data.open_id);
-  localStorage.setItem('fm_token', data.token);
   $('#who').textContent = '已登录：' + (data.name || data.open_id);
   if (!titleTouched) $('#title').value = autoTitle();
   hideGate();
@@ -245,10 +243,10 @@ async function quickRelogin() {
 
 /* ---------- API ---------- */
 async function rawApi(path, opts = {}) {
-  const auth = state.token ? { Authorization: 'Bearer ' + state.token } : {};
   return fetch(API + path, {
     ...opts,
-    headers: { 'X-Employee-Open-Id': uid(), ...auth, ...(opts.headers || {}) },
+    credentials: 'same-origin',
+    headers: { 'X-Employee-Open-Id': uid(), ...(opts.headers || {}) },
   });
 }
 async function api(path, opts = {}, retried = false) {
@@ -304,7 +302,19 @@ async function restorePending() {
   const sorted = items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
   state.rid = sorted[0].rid;
   state.pending = sorted.map((x) => ({ rid: x.rid, idx: x.idx, blob: x.blob, attempts: 0 }));
-  state.idx = Math.max(...sorted.map((x) => x.idx)) + 1;
+  let serverIdxs = [];
+  try {
+    const rec = await api('/recordings/' + state.rid);
+    serverIdxs = rec.segment_indexes || [];
+    const have = new Set([...serverIdxs, ...sorted.map((x) => x.idx)]);
+    const max = Math.max(...have);
+    const gaps = [];
+    for (let i = 0; i <= max; i++) if (!have.has(i)) gaps.push(i);
+    if (gaps.length) {
+      log('⚠️ 检测到录音缺口：第 ' + gaps.map((i) => i + 1).join('、') + ' 段缺失（可能因强退/来电/锁屏导致），已保留现有分段继续续传。');
+    }
+  } catch (e) { /* 网络异常时按本地记录续传 */ }
+  state.idx = Math.max(...serverIdxs, ...sorted.map((x) => x.idx)) + 1;
   log('检测到 ' + items.length + ' 段未上传的录音，正在自动续传…');
   queueHint();
   pump();
@@ -395,7 +405,10 @@ class WavRecorder {
     try {
       this.proc.disconnect(); this.source.disconnect(); this.analyser.disconnect(); this.gain.disconnect();
       this.stream.getTracks().forEach((t) => t.stop());
-      await this.ctx.close();
+    } catch (e) { /* ignore */ }
+    try {
+      // 某些浏览器在页面/网络异常时 ctx.close() 可能长时间不返回，不能让它卡住后续提交
+      await Promise.race([this.ctx.close(), new Promise((r) => setTimeout(r, 1500))]);
     } catch (e) { /* ignore */ }
   }
 }
@@ -414,11 +427,12 @@ async function waitOnline() {
   });
   log('网络已恢复，继续上传…');
 }
-function enqueue(idx, blob) {
+async function enqueue(idx, blob) {
   if (!blob || blob.size < 1000) return;
   const item = { rid: state.rid, idx, blob, attempts: 0 };
   state.pending.push(item);
-  idbPut(state.rid + ':' + idx, { rid: state.rid, idx, blob, ts: Date.now() });
+  // 先落 IndexedDB 再上传：页面被杀/断网也不会丢当前段
+  await idbPut(state.rid + ':' + idx, { rid: state.rid, idx, blob, ts: Date.now() });
   queueHint();
   pump();
 }
@@ -445,13 +459,18 @@ async function pump() {
       } catch (e) {
         item.attempts += 1;
         log('第 ' + (item.idx + 1) + ' 段上传失败（第 ' + item.attempts + ' 次），录音继续，稍后自动重试');
+        if (item.attempts >= 3) {
+          $('#retryBox').style.display = 'flex';
+          log('连续 3 次上传失败，请检查网络后点「重试上传本段」。音频已保存在本机，不会丢。');
+          break;
+        }
         await waitOnline();
         await sleep(Math.min(15000, 2000 * item.attempts));
       }
     }
   } finally {
     state.pumping = false;
-    if (!state.pending.length) $('#hint').textContent = '手机放桌面中央，录音时请勿锁屏；每 5 分钟自动保存一段（最长丢 5 分钟）。';
+    if (!state.pending.length) $('#hint').textContent = '手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒，锁屏或切后台可能暂停录音）。';
   }
   if (state.finishing && !state.pending.length) await doFinish();
 }
@@ -485,11 +504,11 @@ function tick() {
     log('已录制 2 小时，请注意手机电量与存储；最长支持 3 小时自动结束。');
   }
 }
-function rotateSegment() {
+async function rotateSegment() {
   if (!state.running || !state.rec) return;
   const blob = state.rec.flush();
-  enqueue(state.idx++, blob);
-  state.rotate = setTimeout(rotateSegment, SEG_MS);
+  await enqueue(state.idx++, blob);
+  if (state.running) state.rotate = setTimeout(rotateSegment, SEG_MS);
 }
 let wakeLock = null;
 async function acquireWakeLock() {
@@ -501,10 +520,30 @@ async function acquireWakeLock() {
   } catch (e) { /* 忽略 */ }
 }
 document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && state.running && state.rec) {
+    // 切后台/锁屏前立即落盘当前缓冲，缩小可能丢失的区间
+    const blob = state.rec.flush();
+    if (blob) {
+      clearTimeout(state.rotate);
+      enqueue(state.idx++, blob);
+      state.rotate = setTimeout(rotateSegment, SEG_MS);
+    }
+  }
   if (document.visibilityState === 'visible' && state.running && !wakeLock) acquireWakeLock();
+});
+window.addEventListener('pagehide', () => {
+  if (state.running && state.rec) {
+    const blob = state.rec.flush();
+    if (blob) enqueue(state.idx++, blob);
+  }
 });
 
 async function startSession() {
+  if (state.starting || state.running) return;
+  state.starting = true;
+  try { await _startSession(); } finally { state.starting = false; }
+}
+async function _startSession() {
   $('#result').style.display = 'none';
   $('#status').textContent = '';
   if (!titleTouched || !$('#title').value.trim()) $('#title').value = autoTitle();
@@ -525,26 +564,36 @@ async function startSession() {
 }
 
 async function stopSession() {
+  if (state.stopping) return;
+  state.stopping = true;
+  try { await _stopSession(); } finally { state.stopping = false; }
+}
+async function _stopSession() {
   const elapsed = Date.now() - (state.startedAt || Date.now());
   if (elapsed < 3000 && !confirm('录音不到 3 秒，确定结束吗？')) return;
   state.running = false;
+  state.finishing = true;
   clearTimeout(state.rotate);
   clearInterval(state.tick);
   if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
   $('#dot').style.display = 'none';
   setRecordingButtons(false);
   const blob = state.rec.flush();
+  const stopping = state.rec.stop();
   enqueue(state.idx++, blob);
-  await state.rec.stop();
   log('录音结束，处理中…');
-  state.finishing = true;
   if (!state.pending.length) await doFinish();
   else log('等待 ' + state.pending.length + ' 段上传完成后自动生成纪要…');
+  stopping.catch(() => {});
 }
 
 async function doFinish() {
   state.finishing = false;
   try {
+    const cur = await api('/recordings/' + state.rid);
+    if (cur.gaps && cur.gaps.length) {
+      log('提示：第 ' + cur.gaps.map((i) => i + 1).join('、') + ' 段缺失，纪要将基于已上传部分生成。');
+    }
     await api('/recordings/' + state.rid + '/finish', { method: 'POST' });
     localStorage.removeItem('fm_rid');
     idbClear();
@@ -555,56 +604,113 @@ async function doFinish() {
   }
 }
 
+const STAGES = {
+  queued: ['排队中', 10], transcribing: ['转写中（含说话人分离）', 35],
+  transcribed: ['转写完成，准备生成纪要', 55], summarizing: ['生成纪要中', 75],
+};
+function elapsedText(iso) {
+  const ms = Date.now() - new Date(iso).getTime();
+  if (!isFinite(ms) || ms < 0) return '';
+  const s = Math.floor(ms / 1000);
+  return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+}
+function renderActive(rec) {
+  const [label, pct] = STAGES[rec.status] || [rec.status, 5];
+  const attempt = (rec.attempt_count > 1 || rec.error)
+    ? '<div class="meta">第 ' + rec.attempt_count + '/' + rec.max_attempts + ' 次尝试' +
+      (rec.error ? '：' + escHtml(rec.error) : '') + '</div>'
+    : '';
+  const retry = rec.next_retry_at ? '<div class="meta">自动重试时间：' + new Date(rec.next_retry_at).toLocaleTimeString('zh-CN') + '</div>' : '';
+  $('#result').style.display = 'block';
+  $('#result').innerHTML = '<h1>' + escHtml(rec.title) + '</h1>' +
+    '<div class="meta">' + label + ' · 已耗时 ' + elapsedText(rec.created_at) + ' · ' + rec.segment_count + ' 段</div>' + attempt + retry +
+    '<div style="height:8px;background:#e5e7eb;border-radius:4px;margin:10px 0"><div style="height:8px;width:' + pct + '%;background:#3b82f6;border-radius:4px"></div></div>' +
+    '<div class="meta">可以关闭页面，后台会继续处理；完成后在下方「录音记录」中查看。' +
+    (rec.cancel_requested ? ' 正在取消…' : '') + '</div>' +
+    '<div class="row"><button id="btnCancel" class="ghost">' + (rec.cancel_requested ? '取消中…' : '取消这个任务') + '</button></div>';
+  const btn = document.getElementById('btnCancel');
+  if (btn) btn.onclick = async () => {
+    btn.disabled = true;
+    try { await api('/recordings/' + rec.id + '/cancel', { method: 'POST' }); toast('已请求取消'); poll(); }
+    catch (e) { toast('取消失败：' + e.message); btn.disabled = false; }
+  };
+}
 async function poll() {
-  const rec = await api('/recordings/' + state.rid);
+  if (!state.rid) return;
+  clearTimeout(state.pollTimer);
+  let rec;
+  try { rec = await api('/recordings/' + state.rid); }
+  catch (e) { log('查询状态失败：' + e.message); state.pollTimer = setTimeout(poll, 4000); return; }
   log('状态：' + rec.status);
+  if (STAGES[rec.status]) {
+    renderActive(rec);
+    state.pollTimer = setTimeout(poll, 2500);
+    return;
+  }
   if (rec.status === 'done') {
     $('#result').style.display = 'block';
     const s = rec.summary || {};
-    const docBtn = rec.doc_url ? '<p><a href="' + rec.doc_url + '" target="_blank">打开飞书文档</a></p>' : '';
+    const docBtn = rec.doc_url ? '<p><a href="' + rec.doc_url + '" target="_blank" rel="noopener">打开飞书文档</a></p>' : '';
+    const attemptInfo = rec.attempt_count > 1 ? '<div class="meta">共尝试 ' + rec.attempt_count + ' 次</div>' : '';
     const cardWarn = rec.feishu_status === 'failed'
-      ? '<div class="meta" style="color:#f04438;margin-top:8px">飞书卡片未发送：应用可能未开启「机器人」能力。修复后可点下方重试。</div>' +
+      ? '<div class="meta" style="color:#f04438;margin-top:8px">飞书卡片未发送。</div>' +
         '<div class="row"><button id="btnResend" class="ghost">重新发送卡片</button></div>'
       : '';
     $('#result').innerHTML = '<h1>' + escHtml(rec.title) + '</h1>' +
-      '<div class="meta">时长 ' + rec.duration_sec + ' 秒 · ' + rec.segment_count + ' 段</div>' +
+      '<div class="meta">时长 ' + Math.round(rec.duration_sec) + ' 秒 · ' + rec.segment_count + ' 段</div>' + attemptInfo +
       '<p>' + escHtml(s.summary || '') + '</p>' + docBtn + cardWarn +
-      '<p><a href="/d/' + rec.id + '">查看完整纪要 / 播放录音</a></p>' +
-      '<div class="row"><button id="btnResultShare" class="ghost">复制分享链接</button></div>';
+      '<div class="row"><button id="btnOpenDetail">打开纪要页</button></div>' +
+      '<div class="row"><button id="btnResultShare" class="ghost">复制组织内链接（需登录）</button></div>' +
+      '<div class="meta">纪要页是这个录音的主结果页，后续编辑与最新版本都在那里。</div>';
+    document.getElementById('btnOpenDetail').onclick = () => { location.href = '/d/' + rec.id; };
     if (document.getElementById('btnResultShare')) {
-      document.getElementById('btnResultShare').onclick = async () => {
+      document.getElementById('btnResultShare').onclick = async (ev) => {
+        ev.target.disabled = true;
         try {
           const data = await api('/recordings/' + rec.id + '/share');
           await navigator.clipboard.writeText(data.url);
-          toast('分享链接已复制（30 天有效）');
+          toast('已复制组织内链接（需登录）');
         } catch (e) {
           toast('复制失败，请到详情页复制');
         }
+        ev.target.disabled = false;
       };
     }
     if (document.getElementById('btnResend')) {
-      document.getElementById('btnResend').onclick = async () => {
+      document.getElementById('btnResend').onclick = async (ev) => {
+        ev.target.disabled = true;
         try { await api('/recordings/' + rec.id + '/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); toast('已重新发送'); }
-        catch (e) { toast('发送失败：' + e.message); }
+        catch (e) { toast('发送失败：' + e.message); ev.target.disabled = false; }
       };
     }
     setRecordingButtons(false);
     loadRecords();
     return;
   }
-  if (rec.status === 'failed') {
+  if (rec.status === 'failed' || rec.status === 'canceled') {
     $('#result').style.display = 'block';
-    $('#result').innerHTML = '<h1>处理失败</h1><p class="meta">' + escHtml(rec.error) + '</p>' +
-      '<div class="row"><button id="btnRetry">重新生成</button></div>';
-    document.getElementById('btnRetry').onclick = async () => {
+    const title = rec.status === 'failed' ? '处理失败' : '任务已取消';
+    const attempts = '<div class="meta">已尝试 ' + rec.attempt_count + ' 次，上限 ' + rec.max_attempts + ' 次</div>';
+    const next = rec.status === 'failed'
+      ? '<div class="meta">下一步：可点「重试」重新转写与生成纪要；若反复失败请联系管理员查看 /api/v1/ops/health。</div>'
+      : '<div class="meta">下一步：点「重试」会重新排队处理已有分段。</div>';
+    $('#result').innerHTML = '<h1>' + title + '</h1><p class="meta">' + escHtml(rec.error) + '</p>' + attempts + next +
+      '<div class="row"><button id="btnRetry">重试</button></div>';
+    document.getElementById('btnRetry').onclick = async (ev) => {
+      ev.target.disabled = true;
       $('#result').innerHTML = '<div class="meta">已重新排队…</div>';
-      await api('/recordings/' + state.rid + '/rerun', { method: 'POST' });
-      poll();
+      try {
+        await api('/recordings/' + state.rid + '/retry', { method: 'POST' });
+        poll();
+      } catch (e) {
+        toast('重试失败：' + e.message);
+        poll();
+      }
     };
     setRecordingButtons(false);
     return;
   }
-  setTimeout(poll, 2500);
+  state.pollTimer = setTimeout(poll, 2500);
 }
 
 /* ---------- 断点续录 ---------- */
@@ -690,7 +796,31 @@ function renderRecords() {
   });
 }
 $('#recRange').addEventListener('change', renderRecords);
-$('#recSearch').addEventListener('input', renderRecords);
+function renderSearchHits(hits) {
+  $('#recCount').textContent = hits.length ? hits.length + ' 条' : '';
+  if (!hits.length) { $('#recList').innerHTML = '<div class="empty">未找到匹配的纪要</div>'; return; }
+  const labels = { done: '已完成', failed: '失败', canceled: '已取消', recording: '录音中', queued: '排队中', transcribing: '转写中', summarizing: '生成纪要' };
+  $('#recList').innerHTML = hits.map((h) => '<div class="rec-item"><div class="rec-main">' +
+    '<a class="rec-title" href="/d/' + h.id + '">' + escHtml(h.title) + '</a>' +
+    '<div class="rec-meta">' + (labels[h.status] || h.status) + '</div>' +
+    (h.snippet ? '<div class="rec-snippet">…' + escHtml(h.snippet) + '…</div>' : '') +
+    '</div></div>').join('');
+}
+let searchTimer = null;
+let searchSeq = 0;
+$('#recSearch').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  const q = $('#recSearch').value.trim();
+  if (!q) { renderRecords(); return; }
+  const seq = ++searchSeq;
+  searchTimer = setTimeout(async () => {
+    try {
+      const hits = await api('/search?q=' + encodeURIComponent(q));
+      if (seq !== searchSeq || $('#recSearch').value.trim() !== q) return;
+      renderSearchHits(hits);
+    } catch (e) { toast('搜索失败：' + e.message); }
+  }, 250);
+});
 
 /* ---------- 放弃退出 ---------- */
 async function abortSession() {
@@ -733,12 +863,18 @@ $('#btnStart').onclick = async () => {
 };
 $('#btnStop').onclick = stopSession;
 $('#btnAbort').onclick = abortSession;
+$('#btnRetryUpload').onclick = async () => {
+  $('#retryBox').style.display = 'none';
+  const item = state.pending[0];
+  if (item) item.attempts = 0;
+  await pump();
+};
 $('#btnRelogin').onclick = () => ensureLogin();
 window.addEventListener('online', () => { if (state.pending.length) pump(); });
 window.addEventListener('beforeunload', (e) => {
   if (state.running) {
     e.preventDefault();
-    e.returnValue = '正在录音，离开会中断当前录音（已上传分段不受影响）。';
+    e.returnValue = '正在录音，离开会中断当前录音（最多可能丢约 30 秒；已保存分段不会丢）。';
   }
 });
 
