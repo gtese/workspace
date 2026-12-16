@@ -170,16 +170,30 @@ async function fetchConfig() {
   try { return await fetch(API + '/feishu/app-id').then((r) => r.json()); }
   catch (e) { return { app_id: '', mode: 'mock' }; }
 }
+// 用户身份权限：必须通过 requestAccess 的 scopeList 显式申请，
+// 空数组只会授予"获取登录用户信息"，不会拿到云盘权限（会报 99991679）。
+const USER_SCOPES = ['drive:drive'];
 async function attemptFeishuLogin(appId) {
   if (!window.h5sdk || !window.tt) throw new Error('NOT_IN_FEISHU');
   const code = await new Promise((resolve, reject) => {
     window.h5sdk.error((err) => console.warn('h5sdk error', err));
     window.h5sdk.ready(() => {
       const ok = (res) => resolve(res.code);
-      const fail = (err) => reject(new Error('AUTH_FAIL:' + JSON.stringify(err)));
-      if (window.tt.requestAccess) window.tt.requestAccess({ appID: appId, scopeList: [], success: ok, fail });
-      else if (window.tt.requestAuthCode) window.tt.requestAuthCode({ appId: appId, success: ok, fail });
-      else reject(new Error('NO_AUTH_API'));
+      const fail = (err) => {
+        // 老版本客户端不支持 requestAccess（errno 103）时回退到 requestAuthCode
+        if (err && err.errno === 103 && window.tt.requestAuthCode) {
+          window.tt.requestAuthCode({ appId: appId, success: ok, fail: (e) => reject(new Error('AUTH_FAIL:' + JSON.stringify(e))) });
+          return;
+        }
+        reject(new Error('AUTH_FAIL:' + JSON.stringify(err)));
+      };
+      if (window.tt.requestAccess) {
+        window.tt.requestAccess({ appID: appId, scopeList: USER_SCOPES, state: 'tracevoice', success: ok, fail });
+      } else if (window.tt.requestAuthCode) {
+        window.tt.requestAuthCode({ appId: appId, success: ok, fail });
+      } else {
+        reject(new Error('NO_AUTH_API'));
+      }
     });
   });
   const r = await fetch(API + '/auth/feishu-login', {

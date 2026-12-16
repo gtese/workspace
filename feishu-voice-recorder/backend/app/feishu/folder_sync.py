@@ -14,7 +14,7 @@ import logging
 import httpx
 
 from ..db import SessionLocal
-from ..models import DriveFolder
+from ..models import Document, DriveFolder, Recording
 from ..user_tokens import get as get_user_token
 
 log = logging.getLogger(__name__)
@@ -48,6 +48,37 @@ def _delete_folder(h: dict, token: str) -> bool:
     return r.json().get("code") == 0
 
 
+def _move_root_docs(h: dict, open_id: str, folder_token: str, root: list[dict]) -> int:
+    """把该员工历史上掉在云盘根目录的纪要（DB 有记录且确实在根目录）搬回「AI录音」。
+
+    仅使用用户令牌（应用身份对员工个人云盘根目录没有权限），且只移动本系统记录过的文档，
+    其他目录里用户手动整理过的文件不动。
+    """
+    root_tokens = {f.get("token") for f in root if f.get("token")}
+    if not root_tokens:
+        return 0
+    db = SessionLocal()
+    try:
+        docs = (
+            db.query(Document)
+            .join(Recording, Recording.id == Document.recording_id)
+            .filter(Recording.owner_open_id == open_id)
+            .all()
+        )
+        loose = [d for d in docs if d.doc_id and d.doc_id in root_tokens]
+    finally:
+        db.close()
+    moved = 0
+    for d in loose:
+        ok = _move(h, d.doc_id, "docx", folder_token)
+        if ok:
+            moved += 1
+            log.info("已把云盘根目录的历史纪要搬回 AI录音: %s", d.doc_id)
+        else:
+            log.warning("搬回云盘根目录历史纪要失败: %s", d.doc_id)
+    return moved
+
+
 def sync_folder_from_user(open_id: str) -> str | None:
     token = get_user_token(open_id)
     if not token:
@@ -70,6 +101,10 @@ def sync_folder_from_user(open_id: str) -> str | None:
                 _move(h, item["token"], item.get("type", "docx"), outer["token"])
             _delete_folder(h, inner["token"])
             log.info("合并嵌套目录完成: %s", inner["token"])
+
+        moved = _move_root_docs(h, open_id, outer["token"], root)
+        if moved:
+            log.info("根目录历史纪要搬回 %d 篇: %s", moved, open_id)
 
         db = SessionLocal()
         try:

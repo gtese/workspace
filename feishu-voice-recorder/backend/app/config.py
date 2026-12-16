@@ -6,7 +6,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 
 
 class Settings(BaseSettings):
