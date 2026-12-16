@@ -24,7 +24,7 @@ FM_SYNC_PIPELINE=true ../.venv/bin/python -m uvicorn app.main:app --port 8000
 - 本地音频上传兜底：wav/m4a/mp3/webm，服务端 ffmpeg 转 16k 单声道 WAV
 - 详情页：`/d/{id}`（摘要/要点/待办/全文/音频播放）
 - API 文档：`/docs`（FastAPI 自动生成）
-- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（51 个用例）
+- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（79 个用例）
 - 浏览器 E2E：`cd backend && FM_E2E_BASE=http://127.0.0.1:8777 ../.venv/bin/python tests/e2e/test_recorder_browser.py`
 
 ## 界面一览
