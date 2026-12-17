@@ -39,6 +39,7 @@
 | Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，`vip` / `svip` 可用，已开启请求体透传 |
 | 海外模型（Claude/ChatGPT/Gemini） | ❌ 已下线（2026-12-10 移除 UCloud 供应；直连出口仍不通） |
 | dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
+| dsh 网页搜索 | ✅ 2026-12-17 增配 `deepseek-search`/`deepseek-fetch` 模型与 dsh Search/Fetch API 配置；个人 Key 可同时用于对话与搜索 |
 | Open WebUI 切换网关 | ⏳ 三期 |
 
 ## 目录
