@@ -17,7 +17,7 @@
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
 | 门户入口 | 已加入 `portal.tri.local`「AI 助手」分类，卡片名「AI 网关（API Key 管理）」 |
-| AD 用户/群组 | `deploy/scripts/ad-users.py` 检索 AD 用户/组；`ad-sync-group.py` 按 AD 组同步网关分组（systemd timer 每 15 分钟）；`vip` 组当前 = linyiyao、wangxinyao、liusen |
+| AD 用户/群组 | `deploy/scripts/ad-users.py` 检索 AD 用户/组；`ad-sync-group.py` 按 AD 组同步网关分组（systemd timer 每 15 分钟）；`vip` 组当前 = linyiyao、wangxinyao |
 | 客户端证书 | 三端脚本：`https://api.tri.local/install-ca-{macos.sh,linux.sh,windows.ps1}`；CA：`https://api.tri.local/tri-ca.crt` |
 
 ## 当前状态（2026-12-03）
@@ -29,7 +29,7 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
-| 分组访问控制 | ✅ 默认组仅 `deepseek-flash` + `qwen-max`；`vip` / `svip` 组 6 个国内 + 12 个 Codex + 2 个 Claude（共 20 个对话模型；另 DeepSeek 搜索 2 个） |
+| 分组访问控制 | ✅ `default` 4 个（deepseek-flash/qwen-max/搜索2个）；`vip`/`svip` 22 个；`more` 组 14 个（12 Codex + 2 Claude，渠道 6/9/10） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
 | 首页跳转 | ✅ `/` 不再展示营销页：未登录 302 → `/sign-in`，已登录 302 → `/dashboard/overview` |
 | 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
