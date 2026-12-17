@@ -17,6 +17,7 @@
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
 | 门户入口 | 已加入 `portal.tri.local`「AI 助手」分类，卡片名「AI 网关（API Key 管理）」 |
+| AD 用户/群组 | `deploy/scripts/ad-users.py` 检索 AD 用户/组；`ad-sync-group.py` 按 AD 组同步网关分组（systemd timer 每 15 分钟）；`vip` 组当前 = linyiyao、wangxinyao、liusen |
 | 客户端证书 | 三端脚本：`https://api.tri.local/install-ca-{macos.sh,linux.sh,windows.ps1}`；CA：`https://api.tri.local/tri-ca.crt` |
 
 ## 当前状态（2026-12-03）

@@ -1,0 +1,13 @@
+[Unit]
+Description=TRI AD group -> New API user group sync
+After=network-online.target tri-newapi.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+Environment=KC_URL=https://sso.tri.local
+Environment=KC_REALM=tri
+ExecStart=/usr/bin/python3 /opt/tri-newapi/deploy/scripts/ad-sync-group.py --config /opt/tri-newapi/ad-group-sync.json --state /opt/tri-newapi/ad-group-sync-state.json
+StandardOutput=journal
+StandardError=journal
