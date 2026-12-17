@@ -25,13 +25,13 @@
 
 ## 二、API 模式：生成自己的网关 Key
 
-Codex（API 模式）和 Claude Code 都需要先申请自己的 Key。
+Codex（API 模式）、Claude Code 和 dsh 都需要先申请自己的 Key（dsh 也支持自备 Key）。
 
 1. 浏览器打开 `https://api.tri.local`，点「统一身份」登录；
 2. 左侧「令牌」→「添加令牌」；
 3. 建议填写：
    - 名称：`codex-<你的用户名>` 或 `claude-<你的用户名>`；
-   - 模型：勾选 `deepseek-flash`、`deepseek-v4-pro`；
+   - 模型：勾选 `deepseek-flash`、`deepseek-search`、`deepseek-fetch`（需要 V4-Pro 再勾 `deepseek-v4-pro`）；
    - IP 白名单：`172.16.0.0/12`（每行一条）；
    - 额度：选「无限额度」；
 4. 保存后复制 `sk-...`（只显示一次，丢了就重新建一个）。
@@ -43,9 +43,27 @@ Codex（API 模式）和 Claude Code 都需要先申请自己的 Key。
 
 ---
 
-## 三、dsh（推荐，开箱即用）
+## 三、dsh
 
-dsh 使用管理员配置的共享网关，**不需要自己配 Key**。
+dsh 支持两种用法：
+- 临时/开箱即用：使用管理员共享配置；
+- **推荐**：用自己的 `api.tri.local` Key（下周起统一切换），并启用网页搜索。
+
+### 配置个人 Key（含网页搜索）
+
+先按第二节生成自己的 Key（记得勾选 `deepseek-search`、`deepseek-fetch`），然后在服务器终端执行：
+
+```bash
+dsh-set-key
+# 按提示粘贴 Key（输入不显示），脚本会校验并保存到 ~/.config/dsh/env
+```
+
+脚本会自动：
+- 校验 Key 是否有效；
+- 保存 `DEEPSEEK_BASE_URL` 和 `DEEPSEEK_API_KEY` 到 `~/.config/dsh/env`（600）；
+- 检查网页搜索配置是否生效。
+
+完成后关闭旧 dsh 窗口/进程，重新运行 `dsh`。
 
 ### 启动
 
@@ -63,6 +81,10 @@ dsh --profile headless "只回复：ok"  # 无界面单轮
 dsh --version                        # 版本
 dsh web --port 0                     # 指定以 Web 方式启动
 ```
+
+### 网页搜索
+
+配置个人 Key 后，直接在会话里让 dsh 搜索即可（例如“搜索今天的北京天气”），它会调用 `web_search` / `web_fetch` 工具；搜索使用你个人 Key，不需要额外配置。
 
 ### 模型
 

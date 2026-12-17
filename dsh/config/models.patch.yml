@@ -30,3 +30,15 @@
   config:
     provider: deepseek-official
     model: deepseek-flash
+# 2026-12-17：Web 搜索/抓取改走 New API 网关的 DeepSeek Search/Fetch API
+# 使用各用户自己的 DEEPSEEK_API_KEY（个人令牌需包含 deepseek-search / deepseek-fetch）
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: deepseek-search-api
+    fetchProvider: deepseek-fetch-api
+- id: web-deepseek-api
+  name: '@deepseek-ai/dsh-web-deepseek-api'
+  config:
+    baseURL: https://api.tri.local/v1/tools
+    apiKeyEnv: DEEPSEEK_API_KEY

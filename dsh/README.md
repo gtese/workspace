@@ -92,6 +92,8 @@ sudo ./scripts/add-host-link.sh
 
 > Claude Code：已共享部署在 `/eda/apps/claude-code`，入口 `claude-ds`；模型 API Key 由用户自己到 `https://api.tri.local` 生成（管理员不代配），见 [`docs/claude-code-使用说明.md`](docs/claude-code-使用说明.md)。
 
+> dsh 个人 Key 与网页搜索：用户运行 `dsh-set-key`（或参考 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)）；网页搜索走网关 DeepSeek Search/Fetch API，令牌需含 `deepseek-search` / `deepseek-fetch`。
+
 > 用户快速上手：见 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)（dsh / Codex / Claude Code / Antigravity，订阅账号与 API Key 两种方式）。
 - [`docs/用户手册.md`](docs/用户手册.md)：给普通用户的使用说明（启动、历史、注意事项）
 - [`docs/服务器使用dsh操作指南.md`](docs/服务器使用dsh操作指南.md)：服务器上使用 dsh 的完整操作指南（用户使用 + 管理员运维 + 排错）

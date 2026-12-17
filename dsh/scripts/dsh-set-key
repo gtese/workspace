@@ -1,0 +1,59 @@
+#!/bin/bash
+# 配置 dsh 使用自己的 api.tri.local Key（同时启用网关 Web 搜索）
+set -u
+ENVF="$HOME/.config/dsh/env"
+BASE="https://api.tri.local"
+
+KEY="${DSH_PERSONAL_KEY:-}"
+if [ -z "$KEY" ]; then
+  if [ -t 0 ]; then
+    printf '请输入你在 %s 生成的 API Key（输入不显示，回车确认）: ' "$BASE" >&2
+    IFS= read -r -s KEY || true
+    printf '\n' >&2
+  else
+    IFS= read -r KEY || true
+  fi
+fi
+KEY=$(printf '%s' "$KEY" | tr -d ' \r\n')
+if [ -z "$KEY" ]; then
+  echo "未输入 Key，已取消。" >&2
+  exit 1
+fi
+case "$KEY" in
+  sk-*) ;;
+  *) KEY="sk-$KEY" ;;
+esac
+
+echo "正在向网关校验 Key ..."
+RESP=$(curl -s -m 20 -H "Authorization: Bearer $KEY" "$BASE/v1/models" 2>/dev/null) || true
+if ! printf '%s' "$RESP" | grep -q '"deepseek-flash"'; then
+  echo "Key 校验失败：网关未返回 deepseek-flash 模型（Key 无效、过期或没有该模型权限）。" >&2
+  exit 1
+fi
+if ! printf '%s' "$RESP" | grep -q '"deepseek-search"' || ! printf '%s' "$RESP" | grep -q '"deepseek-fetch"'; then
+  echo "提示：该 Key 当前没有 deepseek-search / deepseek-fetch 权限，网页搜索可能不可用。" >&2
+  echo "请到 $BASE → 令牌 → 编辑该令牌，勾选 deepseek-flash、deepseek-search、deepseek-fetch（或额度/模型不限制）。" >&2
+fi
+
+mkdir -p "$HOME/.config/dsh"
+chmod 700 "$HOME/.config/dsh" 2>/dev/null || true
+TMP=$(mktemp "$HOME/.config/dsh/env.XXXXXX")
+chmod 600 "$TMP"
+if [ -f "$ENVF" ]; then
+  grep -v '^export DEEPSEEK_API_KEY=' "$ENVF" | grep -v '^export DEEPSEEK_BASE_URL=' > "$TMP" || true
+fi
+{
+  printf "export DEEPSEEK_BASE_URL=%s\n" "$BASE"
+  printf "export DEEPSEEK_API_KEY='%s'\n" "$KEY"
+} >> "$TMP"
+mv "$TMP" "$ENVF"
+chmod 600 "$ENVF"
+
+echo "已保存到 $ENVF（600）。"
+if dsh --profile web --dump-config 2>/dev/null | grep -q 'deepseek-search-api'; then
+  echo "网页搜索配置已生效（deepseek-search-api / deepseek-fetch-api）。"
+else
+  echo "注意：未检测到网页搜索配置，请联系管理员检查共享 models.patch.yml。" >&2
+fi
+echo "请关闭旧的 dsh 窗口/进程后重新运行 dsh。"
+echo '验证：dsh --profile headless "只回复：ok"'

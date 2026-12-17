@@ -1,3 +1,5 @@
+> 2026-12-17 更新：dsh 支持用户自备 `api.tri.local` Key；运行 `dsh-set-key` 即可保存并启用个人 Key 与网页搜索。
+
 # DeepSeek Harness（dsh）服务器使用操作指南
 
 > 适用环境：已由管理员部署 dsh 的 Rocky Linux 8 桌面 VM（如 trivm131 / trivm132 / trivm133）。

@@ -1,0 +1,27 @@
+# 2026-12-17 dsh 个人 Key 与网页搜索验证
+
+## 网关配置
+- 为支持 dsh 网页搜索，在 api.tri.local 增加 DeepSeek Search/Fetch 路由：
+  - 模型 `deepseek-search`、`deepseek-fetch`，加入 default/vip/svip 分组；
+  - 渠道类型 43（DeepSeek），base_url https://api.deepseek.com，key 沿用 DeepSeek 渠道；
+- 共享令牌 `For Server DSH` 过渡期模型白名单：deepseek-flash,deepseek-search,deepseek-fetch；
+- 个人令牌必须包含 deepseek-search / deepseek-fetch 才能使用网页搜索。
+
+## dsh 配置
+- 共享 models.patch.yml 增加：
+  - web.searchProvider = deepseek-search-api
+  - web.fetchProvider = deepseek-fetch-api
+  - web-deepseek-api.baseURL = https://api.tri.local/v1/tools
+  - apiKeyEnv = DEEPSEEK_API_KEY
+
+## 验证
+- 网关 `/v1/tools/search`（共享令牌）→ 200，返回 DeepSeek 搜索结果；
+- 网关 `/v1/tools/fetch` → 200，返回页面 Markdown；
+- 个人令牌（linyiyao token 21）`/v1/tools/search`、`/v1/tools/fetch` → 200；
+- `dsh --profile headless "使用 web_search 搜索..."` → 成功调用搜索并返回中国天气网结果；
+- `dsh-set-key` 脚本在临时 HOME 用个人令牌测试：校验通过、写入 ~/.config/dsh/env（600）、搜索配置检测通过；
+- 使用个人令牌的 dsh headless 搜索成功。
+
+## 注意
+- 共享令牌仍处于过渡期；迁移完成后需从 /eda/apps/deepseek/etc/dsh.env 移除共享 Key；
+- 用户令牌若只选了 deepseek-flash，搜索会被网关拒绝（无 deepseek-search/fetch 权限）。
