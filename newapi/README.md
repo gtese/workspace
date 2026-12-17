@@ -12,7 +12,7 @@
 | 目录 | `/opt/tri-newapi`（`.env` 600） |
 | 数据 | 卷 `tri-newapi-data`、`tri-newapi-pgdata` |
 | 登录 | root 口令（应急）；Keycloak OIDC ✅ 已启用（`sso.tri.local`） |
-| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max）｜ChatGPT Codex 订阅（12 个 gpt-6.x/5.x，vip/svip）｜NeoRouter（GPT 2 个 / Claude 2 个，vip/svip，待充值） |
+| 上游 | DeepSeek（deepseek-flash / deepseek-v4-pro）｜阿里云百炼（qwen3.8-flash/max、qwen-plus、qwen-max）｜ChatGPT Codex 订阅（渠道 6，12 个 gpt-6.x/5.x，**仅 `test` 组，测试用**）｜NeoRouter（GPT 2 / Claude 2，vip/svip/more，待充值） |
 | 备份 | 每日 02:30 → `/var/backups/tri-newapi`，保留 14 天 |
 | 巡检 | 每 5 分钟 `/api/status` → `/var/log/tri-newapi-health.log` |
 | 代码镜像 | https://git.tri.local/it/apigateway.git（`workspace/sync-apigateway.sh` 单向同步） |
@@ -29,7 +29,7 @@
 | 令牌鉴权 / 模型白名单 / IP 白名单 / 流式 SSE | ✅ 通过 |
 | 备份与恢复演练、开机自启、健康巡检 | ✅ 通过 |
 | 用户自助建令牌（Open WebUI 式） | ✅ 域账号登录后自建令牌并调通 deepseek/qwen（测试令牌已删） |
-| 分组访问控制 | ✅ `default` 4 个（deepseek-flash/qwen-max/搜索2个）；`vip`/`svip` 22 个；`more` 组 14 个（12 Codex + 2 Claude，渠道 6/9/10） |
+| 分组访问控制 | ✅ `default` 4 个；`vip`/`svip` 12 个（6 国内 + 2 搜索 + 2 NeoRouter GPT + 2 Claude）；`more` 4 个（2 NeoRouter GPT + 2 Claude）；`test` 12 个 Codex（仅测试，用户组无权访问） |
 | 聊天 / 游乐场 | ✅ 已关闭（侧边栏隐藏；`/chat`、`/chat2link`、`/playground` 直接访问返回 404） |
 | 首页跳转 | ✅ `/` 不再展示营销页：未登录 302 → `/sign-in`，已登录 302 → `/dashboard/overview` |
 | 登录页 | ✅ 只保留「统一身份」登录，隐藏注册与账号密码表单；管理员入口 `/sign-in?admin=1` |
@@ -37,7 +37,7 @@
 | Keycloak OIDC 单点登录 | ✅ 已启用；2026-12-03 以域账号 `linyiyao` 完成登录链路实测，自动建号（普通用户/default） |
 | 阿里云百炼渠道 | ✅ 渠道测试 0.797s；qwen3.8-flash/max、qwen-plus、qwen-max 已定价并跑通（按量付费已生效） |
 | 供应商管理 | ✅ 4 家：DeepSeek（2）、阿里云百炼（4）、ChatGPT（12）、Claude（2）；模型库共 22 条（含 DeepSeek 搜索 2 条） |
-| Codex 订阅渠道 | ✅ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型，`vip` / `svip` 可用，已开启请求体透传 |
+| Codex 订阅渠道 | ⏸ 渠道 6 `ChatGPT Subscription (Codex)`：经 `172.16.10.253:3128` 出海，12 个 Codex 模型；**2026-12-17 起只挂 `test` 组（测试用），不给普通用户**；已开启请求体透传 |
 | NeoRouter 渠道 | ✅ 渠道 9 GPT（`gpt-6.2-sol` / `gpt-6.2-astra`）、渠道 10 Claude（`claude-opus-5-5` / `claude-sonnet-5-5`），直连 254（Key 绑定出口 61.152.165.166），仅 `vip`/`svip`；**账户余额不足，需充值后可用** |
 | 海外模型（Claude/ChatGPT/Gemini） | ✅ Codex 订阅（12 个 GPT）+ NeoRouter（GPT 2 / Claude 2）恢复提供；Gemini 暂无 |
 | dsh 共享部署切网关 | ✅ 2026-12-08 共享 dsh 切到 `api.tri.local`，默认 `deepseek-flash`；可选 DeepSeek + Qwen 共 6 个模型；headless/工具/Web 验证通过 |
