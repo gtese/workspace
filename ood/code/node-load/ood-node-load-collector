@@ -40,7 +40,8 @@ with open(LOCK, 'w') as lock:
                 k, v = token.split('=', 1)
                 fields[k] = v
         node = fields.get('NodeName')
-        if not node or node not in {r.get('node') for r in rows} | {f'172.16.50.{n}' for n in range(150, 156)}:
+        allowed_nodes = {f'172.16.50.{n}' for n in (150, 151, 152, 153, 154, 155, 162, 163)}
+        if not node or node not in {r.get('node') for r in rows} | allowed_nodes:
             continue
         try:
             load = float(fields.get('CPULoad', '0'))
