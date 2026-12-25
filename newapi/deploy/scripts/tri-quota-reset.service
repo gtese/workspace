@@ -1,0 +1,10 @@
+[Unit]
+Description=Reset TRI New API domestic model quotas (monthly)
+After=tri-newapi.service
+Wants=tri-newapi.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/tri-newapi/deploy/scripts/quota-admin.py reset-domestic
+StandardOutput=journal
+StandardError=journal
