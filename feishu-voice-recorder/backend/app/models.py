@@ -37,6 +37,7 @@ class Recording(Base):
     status: Mapped[str] = mapped_column(String(20), default=STATUS_CREATED, index=True)
     duration_sec: Mapped[int] = mapped_column(Integer, default=0)
     session_span_seconds: Mapped[int] = mapped_column(Integer, default=0)
+    capture_alerted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     transcript_json: Mapped[str] = mapped_column(Text, default="")
     summary_json: Mapped[str] = mapped_column(Text, default="")
     error: Mapped[str] = mapped_column(Text, default="")
@@ -291,3 +292,13 @@ class AdminAudit(Base):
     target: Mapped[str] = mapped_column(String(120), default="")
     detail: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AlertState(Base):
+    """看门狗告警去重状态：同一类问题/同一签名在冷却期内不重复推送。"""
+
+    __tablename__ = "alert_states"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    signature: Mapped[str] = mapped_column(String(300), default="")
+    last_sent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

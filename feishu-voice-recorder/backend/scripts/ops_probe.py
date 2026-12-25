@@ -52,8 +52,6 @@ def evaluate(
             problems.append(f"{ops['folder_miss_24h']} 条文档未落位")
         if ops.get("doc_conflict_24h", 0) > 0:
             problems.append(f"{ops['doc_conflict_24h']} 篇文档存在人工修改冲突")
-        if ops.get("incomplete_capture_24h", 0) > 0:
-            problems.append(f"{ops['incomplete_capture_24h']} 条录音疑似不完整（锁屏/切后台导致音频缺失）")
         if ops.get("disk_free_gb") is not None and ops["disk_free_gb"] < min_disk_gb:
             problems.append(f"磁盘剩余 {ops['disk_free_gb']} GB")
         if ops.get("feishu_mode") == "real" and not ops.get("creds_ok", True):

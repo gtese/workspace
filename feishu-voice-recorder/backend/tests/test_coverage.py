@@ -70,4 +70,12 @@ def test_finish_records_span_and_reports_warning(tmp_path: Path) -> None:
         assert "录音不完整" in body["capture_warning"]
         # 正常时长的录音不应告警
         assert client.get(f"/api/v1/recordings/{rid}", headers=HEADERS).json()["capture_warning"]
-    # 清理队列外状态（无副作用）
+        # 清理，避免影响告警去重测试
+        db = SessionLocal()
+        try:
+            rec = db.get(Recording, rid)
+            if rec is not None:
+                db.delete(rec)
+            db.commit()
+        finally:
+            db.close()

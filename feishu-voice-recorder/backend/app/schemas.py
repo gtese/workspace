@@ -59,7 +59,7 @@ class FinishOut(BaseModel):
 
 class HealthOut(BaseModel):
     status: str = "ok"
-    version: str = "1.1.2"
+    version: str = "1.1.3"
     db_ok: bool = True
 
 

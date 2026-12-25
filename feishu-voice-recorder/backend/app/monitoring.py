@@ -17,7 +17,7 @@ from .coverage import capture_gap
 from .db import SessionLocal
 from .feishu.client import FeishuClient
 from .maintenance import backup_state
-from .models import DeliveryLog, Recording, ShareAccess, SummaryRevision, UsageEvent
+from .models import AlertState, DeliveryLog, Recording, ShareAccess, SummaryRevision, UsageEvent
 
 log = logging.getLogger(__name__)
 _stop = threading.Event()
@@ -211,11 +211,15 @@ def snapshot() -> dict:
         usage_cost = [u[3] for u in usage_30d if u[3] is not None]
         if usage_cost and month_cost is None:
             month_cost = round(sum(usage_cost), 2)
-        incomplete_capture_24h = sum(
-            1
+        incomplete_rows = [
+            r
             for r in db.query(Recording).filter(Recording.updated_at >= cutoff24).all()
             if capture_gap(r)[1] > 0
-        )
+        ]
+        incomplete_capture_24h = len(incomplete_rows)
+        incomplete_capture_new = [
+            r.id for r in incomplete_rows if r.capture_alerted_at is None
+        ]
         db_ok = True
     except Exception as exc:  # noqa: BLE001
         log.exception("健康快照失败")
@@ -248,6 +252,7 @@ def snapshot() -> dict:
         "folder_miss_24h": folder_miss_24h,
         "doc_conflict_24h": doc_conflict_24h,
         "incomplete_capture_24h": incomplete_capture_24h,
+        "incomplete_capture_new": incomplete_capture_new,
         "oldest_queued_minutes": oldest_queued_minutes,
         "oldest_active_minutes": oldest_active_minutes,
         "disk_free_gb": round(disk.free / 1024**3, 1) if disk else None,
@@ -308,48 +313,108 @@ def _alert(message: str) -> None:
             log.exception("告警发送失败")
 
 
+def _filter_and_record_alerts(
+    items: list[tuple[str, str, str]], settings
+) -> list[tuple[str, str, str]]:  # noqa: ANN001
+    """按类别+签名去重：相同问题在冷却期内只推送一次；问题消失后清除状态。"""
+    db = SessionLocal()
+    now = datetime.now(UTC).replace(tzinfo=None)
+    due: list[tuple[str, str, str]] = []
+    try:
+        existing = {row.key: row for row in db.query(AlertState).all()}
+        active = {key for key, _, _ in items}
+        for key, sig, msg in items:
+            row = existing.get(key)
+            if (
+                row is None
+                or row.signature != sig
+                or (now - row.last_sent_at).total_seconds() >= settings.alert_repeat_seconds
+            ):
+                due.append((key, sig, msg))
+        for key, row in existing.items():
+            if key not in active:
+                db.delete(row)
+        for key, sig, _msg in due:
+            row = existing.get(key)
+            if row is None:
+                db.add(AlertState(key=key, signature=sig, last_sent_at=now))
+            else:
+                row.signature = sig
+                row.last_sent_at = now
+        db.commit()
+    finally:
+        db.close()
+    return due
+
+
 def check_once() -> list[str]:
     s = snapshot()
     settings = get_settings()
     problems: list[str] = []
+    items: list[tuple[str, str, str]] = []
+
+    def add(key: str, sig: str, msg: str) -> None:
+        problems.append(msg)
+        items.append((key, sig, msg))
+
     if not s.get("db_ok", True):
-        problems.append("数据库不可用")
+        add("database", "down", "数据库不可用")
     if s.get("stuck_jobs", 0) > 0:
-        problems.append(f"{s['stuck_jobs']} 个任务滞留（租约/心跳超时或排队过久）")
+        add("stuck_jobs", str(s["stuck_jobs"]), f"{s['stuck_jobs']} 个任务滞留（租约/心跳超时或排队过久）")
     if (s.get("oldest_active_minutes") or 0) > 60:
-        problems.append(f"最早未完成任务已等待 {s['oldest_active_minutes']} 分钟")
+        add("oldest_active", str(s["oldest_active_minutes"]), f"最早未完成任务已等待 {s['oldest_active_minutes']} 分钟")
     if (s.get("failed_24h", 0) >= 3) and (s.get("failed_rate_24h") or 0) > 0.2:
-        problems.append(
-            f"24 小时内失败 {s['failed_24h']} 条（失败率 {s['failed_rate_24h']:.0%}）"
+        add(
+            "failed_rate",
+            f"{s['failed_24h']}:{s['failed_rate_24h']}",
+            f"24 小时内失败 {s['failed_24h']} 条（失败率 {s['failed_rate_24h']:.0%}）",
         )
     if s.get("dead_letter_24h", 0) > 0:
-        problems.append(f"{s['dead_letter_24h']} 个任务重试耗尽转入失败，需人工重试")
+        add("dead_letter", str(s["dead_letter_24h"]), f"{s['dead_letter_24h']} 个任务重试耗尽转入失败，需人工重试")
     if s.get("folder_miss_24h", 0) > 0:
-        problems.append(f"{s['folder_miss_24h']} 条纪要未能放入「AI录音」目录")
+        add("folder_miss", str(s["folder_miss_24h"]), f"{s['folder_miss_24h']} 条纪要未能放入「AI录音」目录")
     if s.get("doc_conflict_24h", 0) > 0:
-        problems.append(f"{s['doc_conflict_24h']} 篇飞书文档被人工修改，已跳过覆盖")
-    if s.get("incomplete_capture_24h", 0) > 0:
-        problems.append(f"{s['incomplete_capture_24h']} 条录音疑似不完整（会话跨度远大于采集音频）")
+        add("doc_conflict", str(s["doc_conflict_24h"]), f"{s['doc_conflict_24h']} 篇飞书文档被人工修改，已跳过覆盖")
+    new_incomplete = [rid for rid in (s.get("incomplete_capture_new") or []) if rid]
+    if new_incomplete:
+        sig = ",".join(sorted(new_incomplete))
+        add(
+            "incomplete_capture",
+            sig,
+            f"{len(new_incomplete)} 条录音疑似不完整（会话跨度远大于采集音频）",
+        )
     if s.get("disk_free_gb") is not None and s["disk_free_gb"] < 10:
-        problems.append(f"磁盘剩余 {s['disk_free_gb']} GB")
+        add("disk_free", str(s["disk_free_gb"]), f"磁盘剩余 {s['disk_free_gb']} GB")
     if settings.feishu_mode == "real" and not s.get("creds_ok", True):
-        problems.append("飞书/转写/纪要凭据不可读（检查 ~/.mm 挂载与 SELinux 标签，勿输出密钥）")
+        add("creds", "unreadable", "飞书/转写/纪要凭据不可读（检查 ~/.mm 挂载与 SELinux 标签，勿输出密钥）")
     if settings.worker_enabled and s.get("worker_alive") is False:
-        problems.append("worker 线程未运行")
+        add("worker", "dead", "worker 线程未运行")
     if settings.backup_enabled:
         age = s.get("backup_age_hours")
         if s.get("last_backup_ok") is False:
-            problems.append(f"最近一次备份失败：{s.get('backup_error', '')}")
+            add("backup", f"failed:{s.get('backup_error', '')}", f"最近一次备份失败：{s.get('backup_error', '')}")
         elif age is None:
-            problems.append("尚未发现成功的备份记录")
+            add("backup", "missing", "尚未发现成功的备份记录")
         elif age > settings.backup_max_age_hours:
-            problems.append(f"最近一次备份已是 {age} 小时前")
+            add("backup", f"age:{age}", f"最近一次备份已是 {age} 小时前")
     if settings.monthly_budget_yuan and (s.get("month_cost_yuan") or 0) > settings.monthly_budget_yuan:
-        problems.append(
-            f"本月成本 {s['month_cost_yuan']} 元已超出预算 {settings.monthly_budget_yuan} 元"
-        )
-    if problems:
-        _alert("；".join(problems))
+        add("budget", str(s.get("month_cost_yuan")), f"本月成本 {s['month_cost_yuan']} 元已超出预算 {settings.monthly_budget_yuan} 元")
+
+    due = _filter_and_record_alerts(items, settings)
+    if due:
+        _alert("；".join(msg for _, _, msg in due))
+    # 不完整录音只提醒一次（无接收人/发送失败也不重复刷）；缺失状态仍保留在页面和指标中
+    if new_incomplete:
+        db = SessionLocal()
+        try:
+            now = datetime.now(UTC).replace(tzinfo=None)
+            for rid in new_incomplete:
+                rec = db.get(Recording, rid)
+                if rec is not None and rec.capture_alerted_at is None:
+                    rec.capture_alerted_at = now
+            db.commit()
+        finally:
+            db.close()
     return problems
 
 

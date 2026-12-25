@@ -6,7 +6,7 @@ from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-APP_VERSION = "1.1.2"
+APP_VERSION = "1.1.3"
 
 
 class Settings(BaseSettings):
@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     watchdog_seconds: int = 300
     ops_token: str = ""
     alert_open_ids: str = ""
+    alert_repeat_seconds: int = 6 * 3600
     admin_open_ids: str = ""
     retention_days: int = 30
     retention_check_seconds: int = 6 * 3600

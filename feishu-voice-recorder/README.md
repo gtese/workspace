@@ -29,7 +29,7 @@ FM_SYNC_PIPELINE=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0
 - 任务可靠性：租约/心跳、超时自动恢复、自动重试上限、死信与人工重试、取消；文档/卡片/邮件/网站回调幂等，文档被人工修改时不静默覆盖
 - 运维可观测：`/health` 只暴露最小状态（status/version/db_ok）；完整业务指标在 `GET /api/v1/ops/health`（需 `X-Ops-Token`），外部探针 `backend/scripts/ops_probe.py`；每日自动备份与 `scripts/restore_drill.py` 恢复演练
 - API 文档：`/docs`（FastAPI 自动生成）
-- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（当前 118 个用例，最终以实际运行输出为准）
+- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（当前 120 个用例，最终以实际运行输出为准）
 - 浏览器 E2E：`cd backend && FM_E2E_BASE=http://127.0.0.1:8777 ../.venv/bin/python tests/e2e/test_recorder_browser.py`（另有 resume / retry / share / speakers 四个脚本）
 
 ## 界面一览
