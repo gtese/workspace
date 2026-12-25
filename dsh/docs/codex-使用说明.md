@@ -92,3 +92,8 @@ codex-openai exec "..."      # 非交互
 - 订阅模式走企业代理直连 OpenAI，不经过 `api.tri.local`，用的是订阅额度；
 - 登录凭据保存在 `~/.codex-openai/auth.json`（600），不要复制/外传；
 - 需要用户自己有可用的 ChatGPT 订阅账号；具体额度/合规以订阅条款为准。
+
+
+## 模型目录（T3 Code 使用）
+
+`codex-ds` 会在 `~/.codex-newapi/models.json` 写入 DeepSeek 模型目录，并在 `config.toml` 中设置 `model_catalog_json`。这样 T3 Code 通过 Codex provider 也能看到 `deepseek-flash` / `deepseek-v4-pro`；如果 T3 Code 只显示 GPT 模型，重新运行一次 `codex-ds` 让它补写配置。

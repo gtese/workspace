@@ -1,0 +1,21 @@
+# 2026-12-25 T3 Code 共享安装验证
+
+## 安装
+- 安装 T3 Code v0.1.17 Linux x64 CLI：/eda/apps/t3code/0.1.17（NFS 共享，约 543MB）
+- 共享入口：/usr/local/bin/t3 -> /eda/apps/t3code/bin/t3
+- 用户数据目录：~/.t3（每用户独立）；启动器按 UID 分配 40000-41999 端口
+- 134 补装 git 2.43.7（T3 Code 的项目/源码控制依赖）
+
+## 验证
+- t3 --version -> t3 v0.1.17
+- t3 serve --no-browser（临时 T3CODE_HOME）-> 127.0.0.1 监听成功，HTTP / 返回 200
+- 启动器自动端口：UID 对应 40104 监听成功
+- Codex provider 检测：installed=true，status=ready，模型 deepseek-flash / deepseek-v4-pro
+  （codex-ds 写入 models.json + config.toml 的 model_catalog_json）
+- T3 Code 新建项目 + thread：--provider codex --model deepseek-flash --wait 返回 t3-codex-ok
+- 临时测试目录已清理，未改动生产用户 ~/.t3 或 ~/.codex-newapi
+
+## 文件
+- 启动器源码：scripts/t3
+- 官方文档：https://t3.codes/docs
+- 用户说明：docs/t3code-使用说明.md

@@ -94,7 +94,9 @@ sudo ./scripts/add-host-link.sh
 
 > dsh 个人 Key 与网页搜索：用户运行 `dsh-set-key`（或参考 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)）；网页搜索走网关 DeepSeek Search/Fetch API，令牌需含 `deepseek-search` / `deepseek-fetch`。
 
-> 用户快速上手：见 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)（dsh / Codex / Claude Code / Antigravity，订阅账号与 API Key 两种方式）。
+> 用户快速上手：见 [`docs/用户指南-AI工具快速上手.md`](docs/用户指南-AI工具快速上手.md)
+>
+> 新增 T3 Code（`t3`，0.1.17）：见 [`docs/t3code-使用说明.md`](docs/t3code-使用说明.md)；每个用户单独启动，复用现有 Codex/Claude Code/Antigravity provider。（dsh / Codex / Claude Code / Antigravity，订阅账号与 API Key 两种方式）。
 - [`docs/用户手册.md`](docs/用户手册.md)：给普通用户的使用说明（启动、历史、注意事项）
 - [`docs/服务器使用dsh操作指南.md`](docs/服务器使用dsh操作指南.md)：服务器上使用 dsh 的完整操作指南（用户使用 + 管理员运维 + 排错）
 - [`docs/用户指南-VSCode-Cline-OWUI.md`](docs/用户指南-VSCode-Cline-OWUI.md)：获取 OWUI API Key，在 VSCode + Cline 中使用 DeepSeek-V4.1-Flash

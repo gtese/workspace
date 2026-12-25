@@ -1,7 +1,7 @@
 # 服务器 AI 工具用户指南（快速上手）
 
 适用：trivm131 / 132 / 133 / 134 桌面 VM  
-更新时间：2026-12-09
+更新时间：2026-12-25
 
 ---
 
@@ -14,12 +14,14 @@
 | **订阅账号** | Codex（ChatGPT 订阅）、Antigravity IDE/CLI（Google/Gemini 订阅） | 不需要 API Key，登录自己的订阅账号 |
 | **API Key** | Codex、Claude Code（通过网关 `api.tri.local`）；dsh 由管理员共享配置 | Codex/Claude 需要自己生成网关 Key；dsh 不需要 |
 | **开箱即用** | dsh | 不需要任何配置 |
+| **控制台** | T3 Code（`t3`） | 不直接申请新 Key，复用 Codex/Claude Code/Antigravity 的认证 |
 
 > 建议：
 > - 只想和模型对话/写代码、不想折腾订阅：用 **dsh**；
 > - 已有 ChatGPT 订阅：用 **Codex（订阅模式）**；
 > - 已有 Gemini/Google 订阅：用 **Antigravity**；
-> - 想统一用内网网关的 DeepSeek 模型：生成一个 `api.tri.local` Key，用 **Codex（API 模式）** 或 **Claude Code**。
+> - 想统一用内网网关的 DeepSeek 模型：生成一个 `api.tri.local` Key，用 **Codex（API 模式）** 或 **Claude Code**；
+> - 想把多个 coding agent 放在一个 Web 控制台里：用 **T3 Code**（先配置好对应 provider），详见 [`docs/t3code-使用说明.md`](t3code-使用说明.md)。
 
 ---
 
