@@ -13,7 +13,7 @@
 # ============================================================
 services:
   newapi:
-    image: localhost/tri-newapi:1.0.0-rc.52
+    image: localhost/tri-newapi:1.0.0-rc.52-quota-v1
     container_name: tri-newapi
     restart: unless-stopped
     env_file: .env

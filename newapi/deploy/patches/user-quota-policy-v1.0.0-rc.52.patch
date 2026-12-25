@@ -1,0 +1,771 @@
+diff --git a/controller/model.go b/controller/model.go
+index 5dbd137..8eadead 100644
+--- a/controller/model.go
++++ b/controller/model.go
+@@ -264,7 +264,11 @@ func ListModels(c *gin.Context, modelType int) {
+ 		}
+ 	}
+ 	models := service.GetGroupsEnabledModels(ownerGroups)
++	policyUser, _ := model.GetUserById(c.GetInt("id"), false)
+ 	for _, modelName := range models {
++		if policyUser != nil && !model.QuotaPolicyAllows(policyUser, modelName) {
++			continue
++		}
+ 		if modelLimitEnable {
+ 			matchingName := ratio_setting.RoutingMatchModelName(modelName)
+ 			if !tokenModelLimit[modelName] && !tokenModelLimit[matchingName] {
+diff --git a/controller/user.go b/controller/user.go
+index 130cfcc..9a3113e 100644
+--- a/controller/user.go
++++ b/controller/user.go
+@@ -642,10 +642,48 @@ func GetUserModels(c *gin.Context) {
+ 			groupsToQuery = []string{group}
+ 		}
+ 	}
++	models := service.GetGroupsEnabledModels(groupsToQuery)
++	// Only offer models the user is actually authorized to use (user-level
++	// domestic/overseas model permissions). DeepSeek models are always allowed.
++	fullUser, userErr := model.GetUserById(id, false)
++	if userErr == nil && fullUser != nil {
++		classes, classErr := model.GetQuotaModelClassMap()
++		if classErr == nil {
++			filtered := make([]string, 0, len(models))
++			for _, modelName := range models {
++				class := classes[modelName]
++				allowed := true
++				if class == model.QuotaClassDomestic {
++					allowed = model.QuotaModelListContains(fullUser.DomesticModels, modelName)
++				} else if class == model.QuotaClassOverseas {
++					allowed = model.QuotaModelListContains(fullUser.OverseasModels, modelName)
++				}
++				if allowed {
++					filtered = append(filtered, modelName)
++				}
++			}
++			models = filtered
++		}
++	}
++	c.JSON(http.StatusOK, gin.H{
++		"success": true,
++		"message": "",
++		"data":    models,
++	})
++}
++
++// GetUserQuotaModelOptions returns the domestic/overseas model catalog used by
++// the admin "update user" dialog's model checkboxes.
++func GetUserQuotaModelOptions(c *gin.Context) {
++	options, err := model.QuotaModelOptions()
++	if err != nil {
++		common.ApiError(c, err)
++		return
++	}
+ 	c.JSON(http.StatusOK, gin.H{
+ 		"success": true,
+ 		"message": "",
+-		"data":    service.GetGroupsEnabledModels(groupsToQuery),
++		"data":    options,
+ 	})
+ }
+ 
+@@ -665,6 +703,14 @@ func UpdateUser(c *gin.Context) {
+ 		common.ApiErrorT(c, "Invalid input {{error}}", map[string]any{"error": err.Error()})
+ 		return
+ 	}
++	if updatedUser.DomesticQuota < 0 || updatedUser.OverseasQuota < 0 {
++		common.ApiErrorT(c, "Quota cannot be negative")
++		return
++	}
++	if err := model.ValidateQuotaModelSelections(updatedUser.DomesticModels, updatedUser.OverseasModels); err != nil {
++		common.ApiError(c, err)
++		return
++	}
+ 	originUser, err := model.GetUserById(updatedUser.Id, false)
+ 	if err != nil {
+ 		common.ApiError(c, err)
+diff --git a/middleware/distributor.go b/middleware/distributor.go
+index 7243544..686e6f8 100644
+--- a/middleware/distributor.go
++++ b/middleware/distributor.go
+@@ -73,6 +73,14 @@ func Distribute() func(c *gin.Context) {
+ 				}
+ 			}
+ 
++			// User-level domestic / overseas model permissions (admin user attributes).
++			if modelRequest.Model != "" {
++				if apiErr := service.CheckUserModelAccess(c.GetInt("id"), modelRequest.Model); apiErr != nil {
++					abortWithOpenAiMessage(c, apiErr.StatusCode, apiErr.Error())
++					return
++				}
++			}
++
+ 			if shouldSelectChannel {
+ 				if modelRequest.Model == "" {
+ 					abortWithOpenAiMessage(c, http.StatusBadRequest, i18n.T(c, i18n.MsgDistributorModelNameRequired))
+diff --git a/model/model_meta.go b/model/model_meta.go
+index aad115e..e0c304e 100644
+--- a/model/model_meta.go
++++ b/model/model_meta.go
+@@ -38,6 +38,7 @@ type Model struct {
+ 	Description        string         `json:"description,omitempty" gorm:"type:text"`
+ 	Icon               string         `json:"icon,omitempty" gorm:"type:varchar(128)"`
+ 	Tags               string         `json:"tags,omitempty" gorm:"type:varchar(255)"`
++	QuotaClass         string         `json:"quota_class,omitempty" gorm:"type:varchar(16);default:''"`
+ 	VendorID           int            `json:"vendor_id,omitempty" gorm:"index"`
+ 	Endpoints          string         `json:"endpoints,omitempty" gorm:"type:text"`
+ 	SupportedEndpoints []string       `json:"supported_endpoints,omitempty" gorm:"-"`
+diff --git a/model/user.go b/model/user.go
+index 34afca0..66e252d 100644
+--- a/model/user.go
++++ b/model/user.go
+@@ -98,6 +98,11 @@ type User struct {
+ 	UsedQuota            int                        `json:"used_quota" gorm:"type:int;default:0;column:used_quota"` // used quota
+ 	RequestCount         int                        `json:"request_count" gorm:"type:int;default:0;"`               // request number
+ 	Group                string                     `json:"group" gorm:"type:varchar(64);default:'default'"`
++	DomesticModels       string                     `json:"domestic_models" gorm:"type:text"`
++	OverseasModels       string                     `json:"overseas_models" gorm:"type:text"`
++	DomesticQuota        int64                      `json:"domestic_quota" gorm:"type:bigint;default:0"`
++	OverseasQuota        int64                      `json:"overseas_quota" gorm:"type:bigint;default:0"`
++	QuotaCycleStart      int64                      `json:"quota_cycle_start" gorm:"type:bigint;default:0"`
+ 	AffCode              string                     `json:"aff_code" gorm:"type:varchar(32);column:aff_code;uniqueIndex"`
+ 	AffCount             int                        `json:"aff_count" gorm:"type:int;default:0;column:aff_count"`
+ 	AffQuota             int                        `json:"aff_quota" gorm:"type:int;default:0;column:aff_quota"`           // 邀请剩余额度
+@@ -878,10 +883,14 @@ func (user *User) EditWithTx(tx *gorm.DB, updatePassword bool) error {
+ 
+ 	newUser := *user
+ 	updates := map[string]any{
+-		"username":     newUser.Username,
+-		"display_name": newUser.DisplayName,
+-		"group":        newUser.Group,
+-		"remark":       newUser.Remark,
++		"username":        newUser.Username,
++		"display_name":    newUser.DisplayName,
++		"group":           newUser.Group,
++		"remark":          newUser.Remark,
++		"domestic_models": newUser.DomesticModels,
++		"overseas_models": newUser.OverseasModels,
++		"domestic_quota":  newUser.DomesticQuota,
++		"overseas_quota":  newUser.OverseasQuota,
+ 	}
+ 	if updatePassword {
+ 		updates["password"] = newUser.Password
+diff --git a/model/user_quota_policy.go b/model/user_quota_policy.go
+new file mode 100644
+index 0000000..aa12a66
+--- /dev/null
++++ b/model/user_quota_policy.go
+@@ -0,0 +1,175 @@
++package model
++
++import (
++	"strings"
++	"time"
++)
++
++// Quota classes for the user-level model permissions and monthly quotas.
++// ds = DeepSeek (free, unlimited), cn = domestic paid models, os = overseas paid models.
++const (
++	QuotaClassDeepSeek = "ds"
++	QuotaClassDomestic = "cn"
++	QuotaClassOverseas = "os"
++)
++
++var quotaPolicyLocation = time.FixedZone("Asia/Shanghai", 8*3600)
++
++// SplitQuotaModelList parses the comma-separated model permission list stored on users.
++func SplitQuotaModelList(raw string) []string {
++	parts := strings.Split(raw, ",")
++	out := make([]string, 0, len(parts))
++	seen := make(map[string]bool)
++	for _, part := range parts {
++		part = strings.TrimSpace(part)
++		if part == "" || seen[part] {
++			continue
++		}
++		seen[part] = true
++		out = append(out, part)
++	}
++	return out
++}
++
++// QuotaModelListContains reports whether modelName is present in a user's comma-separated permission list.
++func QuotaModelListContains(raw, modelName string) bool {
++	for _, m := range SplitQuotaModelList(raw) {
++		if m == modelName {
++			return true
++		}
++	}
++	return false
++}
++
++// QuotaModelClass returns the billing quota class for a model.
++// Empty means the model has no class configured (legacy behaviour).
++func QuotaModelClass(modelName string) string {
++	var class string
++	err := DB.Table("models").Select("quota_class").
++		Where("model_name = ? AND deleted_at IS NULL", modelName).Limit(1).Scan(&class).Error
++	if err != nil {
++		return ""
++	}
++	return strings.TrimSpace(class)
++}
++
++// GetQuotaModelClassMap returns model_name -> quota_class for all model metadata rows.
++func GetQuotaModelClassMap() (map[string]string, error) {
++	type row struct {
++		ModelName  string
++		QuotaClass string
++	}
++	var rows []row
++	if err := DB.Table("models").Select("model_name, quota_class").
++		Where("deleted_at IS NULL AND quota_class <> ''").Scan(&rows).Error; err != nil {
++		return nil, err
++	}
++	out := make(map[string]string, len(rows))
++	for _, r := range rows {
++		out[r.ModelName] = r.QuotaClass
++	}
++	return out, nil
++}
++
++// QuotaModelOptions returns the selectable domestic / overseas models for the user attribute UI.
++func QuotaModelOptions() (map[string][]string, error) {
++	type row struct {
++		ModelName  string
++		QuotaClass string
++	}
++	var rows []row
++	if err := DB.Table("models").Select("model_name, quota_class").
++		Where("deleted_at IS NULL AND quota_class IN (?, ?)", QuotaClassDomestic, QuotaClassOverseas).
++		Order("quota_class ASC, model_name ASC").Scan(&rows).Error; err != nil {
++		return nil, err
++	}
++	out := map[string][]string{"domestic": {}, "overseas": {}}
++	for _, r := range rows {
++		if r.QuotaClass == QuotaClassDomestic {
++			out["domestic"] = append(out["domestic"], r.ModelName)
++		} else if r.QuotaClass == QuotaClassOverseas {
++			out["overseas"] = append(out["overseas"], r.ModelName)
++		}
++	}
++	return out, nil
++}
++
++// ValidateQuotaModelSelections rejects model names whose class does not match the list.
++func ValidateQuotaModelSelections(domesticModels, overseasModels string) error {
++	classes, err := GetQuotaModelClassMap()
++	if err != nil {
++		return err
++	}
++	for _, m := range SplitQuotaModelList(domesticModels) {
++		if classes[m] != QuotaClassDomestic {
++			return &quotaModelSelectionError{msg: "invalid domestic model: " + m}
++		}
++	}
++	for _, m := range SplitQuotaModelList(overseasModels) {
++		if classes[m] != QuotaClassOverseas {
++			return &quotaModelSelectionError{msg: "invalid overseas model: " + m}
++		}
++	}
++	return nil
++}
++
++type quotaModelSelectionError struct{ msg string }
++
++func (e *quotaModelSelectionError) Error() string { return e.msg }
++
++// QuotaPolicyAllows reports whether a user's selected model lists allow modelName.
++func QuotaPolicyAllows(user *User, modelName string) bool {
++	if user == nil {
++		return false
++	}
++	class := QuotaModelClass(modelName)
++	switch class {
++	case QuotaClassDeepSeek:
++		return true
++	case QuotaClassDomestic:
++		return QuotaModelListContains(user.DomesticModels, modelName)
++	case QuotaClassOverseas:
++		return QuotaModelListContains(user.OverseasModels, modelName)
++	default:
++		// Unclassified/legacy model: do not break existing access.
++		return true
++	}
++}
++
++// QuotaPolicyMonthlyAllowance returns the configured monthly allowance (quota units) for a class.
++func QuotaPolicyMonthlyAllowance(user *User, class string) int64 {
++	if user == nil {
++		return 0
++	}
++	switch class {
++	case QuotaClassDomestic:
++		return user.DomesticQuota
++	case QuotaClassOverseas:
++		return user.OverseasQuota
++	}
++	return 0
++}
++
++// QuotaPolicyPeriodStart returns the start of the current monthly quota period.
++// A user's quota_cycle_start lets us start the first partial month at the moment
++// the policy was introduced; after the next month boundary the calendar month wins,
++// so the allowance resets automatically every month without a cron job.
++func QuotaPolicyPeriodStart(cycleStart int64) int64 {
++	now := time.Now().In(quotaPolicyLocation)
++	monthStart := time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, quotaPolicyLocation).Unix()
++	if cycleStart > monthStart {
++		return cycleStart
++	}
++	return monthStart
++}
++
++// QuotaPolicyUsed sums successfully-consumed quota for one class since `since`.
++// Uses the consumption logs, so no separate mutable counter can drift.
++func QuotaPolicyUsed(userId int, class string, since int64) (int64, error) {
++	var total int64
++	err := LOG_DB.Table("logs").
++		Where("user_id = ? AND type = ? AND created_at >= ?", userId, LogTypeConsume, since).
++		Where("model_name IN (SELECT model_name FROM models WHERE deleted_at IS NULL AND quota_class = ?)", class).
++		Select("COALESCE(SUM(quota), 0)").Scan(&total).Error
++	return total, err
++}
+diff --git a/relay/responses_websocket.go b/relay/responses_websocket.go
+index acd8e5b..be33884 100644
+--- a/relay/responses_websocket.go
++++ b/relay/responses_websocket.go
+@@ -1065,6 +1065,9 @@ func buildResponsesWSErrorPayload(eventID, streamID string, apiErr *types.NewAPI
+ // pinned to a channel: the check is stricter there on purpose, because a
+ // persistent connection keeps serving the model after the pin was resolved.
+ func checkResponsesWSModelAccess(c *gin.Context, modelName string) *types.NewAPIError {
++	if apiErr := service.CheckUserModelAccess(c.GetInt("id"), modelName); apiErr != nil {
++		return apiErr
++	}
+ 	if !common.GetContextKeyBool(c, appconstant.ContextKeyTokenModelLimitEnabled) {
+ 		return nil
+ 	}
+diff --git a/router/api-router.go b/router/api-router.go
+index 46195c2..ba5889a 100644
+--- a/router/api-router.go
++++ b/router/api-router.go
+@@ -154,6 +154,7 @@ func SetApiRouter(router *gin.Engine) {
+ 			adminRoute.Use(middleware.AdminAuth())
+ 			{
+ 				adminRoute.GET("/", controller.GetAllUsers)
++				adminRoute.GET("/quota-model-options", controller.GetUserQuotaModelOptions)
+ 				adminRoute.GET("/topup", controller.GetAllTopUps)
+ 				adminRoute.POST("/topup/complete", controller.AdminCompleteTopUp)
+ 				adminRoute.GET("/search", controller.SearchUsers)
+diff --git a/service/billing.go b/service/billing.go
+index 091fbf3..92dfef9 100644
+--- a/service/billing.go
++++ b/service/billing.go
+@@ -22,6 +22,9 @@ const (
+ // 会话已存在时（任务重试换到另一个渠道）把预扣补到 preConsumedQuota，
+ // 和首次预扣一样必须由余额覆盖。
+ func PreConsumeBilling(c *gin.Context, preConsumedQuota int, relayInfo *relaycommon.RelayInfo) *types.NewAPIError {
++	if apiErr := CheckUserCategoryQuota(relayInfo, preConsumedQuota); apiErr != nil {
++		return apiErr
++	}
+ 	if relayInfo != nil && relayInfo.QuotaClamp != nil {
+ 		return types.NewErrorWithStatusCode(
+ 			relayInfo.QuotaClamp,
+diff --git a/service/user_quota_policy.go b/service/user_quota_policy.go
+new file mode 100644
+index 0000000..390db78
+--- /dev/null
++++ b/service/user_quota_policy.go
+@@ -0,0 +1,82 @@
++package service
++
++import (
++	"errors"
++	"fmt"
++	"net/http"
++
++	"github.com/QuantumNous/new-api/common"
++	"github.com/QuantumNous/new-api/model"
++	relaycommon "github.com/QuantumNous/new-api/relay/common"
++	"github.com/QuantumNous/new-api/relaykit/types"
++	"github.com/QuantumNous/new-api/setting/operation_setting"
++)
++
++// CheckUserModelAccess enforces the user-level model permission lists.
++// DeepSeek models are always allowed; other models must be selected in the
++// user's domestic or overseas model list in the admin user dialog.
++func CheckUserModelAccess(userId int, modelName string) *types.NewAPIError {
++	class := model.QuotaModelClass(modelName)
++	if class != model.QuotaClassDomestic && class != model.QuotaClassOverseas {
++		return nil // DeepSeek or unclassified legacy model
++	}
++	user, err := model.GetUserById(userId, false)
++	if err != nil {
++		return types.NewError(err, types.ErrorCodeQueryDataError, types.ErrOptionWithSkipRetry())
++	}
++	if !model.QuotaPolicyAllows(user, modelName) {
++		return types.NewErrorWithStatusCode(
++			fmt.Errorf("该模型 %s 未授权给当前用户（请联系管理员在用户属性中勾选）", modelName),
++			types.ErrorCodeAccessDenied, http.StatusForbidden, types.ErrOptionWithSkipRetry())
++	}
++	return nil
++}
++
++func quotaPolicyAmountText(class string, quota int64) string {
++	usd := float64(quota) / common.QuotaPerUnit
++	if class == model.QuotaClassOverseas {
++		return fmt.Sprintf("$%.2f", usd)
++	}
++	return fmt.Sprintf("¥%.2f", usd*operation_setting.USDExchangeRate)
++}
++
++// CheckUserCategoryQuota checks the user's domestic or overseas monthly quota.
++// Usage is derived from consumed logs in the current period, so the monthly
++// reset is purely calendar-driven (no scheduled counters to reset).
++func CheckUserCategoryQuota(relayInfo *relaycommon.RelayInfo, preConsumedQuota int) *types.NewAPIError {
++	if relayInfo == nil {
++		return nil
++	}
++	modelName := relayInfo.OriginModelName
++	class := model.QuotaModelClass(modelName)
++	if class != model.QuotaClassDomestic && class != model.QuotaClassOverseas {
++		return nil
++	}
++	if apiErr := CheckUserModelAccess(relayInfo.UserId, modelName); apiErr != nil {
++		return apiErr
++	}
++	user, err := model.GetUserById(relayInfo.UserId, false)
++	if err != nil {
++		return types.NewError(err, types.ErrorCodeQueryDataError, types.ErrOptionWithSkipRetry())
++	}
++	allowance := model.QuotaPolicyMonthlyAllowance(user, class)
++	periodStart := model.QuotaPolicyPeriodStart(user.QuotaCycleStart)
++	used, err := model.QuotaPolicyUsed(user.Id, class, periodStart)
++	if err != nil {
++		return types.NewError(err, types.ErrorCodeQueryDataError, types.ErrOptionWithSkipRetry())
++	}
++	if allowance <= 0 || used >= allowance || (preConsumedQuota > 0 && used+int64(preConsumedQuota) > allowance) {
++		label := "国内模型"
++		if class == model.QuotaClassOverseas {
++			label = "海外模型"
++		}
++		return types.NewErrorWithStatusCode(
++			fmt.Errorf("本月%s额度不足：已用 %s / 月额度 %s。请让管理员在用户属性中调整额度。",
++				label, quotaPolicyAmountText(class, used), quotaPolicyAmountText(class, allowance)),
++			types.ErrorCodeInsufficientUserQuota, http.StatusForbidden, types.ErrOptionWithSkipRetry())
++	}
++	return nil
++}
++
++// ensure errors import is used even if future refactors remove direct calls
++var _ = errors.New
+diff --git a/web/src/features/users/api.ts b/web/src/features/users/api.ts
+index 4f1e8c2..e4f6dc7 100644
+--- a/web/src/features/users/api.ts
++++ b/web/src/features/users/api.ts
+@@ -204,6 +204,16 @@ export async function resetUserTwoFA(
+ /**
+  * Get all available groups
+  */
++export interface QuotaModelOptions {
++  domestic: string[]
++  overseas: string[]
++}
++
++export async function getQuotaModelOptions(): Promise<ApiResponse<QuotaModelOptions>> {
++  const res = await api.get('/api/user/quota-model-options')
++  return res.data
++}
++
+ export async function getGroups(): Promise<ApiResponse<string[]>> {
+   const res = await api.get('/api/group/')
+   return res.data
+diff --git a/web/src/features/users/components/users-mutate-drawer.tsx b/web/src/features/users/components/users-mutate-drawer.tsx
+index 93dae34..3dc1506 100644
+--- a/web/src/features/users/components/users-mutate-drawer.tsx
++++ b/web/src/features/users/components/users-mutate-drawer.tsx
+@@ -35,6 +35,7 @@ import { PasswordInput } from '@/components/password-input'
+ import { PasswordStrength } from '@/components/password-strength'
+ import { PermissionMatrix } from '@/components/permission-matrix'
+ import { Button } from '@/components/ui/button'
++import { Checkbox } from '@/components/ui/checkbox'
+ import { Combobox } from '@/components/ui/combobox'
+ import {
+   Form,
+@@ -87,6 +88,7 @@ import {
+   updateUser,
+   getUser,
+   getGroups,
++  getQuotaModelOptions,
+   getPermissionCatalog,
+ } from '../api'
+ import { BINDING_FIELDS, ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants'
+@@ -131,6 +133,14 @@ export function UsersMutateDrawer({
+ 
+   const groups = groupsData?.data || []
+ 
++  const { data: quotaModelOptionsData } = useQuery({
++    queryKey: ['quota-model-options'],
++    queryFn: async () => requireServerSuccess(await getQuotaModelOptions()),
++    staleTime: 5 * 60 * 1000,
++  })
++  const domesticModelOptions = quotaModelOptionsData?.data?.domestic ?? []
++  const overseasModelOptions = quotaModelOptionsData?.data?.overseas ?? []
++
+   // Permission catalog is owned by the backend; fetched once and reused.
+   const { data: permissionCatalog = EMPTY_PERMISSION_CATALOG } = useQuery({
+     queryKey: ['admin-permission-catalog'],
+@@ -452,6 +462,136 @@ export function UsersMutateDrawer({
+                     )}
+                   />
+ 
++                  <FormField
++                    control={form.control}
++                    name='domestic_models'
++                    render={({ field }) => (
++                      <FormItem>
++                        <FormLabel>国内模型（多选）</FormLabel>
++                        <div className='grid gap-2 sm:grid-cols-2'>
++                          {domesticModelOptions.length === 0 ? (
++                            <span className='text-muted-foreground text-xs'>
++                              暂无可用模型
++                            </span>
++                          ) : (
++                            domesticModelOptions.map((modelName) => {
++                              const selected = (field.value ?? []).includes(modelName)
++                              return (
++                                <label
++                                  key={modelName}
++                                  className='flex items-center gap-2 text-sm'
++                                >
++                                  <Checkbox
++                                    checked={selected}
++                                    onCheckedChange={(value) => {
++                                      const current = field.value ?? []
++                                      field.onChange(
++                                        value === true
++                                          ? [...current, modelName]
++                                          : current.filter((name) => name !== modelName)
++                                      )
++                                    }}
++                                  />
++                                  <span className='break-all'>{modelName}</span>
++                                </label>
++                              )
++                            })
++                          )}
++                        </div>
++                        <FormDescription>勾选该用户可以调用的国内收费模型；不勾选即不可用。</FormDescription>
++                        <FormMessage />
++                      </FormItem>
++                    )}
++                  />
++
++                  <FormField
++                    control={form.control}
++                    name='domestic_quota_yuan'
++                    render={({ field }) => (
++                      <FormItem>
++                        <FormLabel>国内模型每月额度（元）</FormLabel>
++                        <FormControl>
++                          <Input
++                            type='number'
++                            min={0}
++                            step='0.01'
++                            value={field.value ?? 0}
++                            onChange={(event) =>
++                              field.onChange(Number(event.target.value))
++                            }
++                          />
++                        </FormControl>
++                        <FormDescription>每月 1 日 00:00（Asia/Shanghai）重置回该数值。</FormDescription>
++                        <FormMessage />
++                      </FormItem>
++                    )}
++                  />
++
++                  <FormField
++                    control={form.control}
++                    name='overseas_models'
++                    render={({ field }) => (
++                      <FormItem>
++                        <FormLabel>海外模型（多选）</FormLabel>
++                        <div className='grid gap-2 sm:grid-cols-2'>
++                          {overseasModelOptions.length === 0 ? (
++                            <span className='text-muted-foreground text-xs'>
++                              暂无可用模型
++                            </span>
++                          ) : (
++                            overseasModelOptions.map((modelName) => {
++                              const selected = (field.value ?? []).includes(modelName)
++                              return (
++                                <label
++                                  key={modelName}
++                                  className='flex items-center gap-2 text-sm'
++                                >
++                                  <Checkbox
++                                    checked={selected}
++                                    onCheckedChange={(value) => {
++                                      const current = field.value ?? []
++                                      field.onChange(
++                                        value === true
++                                          ? [...current, modelName]
++                                          : current.filter((name) => name !== modelName)
++                                      )
++                                    }}
++                                  />
++                                  <span className='break-all'>{modelName}</span>
++                                </label>
++                              )
++                            })
++                          )}
++                        </div>
++                        <FormDescription>勾选该用户可以调用的海外模型；不勾选即不可用。</FormDescription>
++                        <FormMessage />
++                      </FormItem>
++                    )}
++                  />
++
++                  <FormField
++                    control={form.control}
++                    name='overseas_quota_usd'
++                    render={({ field }) => (
++                      <FormItem>
++                        <FormLabel>海外模型额度（美元）</FormLabel>
++                        <FormControl>
++                          <Input
++                            type='number'
++                            min={0}
++                            step='0.01'
++                            value={field.value ?? 0}
++                            onChange={(event) =>
++                              field.onChange(Number(event.target.value))
++                            }
++                          />
++                        </FormControl>
++                        <FormDescription>海外额度不自动重置，由管理员按人设置。</FormDescription>
++                        <FormMessage />
++                      </FormItem>
++                    )}
++                  />
++
+                   <FormField
+                     control={form.control}
+                     name='quota_dollars'
+diff --git a/web/src/features/users/lib/user-form.ts b/web/src/features/users/lib/user-form.ts
+index bc6c789..3b65125 100644
+--- a/web/src/features/users/lib/user-form.ts
++++ b/web/src/features/users/lib/user-form.ts
+@@ -18,6 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
+ */
+ import { z } from 'zod'
+ 
++import { getCurrencyDisplay } from '@/lib/currency'
+ import {
+   type PermissionCatalog,
+   type AdminPermissionMatrix,
+@@ -41,6 +42,10 @@ export const userFormSchema = z.object({
+   quota_dollars: z.number().min(0).optional(),
+   group: z.string().optional(),
+   remark: z.string().optional(),
++  domestic_models: z.array(z.string()).optional(),
++  overseas_models: z.array(z.string()).optional(),
++  domestic_quota_yuan: z.number().min(0).optional(),
++  overseas_quota_usd: z.number().min(0).optional(),
+   admin_permissions: z
+     .record(z.string(), z.record(z.string(), z.boolean()))
+     .optional(),
+@@ -60,6 +65,10 @@ export const USER_FORM_DEFAULT_VALUES: UserFormValues = {
+   quota_dollars: 0,
+   group: DEFAULT_GROUP,
+   remark: '',
++  domestic_models: [],
++  overseas_models: [],
++  domestic_quota_yuan: 1000,
++  overseas_quota_usd: 0,
+   // Filled against the backend catalog at render time; see UsersMutateDrawer.
+   admin_permissions: {},
+ }
+@@ -98,9 +107,20 @@ export function transformFormDataToPayload(
+   if (userId === undefined) {
+     payload.role = role
+   } else {
+-    // For update: quota is adjusted atomically via /api/user/manage, not sent here
++    // For update: the total wallet quota is adjusted atomically via /api/user/manage,
++    // not sent here. The two category quotas below are stored on the user and
++    // enforced by the gateway's per-user monthly quota policy.
++    const { config } = getCurrencyDisplay()
+     payload.group = data.group
+     payload.remark = data.remark || undefined
++    payload.domestic_models = (data.domestic_models || []).join(',')
++    payload.overseas_models = (data.overseas_models || []).join(',')
++    payload.domestic_quota = Math.round(
++      (data.domestic_quota_yuan || 0) * config.quotaPerUnit / config.usdExchangeRate
++    )
++    payload.overseas_quota = Math.round(
++      (data.overseas_quota_usd || 0) * config.quotaPerUnit
++    )
+     payload.id = userId
+   }
+ 
+@@ -112,7 +132,19 @@ export function transformFormDataToPayload(
+  * through as-is (the backend already returns a full matrix); it is filled against
+  * the catalog at render time in UsersMutateDrawer.
+  */
++function splitModelList(value?: string): string[] {
++  return Array.from(
++    new Set(
++      (value || '')
++        .split(',')
++        .map((item) => item.trim())
++        .filter(Boolean)
++    )
++  )
++}
++
+ export function transformUserToFormDefaults(user: User): UserFormValues {
++  const { config } = getCurrencyDisplay()
+   return {
+     username: user.username,
+     display_name: user.display_name,
+@@ -121,6 +153,14 @@ export function transformUserToFormDefaults(user: User): UserFormValues {
+     quota_dollars: quotaUnitsToDollars(user.quota),
+     group: user.group || DEFAULT_GROUP,
+     remark: user.remark || '',
++    domestic_models: splitModelList(user.domestic_models),
++    overseas_models: splitModelList(user.overseas_models),
++    domestic_quota_yuan: Number(
++      ((user.domestic_quota || 0) * config.usdExchangeRate / config.quotaPerUnit).toFixed(2)
++    ),
++    overseas_quota_usd: Number(
++      ((user.overseas_quota || 0) / config.quotaPerUnit).toFixed(2)
++    ),
+     admin_permissions: user.admin_permissions ?? {},
+   }
+ }
+diff --git a/web/src/features/users/types.ts b/web/src/features/users/types.ts
+index ac73c97..9d7bae3 100644
+--- a/web/src/features/users/types.ts
++++ b/web/src/features/users/types.ts
+@@ -46,6 +46,11 @@ export const userSchema = z.object({
+   used_quota: z.number(),
+   request_count: z.number(),
+   group: z.string(),
++  domestic_models: z.string().optional(),
++  overseas_models: z.string().optional(),
++  domestic_quota: z.number().optional(),
++  overseas_quota: z.number().optional(),
++  quota_cycle_start: z.number().optional(),
+   aff_code: z.string().optional(),
+   aff_count: z.number().optional(),
+   aff_quota: z.number().optional(),
+@@ -125,6 +130,10 @@ export interface UserFormData {
+   quota?: number // Only used when updating user
+   group?: string // Only used when updating user
+   remark?: string // Only used when updating user
++  domestic_models?: string // comma-separated allowed domestic model names
++  overseas_models?: string // comma-separated allowed overseas model names
++  domestic_quota?: number // quota units, monthly CNY allowance
++  overseas_quota?: number // quota units, USD allowance
+   admin_permissions?: AdminPermissionMatrix
+ }
+ 
