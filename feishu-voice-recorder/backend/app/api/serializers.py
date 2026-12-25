@@ -4,6 +4,7 @@ import json
 from datetime import UTC
 
 from .. import storage
+from ..coverage import capture_gap
 from ..models import Recording
 from ..schemas import RecordingOut
 from ..security import signed_url
@@ -21,12 +22,16 @@ def iso_utc(value) -> str:
 
 
 def to_out(rec: Recording, include_detail: bool = False) -> RecordingOut:
+    span, gap, warning = capture_gap(rec)
     data = RecordingOut(
         id=rec.id,
         title=rec.title,
         scene=rec.scene,
         status=rec.status,
         duration_sec=rec.duration_sec,
+        session_span_seconds=span,
+        capture_gap_seconds=gap,
+        capture_warning=warning,
         created_at=iso_utc(rec.created_at),
         segment_count=len(rec.segments),
         next_segment_index=max((s.idx for s in rec.segments), default=-1) + 1,

@@ -13,6 +13,7 @@ import threading
 from datetime import UTC, datetime, timedelta
 
 from .config import APP_VERSION, get_settings
+from .coverage import capture_gap
 from .db import SessionLocal
 from .feishu.client import FeishuClient
 from .maintenance import backup_state
@@ -210,6 +211,11 @@ def snapshot() -> dict:
         usage_cost = [u[3] for u in usage_30d if u[3] is not None]
         if usage_cost and month_cost is None:
             month_cost = round(sum(usage_cost), 2)
+        incomplete_capture_24h = sum(
+            1
+            for r in db.query(Recording).filter(Recording.updated_at >= cutoff24).all()
+            if capture_gap(r)[1] > 0
+        )
         db_ok = True
     except Exception as exc:  # noqa: BLE001
         log.exception("健康快照失败")
@@ -241,6 +247,7 @@ def snapshot() -> dict:
         "retry_rate_24h": retry_rate_24h,
         "folder_miss_24h": folder_miss_24h,
         "doc_conflict_24h": doc_conflict_24h,
+        "incomplete_capture_24h": incomplete_capture_24h,
         "oldest_queued_minutes": oldest_queued_minutes,
         "oldest_active_minutes": oldest_active_minutes,
         "disk_free_gb": round(disk.free / 1024**3, 1) if disk else None,
@@ -321,6 +328,8 @@ def check_once() -> list[str]:
         problems.append(f"{s['folder_miss_24h']} 条纪要未能放入「AI录音」目录")
     if s.get("doc_conflict_24h", 0) > 0:
         problems.append(f"{s['doc_conflict_24h']} 篇飞书文档被人工修改，已跳过覆盖")
+    if s.get("incomplete_capture_24h", 0) > 0:
+        problems.append(f"{s['incomplete_capture_24h']} 条录音疑似不完整（会话跨度远大于采集音频）")
     if s.get("disk_free_gb") is not None and s["disk_free_gb"] < 10:
         problems.append(f"磁盘剩余 {s['disk_free_gb']} GB")
     if settings.feishu_mode == "real" and not s.get("creds_ok", True):

@@ -34,7 +34,8 @@
   <div class="card" id="recCard">
     <div class="rec"><span id="dot" class="dot" style="display:none"></span><span id="timer" class="timer">00:00</span></div>
     <div class="level"><i id="levelBar"></i></div>
-    <div class="meta" id="hint">手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒，锁屏或切后台可能暂停录音）。</div>
+    <div class="meta" id="hint">手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒）。iPhone 锁屏或切到后台后系统会暂停网页录音，长会议请保持本页面在前台，或使用系统录音后上传。</div>
+    <div class="meta" id="interruptWarn" style="display:none;color:#b45309;margin-top:6px"></div>
     <div class="row">
       <button id="btnStart">开始录音</button>
       <button id="btnStop" class="danger" disabled title="结束并生成纪要">结束生成纪要</button>
@@ -42,6 +43,13 @@
     </div>
     <div class="log" id="status" style="margin-top:12px"></div>
     <div class="row" id="retryBox" style="display:none"><button id="btnRetryUpload" class="danger">重试上传本段</button></div>
+  </div>
+
+  <div class="card" id="uploadCard">
+    <h2 style="margin:0 0 6px;font-size:16px">长时间会议 / 手机锁屏时</h2>
+    <div class="meta">iPhone 锁屏或切后台会暂停网页录音。可用系统「语音备忘录」录完整场，再在这里选择录音文件生成纪要（m4a/mp3/wav/webm，≤120MB）。</div>
+    <input type="file" id="audioFile" accept="audio/*,.m4a,.mp3,.wav,.webm" style="margin-top:8px">
+    <div class="row" style="margin-top:8px"><button id="btnUploadAudio">上传录音并生成纪要</button></div>
   </div>
 
   <div class="card">
@@ -442,13 +450,22 @@ async function waitOnline() {
   log('网络已恢复，继续上传…');
 }
 async function enqueue(idx, blob) {
-  if (!blob || blob.size < 1000) return;
+  if (!blob || blob.size < 1000) return false;
+  if (!state.rid) return false;
   const item = { rid: state.rid, idx, blob, attempts: 0 };
   state.pending.push(item);
   // 先落 IndexedDB 再上传：页面被杀/断网也不会丢当前段
   await idbPut(state.rid + ':' + idx, { rid: state.rid, idx, blob, ts: Date.now() });
   queueHint();
   pump();
+  return true;
+}
+// 只有真正拿到音频数据时才推进分段编号：避免空/极短缓冲造成服务端出现"神秘的缺失段"
+async function flushSegment() {
+  if (!state.rec) return false;
+  const blob = state.rec.flush();
+  if (!blob || blob.size < 1000) return false;
+  return enqueue(state.idx++, blob);
 }
 async function pump() {
   if (state.pumping || !state.rid) return;
@@ -484,7 +501,7 @@ async function pump() {
     }
   } finally {
     state.pumping = false;
-    if (!state.pending.length) $('#hint').textContent = '手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒，锁屏或切后台可能暂停录音）。';
+    if (!state.pending.length) $('#hint').textContent = '手机放桌面中央，录音时请保持屏幕常亮；每 30 秒自动保存一段（强退/来电最多丢约 30 秒）。iPhone 锁屏或切到后台后系统会暂停网页录音，长会议请保持本页面在前台，或使用系统录音后上传。';
   }
   if (state.finishing && !state.pending.length) await doFinish();
 }
@@ -520,35 +537,71 @@ function tick() {
 }
 async function rotateSegment() {
   if (!state.running || !state.rec) return;
-  const blob = state.rec.flush();
-  await enqueue(state.idx++, blob);
+  await flushSegment();
   if (state.running) state.rotate = setTimeout(rotateSegment, SEG_MS);
 }
 let wakeLock = null;
+let wakeWarned = false;
 async function acquireWakeLock() {
   try {
     if ('wakeLock' in navigator) {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
+      return;
     }
-  } catch (e) { /* 忽略 */ }
+    if (state.running && !wakeWarned) { wakeWarned = true; log('提示：当前环境不支持屏幕常亮锁定，锁屏/切后台会暂停录音；请手动保持屏幕常亮。'); }
+  } catch (e) {
+    if (state.running && !wakeWarned) { wakeWarned = true; log('提示：屏幕常亮申请失败，请保持本页面在前台并手动关闭自动锁屏；否则锁屏会暂停录音。'); }
+  }
+}
+function showInterruptWarn(msg) {
+  const el = $('#interruptWarn');
+  if (!el) return;
+  el.style.display = 'block';
+  el.textContent = msg;
+}
+async function handleVisibilityReturn() {
+  if (!state.hiddenAt) return;
+  const hiddenMs = Date.now() - state.hiddenAt;
+  state.hiddenAt = 0;
+  const secs = Math.round(hiddenMs / 1000);
+  const mins = Math.round(hiddenMs / 6000) / 10;
+  try {
+    if (state.rec && state.rec.ctx && state.rec.ctx.state !== 'running') await state.rec.ctx.resume();
+  } catch (e) { /* 忽略，后面检查状态 */ }
+  if (state.running) {
+    clearTimeout(state.rotate);
+    state.rotate = setTimeout(rotateSegment, SEG_MS);
+  }
+  if (hiddenMs > 15000) {
+    const msg = '检测到切后台/锁屏约 ' + (mins >= 1 ? mins + ' 分钟' : secs + ' 秒') +
+      '，这段时间系统可能已暂停录音，音频可能缺失且无法补录。请保持本页面在前台/屏幕常亮，或改用系统录音后上传。';
+    showInterruptWarn(msg + '（结束后系统会对比会话跨度与采集时长并提示缺失量。）');
+    log(msg);
+  }
+  setTimeout(() => {
+    if (state.running && state.rec && state.rec.ctx && state.rec.ctx.state !== 'running') {
+      log('提示：录音音频仍被系统挂起，请结束本次录音并重新开始，或使用系统录音后上传。');
+    }
+  }, 800);
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden' && state.running && state.rec) {
     // 切后台/锁屏前立即落盘当前缓冲，缩小可能丢失的区间
-    const blob = state.rec.flush();
-    if (blob) {
-      clearTimeout(state.rotate);
-      enqueue(state.idx++, blob);
-      state.rotate = setTimeout(rotateSegment, SEG_MS);
-    }
+    if (!state.hiddenAt) state.hiddenAt = Date.now();
+    clearTimeout(state.rotate);
+    flushSegment();
+    log('页面切到后台或锁屏：iOS 可能暂停网页录音，请尽量保持本页面在前台。');
   }
-  if (document.visibilityState === 'visible' && state.running && !wakeLock) acquireWakeLock();
+  if (document.visibilityState === 'visible' && state.running) {
+    if (!wakeLock) acquireWakeLock();
+    handleVisibilityReturn();
+  }
 });
 window.addEventListener('pagehide', () => {
   if (state.running && state.rec) {
-    const blob = state.rec.flush();
-    if (blob) enqueue(state.idx++, blob);
+    if (!state.hiddenAt) state.hiddenAt = Date.now();
+    flushSegment();
   }
 });
 
@@ -560,6 +613,8 @@ async function startSession() {
 async function _startSession() {
   $('#result').style.display = 'none';
   $('#status').textContent = '';
+  state.hiddenAt = 0; wakeWarned = false;
+  const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
   if (!titleTouched || !$('#title').value.trim()) $('#title').value = autoTitle();
   const rec = await createRecording();
   state.rid = rec.id; state.idx = 0; state.pending = []; state.finishing = false;
@@ -592,9 +647,8 @@ async function _stopSession() {
   if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
   $('#dot').style.display = 'none';
   setRecordingButtons(false);
-  const blob = state.rec.flush();
   const stopping = state.rec.stop();
-  enqueue(state.idx++, blob);
+  flushSegment();
   log('录音结束，处理中…');
   if (!state.pending.length) await doFinish();
   else log('等待 ' + state.pending.length + ' 段上传完成后自动生成纪要…');
@@ -670,8 +724,12 @@ async function poll() {
       ? '<div class="meta" style="color:#f04438;margin-top:8px">飞书卡片未发送。</div>' +
         '<div class="row"><button id="btnResend" class="ghost">重新发送卡片</button></div>'
       : '';
+    const captureWarn = rec.capture_warning
+      ? '<div class="meta" style="color:#b45309;margin-top:8px">⚠️ ' + escHtml(rec.capture_warning) + '</div>'
+      : '';
     $('#result').innerHTML = '<h1>' + escHtml(rec.title) + '</h1>' +
       '<div class="meta">时长 ' + Math.round(rec.duration_sec) + ' 秒 · ' + rec.segment_count + ' 段</div>' + attemptInfo +
+      captureWarn +
       '<p>' + escHtml(s.summary || '') + '</p>' + docBtn + cardWarn +
       '<div class="row"><button id="btnOpenDetail">打开纪要页</button></div>' +
       '<div class="row"><button id="btnResultShare" class="ghost">复制组织内链接（需登录）</button></div>' +
@@ -752,6 +810,8 @@ async function startResume(rec) {
   state.pending = [];
   $('#result').style.display = 'none';
   $('#status').textContent = '';
+  state.hiddenAt = 0; wakeWarned = false;
+  const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
   log('继续录音：' + rec.id + '，从第 ' + (state.idx + 1) + ' 段开始');
   setRecordingButtons(true);
   state.rec = new WavRecorder();
@@ -844,6 +904,8 @@ async function abortSession() {
   clearTimeout(state.rotate);
   clearInterval(state.tick);
   state.finishing = false;
+  state.hiddenAt = 0;
+  const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
   if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
   const rid = state.rid;
   try { if (state.rec) await state.rec.stop(); } catch (e) {}
@@ -862,6 +924,49 @@ async function abortSession() {
   try { if (window.tt && window.tt.closeWindow) window.tt.closeWindow({}); } catch (e) {}
 }
 
+/* ---------- 系统录音上传兜底（锁屏/长会议场景） ---------- */
+let uploadingAudio = false;
+async function uploadAudioFile() {
+  if (uploadingAudio) return;
+  if (state.running) { log('请先结束当前录音，再上传文件。'); toast('请先结束当前录音'); return; }
+  const file = $('#audioFile').files && $('#audioFile').files[0];
+  if (!file) { toast('请先选择录音文件'); return; }
+  if (file.size > 120 * 1024 * 1024) { log('文件超过 120MB，请先压缩为 m4a/mp3 再上传。'); toast('文件过大'); return; }
+  uploadingAudio = true;
+  const btn = $('#btnUploadAudio');
+  if (btn) btn.disabled = true;
+  try {
+    $('#result').style.display = 'none';
+    $('#status').textContent = '';
+    const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
+    if (!$('#title').value.trim() || !titleTouched) {
+      const base = (file.name || '').replace(/\.[^.]+$/, '');
+      if (base) $('#title').value = base;
+    }
+    log('正在创建上传任务…');
+    const rec = await createRecording();
+    state.rid = rec.id; state.idx = 0; state.pending = []; state.finishing = false;
+    idbClear();
+    localStorage.setItem('fm_rid', rec.id);
+    log('正在上传 ' + file.name + '（' + (file.size / 1048576).toFixed(1) + ' MB）…');
+    const fd = new FormData();
+    fd.append('file', file, file.name);
+    const r = await rawApi('/recordings/' + rec.id + '/segments?idx=0', { method: 'POST', body: fd });
+    if (!r.ok) throw new Error(await r.text());
+    log('上传完成，提交转写与纪要…');
+    await api('/recordings/' + rec.id + '/finish', { method: 'POST' });
+    localStorage.removeItem('fm_rid');
+    setRecordingButtons(false);
+    poll();
+  } catch (e) {
+    log('上传失败：' + (e && e.message ? e.message : e));
+    toast('上传失败');
+  } finally {
+    uploadingAudio = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
 /* ---------- 事件与初始化 ---------- */
 $('#btnStart').onclick = async () => {
   try { await startSession(); }
@@ -877,6 +982,7 @@ $('#btnStart').onclick = async () => {
 };
 $('#btnStop').onclick = stopSession;
 $('#btnAbort').onclick = abortSession;
+$('#btnUploadAudio').onclick = uploadAudioFile;
 $('#btnRetryUpload').onclick = async () => {
   $('#retryBox').style.display = 'none';
   const item = state.pending[0];

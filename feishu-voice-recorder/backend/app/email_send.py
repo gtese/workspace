@@ -17,7 +17,9 @@ from .config import get_settings
 log = logging.getLogger(__name__)
 
 
-def build_minutes_email(title: str, summary: dict, detail_url: str) -> tuple[str, str]:
+def build_minutes_email(
+    title: str, summary: dict, detail_url: str, warning: str = ""
+) -> tuple[str, str]:
     subject = f"纪要：{title}"
 
     def li(items: list[str]) -> str:
@@ -34,6 +36,7 @@ def build_minutes_email(title: str, summary: dict, detail_url: str) -> tuple[str
     )
     html = f"""<!doctype html><html><body style="font-family:-apple-system,'PingFang SC',sans-serif;line-height:1.6;color:#222">
 <h2>{title}</h2>
+{('<p style="background:#fff7e6;border-left:4px solid #d97706;padding:8px 10px">⚠️ ' + warning + '</p>') if warning else ''}
 <p>{summary.get('summary', '')}</p>
 {('<h3>要点</h3><ul>' + points + '</ul>') if points else ''}
 {('<h3>结论</h3><ul>' + decisions + '</ul>') if decisions else ''}

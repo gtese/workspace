@@ -558,6 +558,12 @@ def finish_recording(
     if rec.status == STATUS_CANCELED:
         raise HTTPException(status_code=409, detail="录音已取消，请点「重试」恢复")
     _check_quota(db, open_id)
+    if not rec.session_span_seconds:
+        created = rec.created_at
+        if created.tzinfo is not None:
+            created = created.replace(tzinfo=None)
+        now = datetime.now(UTC).replace(tzinfo=None)
+        rec.session_span_seconds = int(max(0, (now - created).total_seconds()))
     rec.attempt_count = 0
     rec.cancel_requested = False
     rec.next_attempt_at = None

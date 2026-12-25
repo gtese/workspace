@@ -23,6 +23,7 @@ from . import audio, storage
 from .asr import get_asr_provider
 from .asr.base import AudioChunk
 from .config import get_settings
+from .coverage import capture_gap
 from .db import SessionLocal
 from .email_send import EmailSender, build_minutes_email
 from .feishu import FeishuClient, build_minutes_card
@@ -332,8 +333,8 @@ def _run(db: Session, rec: Recording, settings) -> None:  # noqa: ANN001
     db.commit()
 
 
-def _summary_hash(summary: dict, detail: str) -> str:
-    return summary_doc_hash(summary, detail)
+def _summary_hash(summary: dict, detail: str, warning: str = "") -> str:
+    return summary_doc_hash(summary, detail, warning)
 
 
 def _record_asr_usage(db: Session, rec: Recording, transcript) -> None:  # noqa: ANN001
@@ -453,6 +454,7 @@ def _record_delivery(
 
 def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  # noqa: ANN001
     detail = detail_url(rec.id)
+    _span, _gap, capture_warning = capture_gap(rec)
 
     # 1) 同步为飞书云文档（失败不阻塞卡片）
     doc_url = ""
@@ -460,7 +462,7 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
     if settings.feishu_mode == "real" and settings.feishu_doc_enabled:
         try:
             client = FeishuDocClient()
-            new_hash = _summary_hash(summary, detail)
+            new_hash = _summary_hash(summary, detail, capture_warning)
             existing = (
                 db.query(Document)
                 .filter(Document.recording_id == rec.id)
@@ -491,7 +493,7 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
                     else:
                         try:
                             updated = client.replace_minutes_doc(
-                                existing.doc_id, rec.title, summary, detail
+                                existing.doc_id, rec.title, summary, detail, capture_warning
                             )
                             if updated:
                                 existing.content_hash = new_hash
@@ -521,7 +523,7 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
                 owner_mode = settings.feishu_doc_owner_mode
                 info = client.create_minutes_doc(
                     rec.title, summary, detail, rec.owner_open_id, folder_token,
-                    owner_mode=owner_mode,
+                    owner_mode=owner_mode, warning=capture_warning,
                 )
                 doc_url = info["url"]
                 if info.get("folder_ok"):
@@ -551,6 +553,8 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
         return
 
     # 2) 飞书卡片（幂等：已成功发送过则跳过）
+    if capture_warning:
+        doc_hint = f"⚠️ {capture_warning} {doc_hint}".strip()
     card = build_minutes_card(
         rec.title, SCENE_LABELS.get(rec.scene, "会议"), summary, detail, doc_url, doc_hint
     )
@@ -585,12 +589,14 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
                         "created_at": rec.created_at.isoformat(),
                     },
                     "summary": summary,
+                    "session_span_seconds": rec.session_span_seconds,
+                    "capture_warning": capture_warning,
                     "detail_url": detail,
                 },
                 ensure_ascii=False,
             ).encode()
             sig = hmac_sha256_hex(settings.website_callback_secret, payload)
-            idem_key = f"minutes.ready:{rec.id}:{_summary_hash(summary, detail)}"
+            idem_key = f"minutes.ready:{rec.id}:{_summary_hash(summary, detail, capture_warning)}"
             status, detail_msg = "failed", ""
             for attempt in range(3):
                 try:
@@ -622,7 +628,7 @@ def _distribute(db: Session, rec: Recording, summary: dict, settings) -> None:  
     emp = db.get(Employee, rec.owner_open_id)
     if emp is not None and emp.email:
         if not _has_sent(db, rec.id, "email", emp.email):
-            subject, html = build_minutes_email(rec.title, summary, detail)
+            subject, html = build_minutes_email(rec.title, summary, detail, capture_warning)
             try:
                 result = EmailSender().send(emp.email, subject, html)
                 _record_delivery(

@@ -160,6 +160,9 @@ function render() {
   }).join('');
   const versionBadge = rec.summary_version ? '<span class="meta">纪要 V' + rec.summary_version + (rec.summary_edited ? ' · 已人工编辑' : ' · AI 生成') + '</span>' : '';
   const docConflict = rec.doc_conflict ? '<div class="card"><h2>飞书文档冲突</h2><div style="color:#b45309">这篇飞书文档已被人工修改，系统没有自动覆盖。新版本以本页为准。</div></div>' : '';
+  const captureWarn = rec.capture_warning
+    ? '<div class="card" style="border-left:4px solid #b45309"><h2>录音不完整</h2><div style="color:#b45309">⚠️ ' + esc(rec.capture_warning) + '</div></div>'
+    : '';
   const failure = (!readOnly && (rec.status === 'failed' || rec.status === 'canceled')) ? (
     '<div class="card"><h2>' + (rec.status === 'failed' ? '处理失败' : '任务已取消') + '</h2>' +
     '<div style="color:#f87171">' + esc(rec.error) + '</div>' +
@@ -184,6 +187,7 @@ function render() {
     ${policyWarning}
     ${(!readOnly && rec.doc_url) ? `<a class="btn doc-link" href="${esc(rec.doc_url)}" target="_blank" rel="noopener">打开飞书文档</a>` : ''}
     ${docConflict}
+    ${captureWarn}
     ${progress}
     ${failure}
     ${audio}

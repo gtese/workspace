@@ -34,7 +34,7 @@ Base：`https://voice.example.com:5266`；文档页：`/docs`；OpenAPI：`/open
 |---|---|---|
 | POST | `/api/v1/recordings` | `{title, scene}` 创建会话；受配额限制 |
 | GET | `/api/v1/recordings` | 我的录音列表（最近 100） |
-| GET | `/api/v1/recordings/{id}` | 详情（转写、纪要、音频、文档、`segment_indexes/gaps`、`attempt_count`、`summary_version`、`doc_conflict`） |
+| GET | `/api/v1/recordings/{id}` | 详情（转写、纪要、音频、文档、`segment_indexes/gaps`、`attempt_count`、`summary_version`、`doc_conflict`、`session_span_seconds/capture_gap_seconds/capture_warning`） |
 | POST | `/api/v1/recordings/{id}/segments?idx=N` | 上传分段（multipart `file`，wav/m4a/mp3/webm，≤120MB）；同 idx 幂等覆盖 |
 | POST | `/api/v1/recordings/{id}/finish` | 提交处理；返回 `{id,status,segment_count,gaps}` |
 | POST | `/api/v1/recordings/{id}/rerun` | 重新生成（复用音频/文档，不重复创建） |
@@ -79,7 +79,7 @@ Base：`https://voice.example.com:5266`；文档页：`/docs`；OpenAPI：`/open
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/v1/ops/health` | 业务指标快照（任务滞留/失败率/死信/重试率/文档落位/文档冲突/磁盘/凭据可读/备份新鲜度/耗时 P50-P95/成本） |
+| GET | `/api/v1/ops/health` | 业务指标快照（任务滞留/失败率/死信/重试率/文档落位/文档冲突/录音不完整 `incomplete_capture_24h`/磁盘/凭据可读/备份新鲜度/耗时 P50-P95/成本） |
 | GET | `/api/v1/ops/metrics` | 同上，供看板使用 |
 | POST | `/api/v1/ops/revoke-sessions` | `{open_id}` 单用户吊销全部会话（写 `admin_audits`） |
 | POST | `/api/v1/ops/drive-cleanup` | `{open_id, execute}` 云盘目录整理（需用户身份权限） |

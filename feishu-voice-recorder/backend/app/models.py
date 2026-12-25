@@ -36,6 +36,7 @@ class Recording(Base):
     scene: Mapped[str] = mapped_column(String(20), default="meeting")
     status: Mapped[str] = mapped_column(String(20), default=STATUS_CREATED, index=True)
     duration_sec: Mapped[int] = mapped_column(Integer, default=0)
+    session_span_seconds: Mapped[int] = mapped_column(Integer, default=0)
     transcript_json: Mapped[str] = mapped_column(Text, default="")
     summary_json: Mapped[str] = mapped_column(Text, default="")
     error: Mapped[str] = mapped_column(Text, default="")

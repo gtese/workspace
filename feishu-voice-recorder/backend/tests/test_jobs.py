@@ -186,14 +186,14 @@ class FakeDocClient:
     def create_user_folder(self, open_id: str, name: str = "AI录音") -> str:
         return "folder_1"
 
-    def create_minutes_doc(self, title, summary, share_url, open_id, folder_token="", owner_mode="personal"):  # noqa: ANN001, E501
+    def create_minutes_doc(self, title, summary, share_url, open_id, folder_token="", owner_mode="personal", warning=""):  # noqa: ANN001, E501
         self.created.append({"folder": folder_token, "owner_mode": owner_mode})
         return {"document_id": self.doc_id, "url": "https://example.com/docx/doc_fake_1", "folder_ok": True}
 
     def doc_text_hash(self, doc_id: str) -> str | None:
         return self.remote_hash
 
-    def replace_minutes_doc(self, doc_id, title, summary, share_url):  # noqa: ANN001
+    def replace_minutes_doc(self, doc_id, title, summary, share_url, warning=""):  # noqa: ANN001
         self.updated.append(doc_id)
         return {"updated": True}
 

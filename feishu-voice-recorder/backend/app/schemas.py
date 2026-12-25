@@ -17,6 +17,9 @@ class RecordingOut(BaseModel):
     scene: str
     status: str
     duration_sec: int
+    session_span_seconds: int = 0
+    capture_gap_seconds: int = 0
+    capture_warning: str = ""
     created_at: str
     segment_count: int = 0
     next_segment_index: int = 0
@@ -56,7 +59,7 @@ class FinishOut(BaseModel):
 
 class HealthOut(BaseModel):
     status: str = "ok"
-    version: str = "1.1.1"
+    version: str = "1.1.2"
     db_ok: bool = True
 
 

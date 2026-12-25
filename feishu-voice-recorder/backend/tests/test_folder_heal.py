@@ -27,7 +27,7 @@ class FakeDocClient:
         self.alive.add(token)
         return token
 
-    def create_minutes_doc(self, title, summary, share_url, open_id, folder_token="", owner_mode="personal"):  # noqa: ANN001, E501
+    def create_minutes_doc(self, title, summary, share_url, open_id, folder_token="", owner_mode="personal", warning=""):  # noqa: ANN001, E501
         self.moved_to.append(folder_token)
         return {
             "document_id": "doc_fake",

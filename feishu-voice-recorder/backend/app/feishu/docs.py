@@ -35,9 +35,11 @@ def _bullet(s: str) -> dict:
     return {"block_type": 12, "bullet": {"elements": [_text(s)], "style": {}}}
 
 
-def _blocks_content(summary: dict, share_url: str) -> list[str]:
+def _blocks_content(summary: dict, share_url: str, warning: str = "") -> list[str]:
     """文档中会写入的全部纯文本（顺序固定），用于内容哈希比对。"""
     out: list[str] = []
+    if warning:
+        out += ["录音完整性提示", warning]
     if summary.get("summary"):
         out += ["摘要", str(summary["summary"])]
     if summary.get("key_points"):
@@ -56,8 +58,10 @@ def _blocks_content(summary: dict, share_url: str) -> list[str]:
     return out
 
 
-def _blocks(summary: dict, share_url: str) -> list[dict]:
+def _blocks(summary: dict, share_url: str, warning: str = "") -> list[dict]:
     blocks: list[dict] = []
+    if warning:
+        blocks += [_heading("录音完整性提示"), _para(warning)]
     if summary.get("summary"):
         blocks += [_heading("摘要"), _para(summary["summary"])]
     if summary.get("key_points"):
@@ -79,8 +83,8 @@ def _blocks(summary: dict, share_url: str) -> list[dict]:
     return blocks
 
 
-def summary_doc_hash(summary: dict, share_url: str) -> str:
-    raw = "\n".join(_blocks_content(summary, share_url))
+def summary_doc_hash(summary: dict, share_url: str, warning: str = "") -> str:
+    raw = "\n".join(_blocks_content(summary, share_url, warning))
     return hashlib.sha256(raw.encode()).hexdigest()[:32]
 
 
@@ -232,7 +236,7 @@ class FeishuDocClient:
             return None
 
     def replace_minutes_doc(
-        self, doc_id: str, title: str, summary: dict, share_url: str
+        self, doc_id: str, title: str, summary: dict, share_url: str, warning: str = ""
     ) -> dict:
         """在确认远端未被修改后，替换文档正文（保留同一篇文档）。"""
         h = {"Authorization": f"Bearer {self._token()}", "Content-Type": "application/json"}
@@ -252,7 +256,7 @@ class FeishuDocClient:
         r = httpx.post(
             f"{BASE}/docx/v1/documents/{doc_id}/blocks/{doc_id}/children",
             headers=h,
-            json={"children": _blocks(summary, share_url), "index": 0},
+            json={"children": _blocks(summary, share_url, warning), "index": 0},
             timeout=30,
         )
         data = r.json()
@@ -300,6 +304,7 @@ class FeishuDocClient:
         open_id: str,
         folder_token: str = "",
         owner_mode: str = "personal",
+        warning: str = "",
     ) -> dict:
         settings = get_settings()
         h = {"Authorization": f"Bearer {self._token()}", "Content-Type": "application/json"}
@@ -318,7 +323,7 @@ class FeishuDocClient:
         r = httpx.post(
             f"{BASE}/docx/v1/documents/{doc}/blocks/{doc}/children",
             headers=h,
-            json={"children": _blocks(summary, share_url), "index": 0},
+            json={"children": _blocks(summary, share_url, warning), "index": 0},
             timeout=30,
         )
         r.raise_for_status()

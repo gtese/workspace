@@ -41,6 +41,7 @@ def init_db() -> None:
 _ADD_COLUMNS: dict[str, dict[str, str]] = {
     "recordings": {
         "attempt_count": "INTEGER DEFAULT 0",
+        "session_span_seconds": "INTEGER DEFAULT 0",
         "max_attempts": "INTEGER DEFAULT 3",
         "next_attempt_at": "DATETIME",
         "lease_owner": "VARCHAR(80) DEFAULT ''",
