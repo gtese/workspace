@@ -542,17 +542,67 @@ async function rotateSegment() {
 }
 let wakeLock = null;
 let wakeWarned = false;
+let keepOnLogged = false;
+let feishuKeepScreenOn = false;
+// 飞书网页应用官方能力：tt.setKeepScreenOn（Android/iOS 客户端 3.44.0+ 支持）
+// iOS WKWebView 对 navigator.wakeLock 支持不可靠，优先用飞书原生接口设置屏幕常亮。
+function feishuSetKeepScreenOn(on) {
+  const tt = window.tt;
+  if (!tt || typeof tt.setKeepScreenOn !== 'function') return false;
+  const call = () => {
+    try {
+      tt.setKeepScreenOn({
+        keepScreenOn: !!on,
+        success: () => {
+          feishuKeepScreenOn = !!on;
+          if (on && state.running && !keepOnLogged) {
+            keepOnLogged = true;
+            log('已通过飞书能力开启屏幕常亮（录音期间有效）。');
+          }
+        },
+        fail: (err) => {
+          if (on && state.running && !wakeWarned) {
+            wakeWarned = true;
+            log('提示：飞书保持屏幕常亮失败（' + JSON.stringify(err || {}) + '）；请手动关闭自动锁屏（iPhone：设置→显示与亮度→自动锁定→永不）。');
+          }
+        },
+      });
+    } catch (e) {
+      if (on && state.running && !wakeWarned) {
+        wakeWarned = true;
+        log('提示：保持屏幕常亮调用异常，请手动关闭自动锁屏（iPhone：设置→显示与亮度→自动锁定→永不）。');
+      }
+    }
+  };
+  if (window.h5sdk && typeof window.h5sdk.ready === 'function') {
+    try { window.h5sdk.ready(call); return true; } catch (e) { call(); return true; }
+  }
+  call();
+  return true;
+}
 async function acquireWakeLock() {
+  const feishuOk = feishuSetKeepScreenOn(true);
+  let lockOk = false;
   try {
     if ('wakeLock' in navigator) {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
-      return;
+      lockOk = true;
+      if (state.running && !keepOnLogged && !feishuOk) {
+        keepOnLogged = true;
+        log('已开启屏幕常亮（录音期间有效）。');
+      }
     }
-    if (state.running && !wakeWarned) { wakeWarned = true; log('提示：当前环境不支持屏幕常亮锁定，锁屏/切后台会暂停录音；请手动保持屏幕常亮。'); }
-  } catch (e) {
-    if (state.running && !wakeWarned) { wakeWarned = true; log('提示：屏幕常亮申请失败，请保持本页面在前台并手动关闭自动锁屏；否则锁屏会暂停录音。'); }
+  } catch (e) { /* 失败由下方统一提示 */ }
+  if (!feishuOk && !lockOk && state.running && !wakeWarned) {
+    wakeWarned = true;
+    log('提示：当前环境不支持自动屏幕常亮；请手动关闭自动锁屏（iPhone：设置→显示与亮度→自动锁定→永不），并保持本页面在前台。');
   }
+}
+async function releaseKeepAwake() {
+  if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
+  if (window.tt && typeof window.tt.setKeepScreenOn === 'function') feishuSetKeepScreenOn(false);
+  feishuKeepScreenOn = false;
 }
 function showInterruptWarn(msg) {
   const el = $('#interruptWarn');
@@ -603,6 +653,9 @@ window.addEventListener('pagehide', () => {
     if (!state.hiddenAt) state.hiddenAt = Date.now();
     flushSegment();
   }
+  try {
+    if (window.tt && typeof window.tt.setKeepScreenOn === 'function') feishuSetKeepScreenOn(false);
+  } catch (e) { /* 忽略 */ }
 });
 
 async function startSession() {
@@ -613,7 +666,7 @@ async function startSession() {
 async function _startSession() {
   $('#result').style.display = 'none';
   $('#status').textContent = '';
-  state.hiddenAt = 0; wakeWarned = false;
+  state.hiddenAt = 0; wakeWarned = false; keepOnLogged = false; feishuKeepScreenOn = false;
   const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
   if (!titleTouched || !$('#title').value.trim()) $('#title').value = autoTitle();
   const rec = await createRecording();
@@ -624,9 +677,9 @@ async function _startSession() {
   setRecordingButtons(true);
   state.rec = new WavRecorder();
   await state.rec.start();
-  acquireWakeLock();
   state.running = true;
   state.startedAt = Date.now();
+  acquireWakeLock();
   $('#dot').style.display = 'inline-block';
   state.tick = setInterval(tick, 500);
   state.rotate = setTimeout(rotateSegment, SEG_MS);
@@ -644,7 +697,7 @@ async function _stopSession() {
   state.finishing = true;
   clearTimeout(state.rotate);
   clearInterval(state.tick);
-  if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
+  await releaseKeepAwake();
   $('#dot').style.display = 'none';
   setRecordingButtons(false);
   const stopping = state.rec.stop();
@@ -810,15 +863,15 @@ async function startResume(rec) {
   state.pending = [];
   $('#result').style.display = 'none';
   $('#status').textContent = '';
-  state.hiddenAt = 0; wakeWarned = false;
+  state.hiddenAt = 0; wakeWarned = false; keepOnLogged = false; feishuKeepScreenOn = false;
   const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
   log('继续录音：' + rec.id + '，从第 ' + (state.idx + 1) + ' 段开始');
   setRecordingButtons(true);
   state.rec = new WavRecorder();
   await state.rec.start();
-  acquireWakeLock();
   state.running = true;
   state.startedAt = Date.now();
+  acquireWakeLock();
   $('#dot').style.display = 'inline-block';
   state.tick = setInterval(tick, 500);
   state.rotate = setTimeout(rotateSegment, SEG_MS);
@@ -906,7 +959,7 @@ async function abortSession() {
   state.finishing = false;
   state.hiddenAt = 0;
   const warnEl = $('#interruptWarn'); if (warnEl) warnEl.style.display = 'none';
-  if (wakeLock) { try { await wakeLock.release(); } catch (e) {} wakeLock = null; }
+  await releaseKeepAwake();
   const rid = state.rid;
   try { if (state.rec) await state.rec.stop(); } catch (e) {}
   state.pending = [];

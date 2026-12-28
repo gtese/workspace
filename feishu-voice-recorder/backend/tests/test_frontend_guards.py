@@ -32,3 +32,11 @@ def test_capture_warning_displayed_in_detail_and_result() -> None:
     assert "capture_warning" in RECORDER
     assert "capture_warning" in DETAIL
     assert "录音不完整" in DETAIL
+
+
+def test_feishu_keep_screen_on_used() -> None:
+    assert "tt.setKeepScreenOn" in RECORDER
+    assert "feishuSetKeepScreenOn(true)" in RECORDER
+    assert "feishuSetKeepScreenOn(false)" in RECORDER
+    assert "await releaseKeepAwake();" in RECORDER
+    assert "keepScreenOn: !!on" in RECORDER

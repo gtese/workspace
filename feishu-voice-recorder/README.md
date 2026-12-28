@@ -19,6 +19,7 @@ FM_SYNC_PIPELINE=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0
 > 安全闸：`FM_FEISHU_MODE=mock` 只能用于本地 HTTP（localhost/127.0.0.1）。生产域名、非回环监听或 HTTPS 下以 mock 启动会被**硬拒绝**；运行时请求也会返回 503，不会出现"任何人自报 open_id"的绕过。
 
 - 录音页：`/`（WAV 编码、每 30 秒自动分段并先写入 IndexedDB 再上传、断点续传、切后台/锁屏恢复提示、飞书免登；默认标题 `AI录音-日期-用户名`）
+- 屏幕常亮：开始/继续录音时调用飞书网页应用 API `tt.setKeepScreenOn({keepScreenOn:true})`（Android/iOS 客户端 3.44.0+），结束/放弃/离开时置 false；同时保留浏览器 Screen Wake Lock 兜底，两者都不可用时明确提示手动关闭自动锁屏
 - 录音记录：首页「录音记录」区块（时间筛选、按标题与转写/纪要全文搜索、移除）
 - 主结果页：`/d/{id}`（摘要/要点/结论/待办/风险 + 引用跳转原文、转写全文、音频播放、编辑纪要、版本历史、局部重新生成、术语表）
 - 分享：**默认组织内登录可见**；外部限时链接需显式创建（1/7/30 天，默认 7 天，可设允许下载/复制，支持敏感等级与访问审计）
@@ -29,7 +30,7 @@ FM_SYNC_PIPELINE=true ../.venv/bin/python -m uvicorn app.main:app --host 127.0.0
 - 任务可靠性：租约/心跳、超时自动恢复、自动重试上限、死信与人工重试、取消；文档/卡片/邮件/网站回调幂等，文档被人工修改时不静默覆盖
 - 运维可观测：`/health` 只暴露最小状态（status/version/db_ok）；完整业务指标在 `GET /api/v1/ops/health`（需 `X-Ops-Token`），外部探针 `backend/scripts/ops_probe.py`；每日自动备份与 `scripts/restore_drill.py` 恢复演练
 - API 文档：`/docs`（FastAPI 自动生成）
-- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（当前 120 个用例，最终以实际运行输出为准）
+- 测试：`cd backend && ../.venv/bin/python -m pytest -q`（当前 121 个用例，最终以实际运行输出为准）
 - 浏览器 E2E：`cd backend && FM_E2E_BASE=http://127.0.0.1:8777 ../.venv/bin/python tests/e2e/test_recorder_browser.py`（另有 resume / retry / share / speakers 四个脚本）
 
 ## 界面一览
