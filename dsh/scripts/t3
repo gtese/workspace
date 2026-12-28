@@ -1,5 +1,7 @@
 #!/bin/bash
-# T3 Code 共享启动器：数据目录在各自 ~/.t3；默认按用户分配独立端口
+# T3 Code 共享启动器：
+# - 数据目录在各自 ~/.t3；默认按用户分配端口
+# - 默认启动时自动打开带配对 token 的地址，用户不需要手动复制 Pairing URL
 set -u
 PREFIX=/eda/apps/t3code
 export PATH="/usr/local/bin:/eda/apps/deepseek/bin:${PATH:-/usr/bin:/bin}"
@@ -12,4 +14,49 @@ if [ -z "$VER_DIR" ]; then
   echo "t3: 未找到 T3 Code 运行时（$PREFIX）" >&2
   exit 1
 fi
-exec "$VER_DIR/t3" "$@"
+BIN="$VER_DIR/t3"
+
+case "${1:-}" in
+  -h|--help|-v|--version|--no-browser) exec "$BIN" "$@" ;;
+  help|serve|app|pair|auth|environment|mcp|browser|project|thread|feedback|workflow|up|status|service|update|install|uninstall|theme|trace|doctor|policy|triage|connect) exec "$BIN" "$@" ;;
+esac
+
+LOG="$(mktemp "${TMPDIR:-/tmp}/t3-start.XXXXXX")"
+"$BIN" --no-browser "$@" >"$LOG" 2>&1 &
+PID=$!
+cleanup() { rm -f "$LOG"; }
+stop() { kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null; rm -f "$LOG"; exit 0; }
+trap stop INT TERM HUP
+trap cleanup EXIT
+
+URL=""
+for _ in $(seq 1 120); do
+  if ! kill -0 "$PID" 2>/dev/null; then break; fi
+  URL=$(grep -aoE 'https?://[^[:space:]]+/pair#token=[^[:space:]]+' "$LOG" 2>/dev/null | head -1 | tr -d '\r')
+  [ -n "$URL" ] && break
+  sleep 0.25
+done
+
+if [ -z "$URL" ] && grep -qi 'already running' "$LOG" 2>/dev/null; then
+  PAIRLOG="$(mktemp "${TMPDIR:-/tmp}/t3-pair.XXXXXX")"
+  "$BIN" pair >"$PAIRLOG" 2>&1 || true
+  URL=$(grep -aoE 'https?://[^[:space:]]+/pair#token=[^[:space:]]+' "$PAIRLOG" 2>/dev/null | head -1 | tr -d '\r')
+  rm -f "$PAIRLOG"
+fi
+
+if [ -n "$URL" ]; then
+  if { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; } && command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$URL" >/dev/null 2>&1 &
+  elif command -v gio >/dev/null 2>&1 && { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; }; then
+    gio open "$URL" >/dev/null 2>&1 &
+  else
+    echo "T3 Code Pairing URL: $URL"
+  fi
+else
+  cat "$LOG" >&2
+fi
+
+wait "$PID"
+RC=$?
+if [ "$RC" -ne 0 ]; then tail -30 "$LOG" >&2; fi
+exit "$RC"

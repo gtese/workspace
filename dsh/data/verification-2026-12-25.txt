@@ -19,3 +19,10 @@
 - 启动器源码：scripts/t3
 - 官方文档：https://t3.codes/docs
 - 用户说明：docs/t3code-使用说明.md
+
+
+## 2026-12-28 自动配对（去掉手动 Pairing URL 步骤）
+- 发现普通 `t3` 自动打开的是 http://127.0.0.1:<port>/pair（不带 token），页面要求粘贴 Pairing token。
+- 修改共享启动器：默认启动 `t3 --no-browser`，等待日志中 Pairing URL，再用 xdg-open 打开完整 `.../pair#token=...` 地址。
+- 桌面验证：`t3` → Firefox 自动打开带 token 的地址 → 自动跳转 `/welcome`，显示 “You're set. 1 agent ready.”（Codex Ready），无需手动配对。
+- 普通命令仍可透传；`t3 serve --no-browser` / `--no-browser` 保留无界面手动模式。

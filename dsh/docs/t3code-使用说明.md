@@ -8,15 +8,15 @@ T3 Code 是 coding agents 的控制台（control plane），本身不直接保�
 
 ## 启动
 
-在 131–134 桌面终端运行：
+在 131–134 桌面终端直接运行：
 
 ```bash
 t3
 ```
 
-- 会自动启动 T3 Code 服务并打开浏览器；
-- 如果浏览器没弹出，把终端里的 **Pairing URL**（`http://127.0.0.1:<端口>/pair#token=...`）复制到浏览器；
-- 无界面/SSH 操作使用 `t3 serve --no-browser`，然后复制终端打印的 Pairing URL 到浏览器；也可以用 `t3 pair`。
+启动器会自动启动 T3 Code，并把**带配对令牌的地址**直接交给浏览器打开；**不需要复制 Pairing URL，也不需要手动输入 token**。首次会进入 T3 Code 的 Welcome 页面（会显示 Codex Ready），点 **Start** 即可开始使用。
+
+无界面/SSH 场景才需要手动方式：`t3 serve --no-browser`（会打印 Pairing URL 供远程浏览器使用）。
 
 **端口：** 共享启动器默认按用户 UID 分配 `40000–41999` 范围内的端口，避免多人共用一台 VM 时都占用默认的 3773 端口。需要指定端口时：
 
@@ -89,4 +89,5 @@ t3 thread list /path/to/project
 - 服务日志：`~/.t3/userdata/logs/server.trace.ndjson`；
 - 端口被占用：用 `T3CODE_PORT=<端口> t3` 换一个端口；
 - 启动器固定使用共享 `/eda/apps/t3code` 安装；`t3 update` 不用于共享安装，升级找管理员。
+- 只有 `t3 --no-browser` / `t3 serve --no-browser` 才会显示 Pairing URL；普通 `t3` 会自动完成配对。
 - 不要把个人 Key 写进项目仓库或发群；Key 泄露立即到 `api.tri.local` 删除重建。
