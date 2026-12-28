@@ -479,6 +479,59 @@ index 4f1e8c2..e4f6dc7 100644
  export async function getGroups(): Promise<ApiResponse<string[]>> {
    const res = await api.get('/api/group/')
    return res.data
+diff --git a/web/src/features/users/components/users-columns.tsx b/web/src/features/users/components/users-columns.tsx
+index cbb2cb9..d568676 100644
+--- a/web/src/features/users/components/users-columns.tsx
++++ b/web/src/features/users/components/users-columns.tsx
+@@ -32,7 +32,6 @@ import {
+   TooltipContent,
+   TooltipTrigger,
+ } from '@/components/ui/tooltip'
+-import { getCurrencyDisplay } from '@/lib/currency'
+ import { formatQuota } from '@/lib/format'
+ import { useSystemConfigStore } from '@/stores/system-config-store'
+ 
+@@ -44,13 +43,10 @@ import {
+ } from '../constants'
+ import type { User } from '../types'
+ import { DataTableRowActions } from './data-table-row-actions'
+-import { UserQuotaCell } from './user-quota-cell'
+ 
+ export function useUsersColumns(): ColumnDef<User>[] {
+   const { t } = useTranslation()
+   const currencyConfig = useSystemConfigStore((state) => state.config.currency)
+-  const { meta: currency } = getCurrencyDisplay()
+-  const quotaUnit = currency.kind === 'tokens' ? t('Tokens') : currency.symbol
+   return useMemo<ColumnDef<User>[]>(
+     () => [
+       {
+@@ -182,18 +178,6 @@ export function useUsersColumns(): ColumnDef<User>[] {
+         size: 120,
+         meta: { mobileBadge: true },
+       },
+-      {
+-        id: 'quota',
+-        accessorKey: 'quota',
+-        header: `${t('Available Balance')} (${quotaUnit})`,
+-        cell: ({ row }) => {
+-          const user = row.original
+-          return <UserQuotaCell remaining={user.quota} used={user.used_quota} />
+-        },
+-        size: 180,
+-        minSize: 160,
+-        meta: { mobileOrder: 40 },
+-      },
+       {
+         accessorKey: 'group',
+         header: t('User Group'),
+@@ -298,6 +282,6 @@ export function useUsersColumns(): ColumnDef<User>[] {
+     ],
+     // formatQuota reads the currency configuration from the store.
+     // eslint-disable-next-line react-hooks/exhaustive-deps
+-    [t, quotaUnit, currencyConfig]
++    [t, currencyConfig]
+   )
+ }
 diff --git a/web/src/features/users/components/users-mutate-drawer.tsx b/web/src/features/users/components/users-mutate-drawer.tsx
 index 93dae34..816540d 100644
 --- a/web/src/features/users/components/users-mutate-drawer.tsx
