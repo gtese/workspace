@@ -552,7 +552,7 @@ index 8429da8..cfacb2a 100644
  // System Monitoring
  // ----------------------------------------------------------------------------
 diff --git a/web/src/features/dashboard/components/overview/summary-cards.tsx b/web/src/features/dashboard/components/overview/summary-cards.tsx
-index 474ce16..aeaf08c 100644
+index 474ce16..982ab65 100644
 --- a/web/src/features/dashboard/components/overview/summary-cards.tsx
 +++ b/web/src/features/dashboard/components/overview/summary-cards.tsx
 @@ -17,13 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
@@ -625,7 +625,7 @@ index 474ce16..aeaf08c 100644
  export function SummaryCards() {
    const { t } = useTranslation()
    const user = useAuthStore((state) => state.auth.user)
-@@ -209,26 +169,6 @@ export function SummaryCards() {
+@@ -209,25 +169,7 @@ export function SummaryCards() {
      [usageTrendQuery.data?.data]
    )
  
@@ -633,7 +633,7 @@ index 474ce16..aeaf08c 100644
 -  const healthCfg = HEALTH_CONFIG[healthLevel]
 -  const runwayDays = getRunwayDays(remainQuota, recentUsage)
 -
--  const todayUsageDisplay = formatQuota(recentUsage)
+   const todayUsageDisplay = formatQuota(recentUsage)
 -  let runwayDisplay: string
 -  if (runwayDays !== null) {
 -    if (runwayDays < 1) {
@@ -648,11 +648,10 @@ index 474ce16..aeaf08c 100644
 -  } else {
 -    runwayDisplay = t('No recent usage')
 -  }
--
+ 
    const items = useSummaryCardsConfig({
      ...summaryValues,
-     todayUsageDisplay,
-@@ -288,70 +228,7 @@ export function SummaryCards() {
+@@ -288,70 +230,7 @@ export function SummaryCards() {
            </StaggerContainer>
          </div>
  
@@ -726,12 +725,11 @@ index 474ce16..aeaf08c 100644
    )
 diff --git a/web/src/features/dashboard/components/overview/user-quota-panel.tsx b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
 new file mode 100644
-index 0000000..4d81833
+index 0000000..08bbfcf
 --- /dev/null
 +++ b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,132 @@
 +import { useQuery } from '@tanstack/react-query'
-+import { useTranslation } from 'react-i18next'
 +
 +import { getUserQuotaSummary } from '@/features/dashboard/api'
 +import { getCurrencyDisplay } from '@/lib/currency'
@@ -748,7 +746,6 @@ index 0000000..4d81833
 +}
 +
 +export function UserQuotaPanel() {
-+  const { t } = useTranslation()
 +  const { config } = getCurrencyDisplay()
 +  const { data, isPending } = useQuery({
 +    queryKey: ['dashboard', 'overview', 'user-quota-summary'],
@@ -954,10 +951,18 @@ index cbb2cb9..d568676 100644
    )
  }
 diff --git a/web/src/features/users/components/users-mutate-drawer.tsx b/web/src/features/users/components/users-mutate-drawer.tsx
-index 93dae34..816540d 100644
+index 93dae34..0206003 100644
 --- a/web/src/features/users/components/users-mutate-drawer.tsx
 +++ b/web/src/features/users/components/users-mutate-drawer.tsx
-@@ -35,6 +35,7 @@ import { PasswordInput } from '@/components/password-input'
+@@ -18,7 +18,6 @@ For commercial licensing, please contact support@quantumnous.com
+ */
+ import { zodResolver } from '@hookform/resolvers/zod'
+ import { useQuery } from '@tanstack/react-query'
+-import { Pencil } from 'lucide-react'
+ import { useEffect, useRef, useState } from 'react'
+ import { useForm } from 'react-hook-form'
+ import { useTranslation } from 'react-i18next'
+@@ -35,6 +34,7 @@ import { PasswordInput } from '@/components/password-input'
  import { PasswordStrength } from '@/components/password-strength'
  import { PermissionMatrix } from '@/components/permission-matrix'
  import { Button } from '@/components/ui/button'
@@ -965,7 +970,7 @@ index 93dae34..816540d 100644
  import { Combobox } from '@/components/ui/combobox'
  import {
    Form,
-@@ -73,8 +74,6 @@ import {
+@@ -73,8 +73,6 @@ import {
    normalizeAdminPermissions,
    type AdminPermissionMatrix,
  } from '@/lib/admin-permissions'
@@ -974,7 +979,7 @@ index 93dae34..816540d 100644
  import { handleServerError } from '@/lib/handle-server-error'
  import { accountPasswordSchema } from '@/lib/password-policy'
  import { ROLE } from '@/lib/roles'
-@@ -87,6 +86,7 @@ import {
+@@ -87,6 +85,7 @@ import {
    updateUser,
    getUser,
    getGroups,
@@ -982,7 +987,7 @@ index 93dae34..816540d 100644
    getPermissionCatalog,
  } from '../api'
  import { BINDING_FIELDS, ERROR_MESSAGES, SUCCESS_MESSAGES } from '../constants'
-@@ -98,7 +98,6 @@ import {
+@@ -98,7 +97,6 @@ import {
    transformUserToFormDefaults,
  } from '../lib'
  import type { User } from '../types'
@@ -990,7 +995,7 @@ index 93dae34..816540d 100644
  import { useUsers } from './users-provider'
  
  type UsersMutateDrawerProps = {
-@@ -117,7 +116,6 @@ export function UsersMutateDrawer({
+@@ -117,7 +115,6 @@ export function UsersMutateDrawer({
    const { triggerRefresh, requestVerification } = useUsers()
    const currentUser = useAuthStore((s) => s.auth.user)
    const [isSubmitting, setIsSubmitting] = useState(false)
@@ -998,7 +1003,7 @@ index 93dae34..816540d 100644
    // Matrix as loaded from the server; an unchanged matrix is not resubmitted so
    // routine edits of an administrator do not require step-up verification.
    const loadedPermissions = useRef<AdminPermissionMatrix | undefined>(undefined)
-@@ -131,6 +129,14 @@ export function UsersMutateDrawer({
+@@ -131,6 +128,14 @@ export function UsersMutateDrawer({
  
    const groups = groupsData?.data || []
  
@@ -1013,7 +1018,7 @@ index 93dae34..816540d 100644
    // Permission catalog is owned by the backend; fetched once and reused.
    const { data: permissionCatalog = EMPTY_PERMISSION_CATALOG } = useQuery({
      queryKey: ['admin-permission-catalog'],
-@@ -163,11 +169,6 @@ export function UsersMutateDrawer({
+@@ -163,11 +168,6 @@ export function UsersMutateDrawer({
      }
    }, [open, isUpdate, currentRow, form, t])
  
@@ -1025,7 +1030,7 @@ index 93dae34..816540d 100644
    const selectedRole = form.watch('role')
    const canEditAdminPermissions = currentUser?.role === ROLE.SUPER_ADMIN
    const targetIsAdmin = (selectedRole ?? currentRow?.role ?? 0) >= ROLE.ADMIN
-@@ -260,20 +261,6 @@ export function UsersMutateDrawer({
+@@ -260,20 +260,6 @@ export function UsersMutateDrawer({
      }
    }
  
@@ -1046,7 +1051,7 @@ index 93dae34..816540d 100644
    return (
      <>
        <Sheet
-@@ -454,38 +441,129 @@ export function UsersMutateDrawer({
+@@ -454,38 +440,129 @@ export function UsersMutateDrawer({
  
                    <FormField
                      control={form.control}
@@ -1205,7 +1210,7 @@ index 93dae34..816540d 100644
                          <FormMessage />
                        </FormItem>
                      )}
-@@ -606,16 +684,6 @@ export function UsersMutateDrawer({
+@@ -606,16 +683,6 @@ export function UsersMutateDrawer({
          </SheetContent>
        </Sheet>
  
