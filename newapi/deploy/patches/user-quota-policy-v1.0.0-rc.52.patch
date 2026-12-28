@@ -15,7 +15,7 @@ index 5dbd137..8eadead 100644
  			matchingName := ratio_setting.RoutingMatchModelName(modelName)
  			if !tokenModelLimit[modelName] && !tokenModelLimit[matchingName] {
 diff --git a/controller/user.go b/controller/user.go
-index 130cfcc..9a3113e 100644
+index 130cfcc..6758bed 100644
 --- a/controller/user.go
 +++ b/controller/user.go
 @@ -642,10 +642,48 @@ func GetUserModels(c *gin.Context) {
@@ -32,7 +32,7 @@ index 130cfcc..9a3113e 100644
 +			filtered := make([]string, 0, len(models))
 +			for _, modelName := range models {
 +				class := classes[modelName]
-+				allowed := true
++				allowed := class == model.QuotaClassDeepSeek
 +				if class == model.QuotaClassDomestic {
 +					allowed = model.QuotaModelListContains(fullUser.DomesticModels, modelName)
 +				} else if class == model.QuotaClassOverseas {
@@ -151,7 +151,7 @@ index 34afca0..66e252d 100644
  		updates["password"] = newUser.Password
 diff --git a/model/user_quota_policy.go b/model/user_quota_policy.go
 new file mode 100644
-index 0000000..aa12a66
+index 0000000..aa18586
 --- /dev/null
 +++ b/model/user_quota_policy.go
 @@ -0,0 +1,175 @@
@@ -288,8 +288,8 @@ index 0000000..aa12a66
 +	case QuotaClassOverseas:
 +		return QuotaModelListContains(user.OverseasModels, modelName)
 +	default:
-+		// Unclassified/legacy model: do not break existing access.
-+		return true
++		// Unknown/unclassified models must not bypass the user-level allowlist.
++		return false
 +	}
 +}
 +
@@ -372,7 +372,7 @@ index 091fbf3..92dfef9 100644
  			relayInfo.QuotaClamp,
 diff --git a/service/user_quota_policy.go b/service/user_quota_policy.go
 new file mode 100644
-index 0000000..390db78
+index 0000000..e029c07
 --- /dev/null
 +++ b/service/user_quota_policy.go
 @@ -0,0 +1,82 @@
@@ -395,8 +395,8 @@ index 0000000..390db78
 +// user's domestic or overseas model list in the admin user dialog.
 +func CheckUserModelAccess(userId int, modelName string) *types.NewAPIError {
 +	class := model.QuotaModelClass(modelName)
-+	if class != model.QuotaClassDomestic && class != model.QuotaClassOverseas {
-+		return nil // DeepSeek or unclassified legacy model
++	if class == model.QuotaClassDeepSeek {
++		return nil // DeepSeek is always allowed
 +	}
 +	user, err := model.GetUserById(userId, false)
 +	if err != nil {
