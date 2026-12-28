@@ -83,6 +83,56 @@ index 130cfcc..6758bed 100644
  	originUser, err := model.GetUserById(updatedUser.Id, false)
  	if err != nil {
  		common.ApiError(c, err)
+diff --git a/controller/user_quota_summary.go b/controller/user_quota_summary.go
+new file mode 100644
+index 0000000..fee0bce
+--- /dev/null
++++ b/controller/user_quota_summary.go
+@@ -0,0 +1,44 @@
++package controller
++
++import (
++	"net/http"
++
++	"github.com/QuantumNous/new-api/common"
++	"github.com/QuantumNous/new-api/model"
++
++	"github.com/gin-gonic/gin"
++)
++
++// GetUserQuotaSummary returns the current user's three quota buckets for the
++// dashboard quota card: DeepSeek (free/unlimited), domestic (monthly CNY) and
++// overseas (admin-set). Amounts are returned in raw quota units so the frontend
++// can format them using the same currency settings as the rest of the app.
++func GetUserQuotaSummary(c *gin.Context) {
++	userId := c.GetInt("id")
++	user, err := model.GetUserById(userId, false)
++	if err != nil {
++		common.ApiError(c, err)
++		return
++	}
++	periodStart := model.QuotaPolicyPeriodStart(user.QuotaCycleStart)
++	domesticUsed, err := model.QuotaPolicyUsed(userId, model.QuotaClassDomestic, periodStart)
++	if err != nil {
++		common.ApiError(c, err)
++		return
++	}
++	overseasUsed, err := model.QuotaPolicyUsed(userId, model.QuotaClassOverseas, periodStart)
++	if err != nil {
++		common.ApiError(c, err)
++		return
++	}
++	c.JSON(http.StatusOK, gin.H{
++		"success": true,
++		"message": "",
++		"data": gin.H{
++			"domestic": gin.H{"used": domesticUsed, "limit": user.DomesticQuota},
++			"overseas": gin.H{"used": overseasUsed, "limit": user.OverseasQuota},
++			"deepseek": gin.H{"free": true, "unlimited": true},
++			"reset_at": model.QuotaPolicyNextResetAt(),
++		},
++	})
++}
 diff --git a/middleware/distributor.go b/middleware/distributor.go
 index 7243544..686e6f8 100644
 --- a/middleware/distributor.go
@@ -151,10 +201,10 @@ index 34afca0..66e252d 100644
  		updates["password"] = newUser.Password
 diff --git a/model/user_quota_policy.go b/model/user_quota_policy.go
 new file mode 100644
-index 0000000..aa18586
+index 0000000..073522b
 --- /dev/null
 +++ b/model/user_quota_policy.go
-@@ -0,0 +1,175 @@
+@@ -0,0 +1,182 @@
 +package model
 +
 +import (
@@ -330,6 +380,13 @@ index 0000000..aa18586
 +		Select("COALESCE(SUM(quota), 0)").Scan(&total).Error
 +	return total, err
 +}
++
++// QuotaPolicyNextResetAt returns the next monthly reset boundary in Asia/Shanghai.
++func QuotaPolicyNextResetAt() int64 {
++	now := time.Now().In(quotaPolicyLocation)
++	year, month, _ := now.Date()
++	return time.Date(year, month+1, 1, 0, 0, 0, 0, quotaPolicyLocation).Unix()
++}
 diff --git a/relay/responses_websocket.go b/relay/responses_websocket.go
 index acd8e5b..be33884 100644
 --- a/relay/responses_websocket.go
@@ -345,10 +402,18 @@ index acd8e5b..be33884 100644
  		return nil
  	}
 diff --git a/router/api-router.go b/router/api-router.go
-index 46195c2..ba5889a 100644
+index 46195c2..86ddf7b 100644
 --- a/router/api-router.go
 +++ b/router/api-router.go
-@@ -154,6 +154,7 @@ func SetApiRouter(router *gin.Engine) {
+@@ -99,6 +99,7 @@ func SetApiRouter(router *gin.Engine) {
+ 				selfRoute.GET("/self/groups", controller.GetUserGroups)
+ 				selfRoute.GET("/self", controller.GetSelf)
+ 				selfRoute.GET("/models", controller.GetUserModels)
++				selfRoute.GET("/quota-summary", controller.GetUserQuotaSummary)
+ 				selfRoute.PUT("/self", middleware.CriticalRateLimit(), middleware.DisableCache(), controller.UpdateSelf)
+ 				selfRoute.DELETE("/self", middleware.DisableCache(), controller.DeleteSelf)
+ 				accessTokenRoute := selfRoute.Group("/access_tokens")
+@@ -154,6 +155,7 @@ func SetApiRouter(router *gin.Engine) {
  			adminRoute.Use(middleware.AdminAuth())
  			{
  				adminRoute.GET("/", controller.GetAllUsers)
@@ -458,6 +523,362 @@ index 0000000..e029c07
 +
 +// ensure errors import is used even if future refactors remove direct calls
 +var _ = errors.New
+diff --git a/web/src/features/dashboard/api.ts b/web/src/features/dashboard/api.ts
+index 8429da8..cfacb2a 100644
+--- a/web/src/features/dashboard/api.ts
++++ b/web/src/features/dashboard/api.ts
+@@ -22,6 +22,7 @@ import type {
+   FlowQuotaDataItem,
+   QuotaDataItem,
+   UptimeGroupResult,
++  UserQuotaSummary,
+ } from './types'
+ 
+ // ============================================================================
+@@ -51,6 +52,15 @@ export async function getUserQuotaDates(
+   return res.data
+ }
+ 
++export async function getUserQuotaSummary() {
++  const res = await api.get<{
++    success: boolean
++    data: UserQuotaSummary
++    message?: string
++  }>('/api/user/quota-summary')
++  return res.data
++}
++
+ // ----------------------------------------------------------------------------
+ // System Monitoring
+ // ----------------------------------------------------------------------------
+diff --git a/web/src/features/dashboard/components/overview/summary-cards.tsx b/web/src/features/dashboard/components/overview/summary-cards.tsx
+index 474ce16..aeaf08c 100644
+--- a/web/src/features/dashboard/components/overview/summary-cards.tsx
++++ b/web/src/features/dashboard/components/overview/summary-cards.tsx
+@@ -17,13 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
+ For commercial licensing, please contact support@quantumnous.com
+ */
+ import { useQuery } from '@tanstack/react-query'
+-import { Link } from '@tanstack/react-router'
+-import { ArrowRight, Flame, ShieldCheck, TrendingDown } from 'lucide-react'
+ import { useMemo } from 'react'
+ import { useTranslation } from 'react-i18next'
+ 
+ import { StaggerContainer, StaggerItem } from '@/components/page-transition'
+-import { Button } from '@/components/ui/button'
+ import { getUserQuotaDates } from '@/features/dashboard/api'
+ import { useSummaryCardsConfig } from '@/features/dashboard/hooks/use-dashboard-config'
+ import type { QuotaDataItem } from '@/features/dashboard/types'
+@@ -32,10 +29,10 @@ import { getCurrencyLabel, isCurrencyDisplayEnabled } from '@/lib/currency'
+ import { formatNumber, formatQuota } from '@/lib/format'
+ import { requireServerSuccess } from '@/lib/server-error-message'
+ import { computeTimeRange } from '@/lib/time'
+-import { cn } from '@/lib/utils'
+ import { useAuthStore } from '@/stores/auth-store'
+ 
+ import { StatCard } from '../ui/stat-card'
++import { UserQuotaPanel } from './user-quota-panel'
+ 
+ const SUMMARY_SPARKLINE_BUCKETS = 12
+ 
+@@ -100,43 +97,6 @@ function getSummarySparkline(
+   return undefined
+ }
+ 
+-function getRunwayDays(
+-  remainQuota: number,
+-  recentUsage: number
+-): number | null {
+-  if (remainQuota <= 0 || recentUsage <= 0) return null
+-  const days = remainQuota / recentUsage
+-  if (!Number.isFinite(days)) return null
+-  return days
+-}
+-
+-type HealthLevel = 'healthy' | 'caution' | 'critical'
+-
+-function getHealthLevel(remainQuota: number, recentUsage: number): HealthLevel {
+-  if (remainQuota <= 0) return 'critical'
+-  const days = getRunwayDays(remainQuota, recentUsage)
+-  if (days !== null && days < 3) return 'caution'
+-  return 'healthy'
+-}
+-
+-const HEALTH_CONFIG: Record<
+-  HealthLevel,
+-  { dotClass: string; labelKey: string }
+-> = {
+-  healthy: {
+-    dotClass: 'bg-success',
+-    labelKey: 'Healthy',
+-  },
+-  caution: {
+-    dotClass: 'bg-warning',
+-    labelKey: 'Low balance',
+-  },
+-  critical: {
+-    dotClass: 'bg-destructive',
+-    labelKey: 'Balance depleted',
+-  },
+-}
+-
+ export function SummaryCards() {
+   const { t } = useTranslation()
+   const user = useAuthStore((state) => state.auth.user)
+@@ -209,26 +169,6 @@ export function SummaryCards() {
+     [usageTrendQuery.data?.data]
+   )
+ 
+-  const healthLevel = getHealthLevel(remainQuota, recentUsage)
+-  const healthCfg = HEALTH_CONFIG[healthLevel]
+-  const runwayDays = getRunwayDays(remainQuota, recentUsage)
+-
+-  const todayUsageDisplay = formatQuota(recentUsage)
+-  let runwayDisplay: string
+-  if (runwayDays !== null) {
+-    if (runwayDays < 1) {
+-      runwayDisplay = t('Less than 1 day left')
+-    } else if (runwayDays > 999) {
+-      runwayDisplay = `999+ ${t('days')}`
+-    } else {
+-      runwayDisplay = `~${formatNumber(Math.floor(runwayDays))} ${t('days')}`
+-    }
+-  } else if (remainQuota <= 0) {
+-    runwayDisplay = t('Balance depleted')
+-  } else {
+-    runwayDisplay = t('No recent usage')
+-  }
+-
+   const items = useSummaryCardsConfig({
+     ...summaryValues,
+     todayUsageDisplay,
+@@ -288,70 +228,7 @@ export function SummaryCards() {
+           </StaggerContainer>
+         </div>
+ 
+-        <div className='flex flex-col justify-between gap-3 border-t bg-[linear-gradient(135deg,color-mix(in_oklch,var(--overview-accent-2)_12%,var(--background))_0%,color-mix(in_oklch,oklch(0.82_0.04_155)_8%,var(--background))_48%,color-mix(in_oklch,var(--overview-accent-1)_7%,var(--background))_100%)] p-3 sm:gap-4 sm:p-5 xl:border-t-0 xl:border-l'>
+-          <div className='flex flex-col gap-2 sm:gap-3'>
+-            <div className='flex items-center justify-between'>
+-              <span className='text-muted-foreground text-xs font-medium'>
+-                {t('Credit remaining')}
+-              </span>
+-              <span className='flex items-center gap-1.5'>
+-                <span
+-                  className={cn('size-1.5 rounded-full', healthCfg.dotClass)}
+-                  aria-hidden='true'
+-                />
+-                <span className='text-muted-foreground text-[11px] font-medium'>
+-                  {t(healthCfg.labelKey)}
+-                </span>
+-              </span>
+-            </div>
+-
+-            <div className='font-mono text-xl font-semibold tracking-tight sm:text-2xl'>
+-              {formatQuota(remainQuota)}
+-            </div>
+-
+-            <div className='grid grid-cols-2 gap-2'>
+-              <div className='bg-background/60 rounded-lg px-2.5 py-2'>
+-                <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
+-                  <Flame className='size-3 shrink-0' aria-hidden='true' />
+-                  <span className='truncate'>{t('Last 24h usage')}</span>
+-                </div>
+-                <div className='text-foreground mt-1.5 truncate text-xs font-semibold tabular-nums'>
+-                  {formatQuota(recentUsage)}
+-                </div>
+-              </div>
+-              <div className='bg-background/60 rounded-lg px-2.5 py-2'>
+-                <div className='text-muted-foreground flex items-center gap-1 text-[11px] leading-none font-medium'>
+-                  {runwayDays !== null && runwayDays < 3 ? (
+-                    <TrendingDown
+-                      className='size-3 shrink-0'
+-                      aria-hidden='true'
+-                    />
+-                  ) : (
+-                    <ShieldCheck
+-                      className='size-3 shrink-0'
+-                      aria-hidden='true'
+-                    />
+-                  )}
+-                  <span className='truncate'>{t('Runway')}</span>
+-                </div>
+-                <div
+-                  className={cn(
+-                    'mt-1.5 truncate text-xs font-semibold tabular-nums',
+-                    healthLevel === 'critical' && 'text-destructive',
+-                    healthLevel === 'caution' && 'text-warning'
+-                  )}
+-                >
+-                  {runwayDisplay}
+-                </div>
+-              </div>
+-            </div>
+-          </div>
+-
+-          <Button className='justify-between' render={<Link to='/wallet' />}>
+-            <span>{t('Wallet')}</span>
+-            <ArrowRight data-icon='inline-end' />
+-          </Button>
+-        </div>
++        <UserQuotaPanel />
+       </div>
+     </div>
+   )
+diff --git a/web/src/features/dashboard/components/overview/user-quota-panel.tsx b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
+new file mode 100644
+index 0000000..4d81833
+--- /dev/null
++++ b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
+@@ -0,0 +1,134 @@
++import { useQuery } from '@tanstack/react-query'
++import { useTranslation } from 'react-i18next'
++
++import { getUserQuotaSummary } from '@/features/dashboard/api'
++import { getCurrencyDisplay } from '@/lib/currency'
++import { requireServerSuccess } from '@/lib/server-error-message'
++
++function formatMoney(value: number, currency: 'CNY' | 'USD'): string {
++  return new Intl.NumberFormat('zh-CN', {
++    style: 'currency',
++    currency,
++    currencyDisplay: 'narrowSymbol',
++    minimumFractionDigits: 2,
++    maximumFractionDigits: 2,
++  }).format(value)
++}
++
++export function UserQuotaPanel() {
++  const { t } = useTranslation()
++  const { config } = getCurrencyDisplay()
++  const { data, isPending } = useQuery({
++    queryKey: ['dashboard', 'overview', 'user-quota-summary'],
++    queryFn: async () =>
++      requireServerSuccess(await getUserQuotaSummary()),
++    staleTime: 30 * 1000,
++  })
++
++  const summary = data?.data
++  const quotaPerUnit = config.quotaPerUnit || 500000
++  const usdExchangeRate = config.usdExchangeRate || 7.3
++  const toCny = (quota: number) => (quota / quotaPerUnit) * usdExchangeRate
++  const toUsd = (quota: number) => quota / quotaPerUnit
++
++  if (isPending || !summary) {
++    return (
++      <div className='flex flex-col gap-2 border-t p-3 sm:gap-3 sm:p-5 xl:border-t-0 xl:border-l'>
++        <span className='text-muted-foreground text-xs font-medium'>
++          我的额度
++        </span>
++        <div className='bg-background/60 h-24 animate-pulse rounded-lg border' />
++      </div>
++    )
++  }
++
++  const domesticLimit = toCny(summary.domestic.limit || 0)
++  const domesticUsed = toCny(summary.domestic.used || 0)
++  const domesticRemaining = Math.max(0, domesticLimit - domesticUsed)
++  const overseasLimit = toUsd(summary.overseas.limit || 0)
++  const overseasUsed = toUsd(summary.overseas.used || 0)
++  const overseasRemaining = Math.max(0, overseasLimit - overseasUsed)
++
++  return (
++    <div className='flex flex-col gap-2 border-t bg-[linear-gradient(135deg,color-mix(in_oklch,var(--overview-accent-2)_12%,var(--background))_0%,color-mix(in_oklch,oklch(0.82_0.04_155)_8%,var(--background))_48%,color-mix(in_oklch,var(--overview-accent-1)_7%,var(--background))_100%)] p-3 sm:gap-3 sm:p-5 xl:border-t-0 xl:border-l'>
++      <div className='flex items-center justify-between'>
++        <span className='text-muted-foreground text-xs font-medium'>
++          我的额度
++        </span>
++        <span className='text-muted-foreground text-[10px]'>按用户生效</span>
++      </div>
++
++      <div className='bg-background/60 rounded-lg border px-3 py-2'>
++        <div className='flex items-center justify-between gap-2'>
++          <span className='text-xs font-medium'>DeepSeek</span>
++          <span className='bg-success/10 text-success rounded px-1.5 py-0.5 text-[10px] font-medium'>
++            免费
++          </span>
++        </div>
++        <div className='mt-1 flex items-baseline justify-between gap-2'>
++          <span className='font-mono text-lg font-semibold tracking-tight'>
++            不限量
++          </span>
++          <span className='text-muted-foreground text-[11px]'>
++            deepseek-flash
++          </span>
++        </div>
++      </div>
++
++      <div className='bg-background/60 rounded-lg border px-3 py-2'>
++        <div className='flex items-center justify-between gap-2'>
++          <span className='text-xs font-medium'>国内模型</span>
++          <span className='text-muted-foreground text-[10px]'>
++            每月额度 {formatMoney(domesticLimit, 'CNY')}
++          </span>
++        </div>
++        <div className='mt-1 flex items-baseline justify-between gap-2'>
++          <span className='font-mono text-lg font-semibold tracking-tight'>
++            {formatMoney(domesticRemaining, 'CNY')}
++          </span>
++          <span className='text-muted-foreground text-[11px]'>剩余</span>
++        </div>
++        <div className='text-muted-foreground mt-0.5 text-[11px]'>
++          已用 {formatMoney(domesticUsed, 'CNY')} · 每月 1 日 00:00 重置
++        </div>
++      </div>
++
++      <div className='bg-background/60 rounded-lg border px-3 py-2'>
++        <div className='flex items-center justify-between gap-2'>
++          <span className='text-xs font-medium'>海外模型</span>
++          {overseasLimit > 0 ? (
++            <span className='text-muted-foreground text-[10px]'>
++              额度 {formatMoney(overseasLimit, 'USD')}
++            </span>
++          ) : (
++            <span className='text-muted-foreground text-[10px]'>
++              管理员设置
++            </span>
++          )}
++        </div>
++        {overseasLimit > 0 ? (
++          <>
++            <div className='mt-1 flex items-baseline justify-between gap-2'>
++              <span className='font-mono text-lg font-semibold tracking-tight'>
++                {formatMoney(overseasRemaining, 'USD')}
++              </span>
++              <span className='text-muted-foreground text-[11px]'>剩余</span>
++            </div>
++            <div className='text-muted-foreground mt-0.5 text-[11px]'>
++              已用 {formatMoney(overseasUsed, 'USD')}
++            </div>
++          </>
++        ) : (
++          <div className='mt-1 flex items-baseline justify-between gap-2'>
++            <span className='font-mono text-lg font-semibold tracking-tight'>
++              $0.00
++            </span>
++            <span className='text-muted-foreground text-[11px]'>
++              未设置额度
++            </span>
++          </div>
++        )}
++      </div>
++    </div>
++  )
++}
+diff --git a/web/src/features/dashboard/types.ts b/web/src/features/dashboard/types.ts
+index 4d11c21..f98fb3e 100644
+--- a/web/src/features/dashboard/types.ts
++++ b/web/src/features/dashboard/types.ts
+@@ -274,3 +274,10 @@ export interface FAQItem {
+   question: string
+   answer: string
+ }
++
++export interface UserQuotaSummary {
++  domestic: { used: number; limit: number }
++  overseas: { used: number; limit: number }
++  deepseek: { free: boolean; unlimited: boolean }
++  reset_at: number
++}
 diff --git a/web/src/features/users/api.ts b/web/src/features/users/api.ts
 index 4f1e8c2..e4f6dc7 100644
 --- a/web/src/features/users/api.ts
