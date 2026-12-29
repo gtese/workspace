@@ -725,10 +725,10 @@ index 474ce16..982ab65 100644
    )
 diff --git a/web/src/features/dashboard/components/overview/user-quota-panel.tsx b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
 new file mode 100644
-index 0000000..08bbfcf
+index 0000000..576245c
 --- /dev/null
 +++ b/web/src/features/dashboard/components/overview/user-quota-panel.tsx
-@@ -0,0 +1,132 @@
+@@ -0,0 +1,133 @@
 +import { useQuery } from '@tanstack/react-query'
 +
 +import { getUserQuotaSummary } from '@/features/dashboard/api'
@@ -789,18 +789,19 @@ index 0000000..08bbfcf
 +
 +      <div className='bg-background/60 rounded-lg border px-3 py-2'>
 +        <div className='flex items-center justify-between gap-2'>
-+          <span className='text-xs font-medium'>DeepSeek</span>
++          <span className='text-xs font-medium'>免费模型</span>
 +          <span className='bg-success/10 text-success rounded px-1.5 py-0.5 text-[10px] font-medium'>
-+            免费
++            4 个 · 不计费
 +          </span>
 +        </div>
 +        <div className='mt-1 flex items-baseline justify-between gap-2'>
 +          <span className='font-mono text-lg font-semibold tracking-tight'>
 +            不限量
 +          </span>
-+          <span className='text-muted-foreground text-[11px]'>
-+            deepseek-flash
-+          </span>
++        </div>
++        <div className='text-muted-foreground mt-0.5 text-[10px] leading-snug break-words'>
++          deepseek-flash · qwen3.8-flash · kimi-k3.2-flash ·
++          MiniMax-M3.1-Flash
 +        </div>
 +      </div>
 +
