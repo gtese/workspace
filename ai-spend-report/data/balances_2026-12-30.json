@@ -1,0 +1,36 @@
+{
+  "fetched_at": "2026-12-30 16:33",
+  "aliyun": {
+    "currency": "CNY",
+    "available": "1,857.08"
+  },
+  "ucloud_modelverse": {
+    "balance": {
+      "Amount": "37.60",
+      "AmountFree": "0.00",
+      "AmountFreeze": "0.00",
+      "AmountCredit": "0.00",
+      "AmountAvailable": "37.60"
+    },
+    "order_amount": {
+      "Action": "GetOrderAmountResponse",
+      "RetCode": 0,
+      "Message": "success",
+      "request_uuid": "c9f95493-91c2-4c7f-a2b6-658d13c6e281",
+      "TotalOrderAmount": "15996.38",
+      "PaidAmount": "15953.79",
+      "UnpaidAmount": "42.59",
+      "CashAmount": "15953.79",
+      "StarCardAmount": "0",
+      "BonusAmount": "0",
+      "CouponAmount": "0",
+      "OrderCount": 1204,
+      "PaidCount": 1203,
+      "UnpaidCount": 1
+    }
+  },
+  "deepseek": {
+    "balance": 2821.08,
+    "time": "2026-12-30 16:33:51"
+  }
+}
